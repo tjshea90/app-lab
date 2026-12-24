@@ -1,0 +1,209 @@
+{
+ "apk_bytes": 1387205,
+ "app": "LinkMeter",
+ "at": "2026-12-24T21:50:40Z",
+ "breaks": {
+  "failed": 0,
+  "held": 27,
+  "made": 28
+ },
+ "code": "353",
+ "data_kb": 56,
+ "device": {
+  "android": "10",
+  "api": "29",
+  "build": "QSR1.211112.011",
+  "cores": "4",
+  "kind": "tablet",
+  "low_ram": true,
+  "size": "600x1024"
+ },
+ "ended_by_android": [
+  "50,stop com.tj.linkmeter",
+  "100,stop com.tj.linkmeter",
+  "50,stop com.tj.linkmeter",
+  "50,stop com.tj.linkmeter",
+  "50,stop com.tj.linkmeter",
+  "50,stop com.tj.linkmeter"
+ ],
+ "events": {
+  "crashes": [],
+  "freezes": [],
+  "grey": [],
+  "kept": {
+   "fastWanted in cfg.xml": [
+    "true",
+    "true"
+   ],
+   "host in cfg.xml": [
+    "10.99.0.1",
+    "10.99.0.1"
+   ],
+   "interval in cfg.xml": [
+    "10000",
+    "10000"
+   ],
+   "mode in cfg.xml": [
+    "tablet",
+    "tablet"
+   ],
+   "tabletHeadsetAddr in cfg.xml": [
+    "00:11:22:33:44:55",
+    "00:11:22:33:44:55"
+   ],
+   "token in cfg.xml": [
+    "00112233445566778899aabbccddeeff",
+    "00112233445566778899aabbccddeeff"
+   ]
+  },
+  "kills": [],
+  "opened": true,
+  "stayed": true
+ },
+ "lab": "e5ebc92cd44f",
+ "new": "0.2.353",
+ "old": "0.2.351",
+ "permissions": [
+  "android.permission.ACCESS_COARSE_LOCATION",
+  "android.permission.ACCESS_FINE_LOCATION",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.ANSWER_PHONE_CALLS",
+  "android.permission.BLUETOOTH",
+  "android.permission.BLUETOOTH_ADMIN",
+  "android.permission.BLUETOOTH_CONNECT",
+  "android.permission.BLUETOOTH_SCAN",
+  "android.permission.CALL_PHONE",
+  "android.permission.CHANGE_WIFI_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+  "android.permission.INTERNET",
+  "android.permission.MANAGE_EXTERNAL_STORAGE",
+  "android.permission.MODIFY_AUDIO_SETTINGS",
+  "android.permission.NEARBY_WIFI_DEVICES",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.QUERY_ALL_PACKAGES",
+  "android.permission.READ_CALL_LOG",
+  "android.permission.READ_CONTACTS",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.READ_PHONE_STATE",
+  "android.permission.READ_SMS",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.SEND_SMS",
+  "android.permission.SYSTEM_ALERT_WINDOW",
+  "android.permission.WAKE_LOCK",
+  "android.permission.WRITE_CONTACTS",
+  "android.permission.WRITE_EXTERNAL_STORAGE",
+  "android.permission.WRITE_SECURE_SETTINGS",
+  "moe.shizuku.manager.permission.API_V23"
+ ],
+ "profile": "default",
+ "reasons": [],
+ "recipe": "c0220b5b092d",
+ "role": "tablet",
+ "run": "51671177882",
+ "sabotage": "",
+ "seconds": 742,
+ "starts": {
+  "new": {
+   "frames": {
+    "frames": 21,
+    "slow": 3
+   },
+   "ms": [
+    1410,
+    1414,
+    1443,
+    1456,
+    1474
+   ]
+  },
+  "old": {
+   "frames": {
+    "frames": 20,
+    "slow": 2
+   },
+   "ms": [
+    1002,
+    1011,
+    1260,
+    1372,
+    1377
+   ]
+  }
+ },
+ "status": "green",
+ "target": "34",
+ "v": 1,
+ "watches": [
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": 0,
+   "jobs": [],
+   "judged": true,
+   "log_lines": 1,
+   "mem": {
+    "code": 1688,
+    "graphics": 0,
+    "java": 4956,
+    "native": 15328,
+    "other": 1424,
+    "stack": 28,
+    "system": 5937,
+    "total": 29361
+   },
+   "name": "screen-on",
+   "net_bytes": 0,
+   "open_files": 85,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the tablet lay untouched with its screen on and the app in the background",
+   "seconds": 120.0,
+   "settled": true,
+   "state": "mWakefulness=Awake ACTIVE",
+   "thread_count": 21,
+   "threads": {
+    "(threads that ended)": 0.01,
+    "fast-engine": 0.07
+   },
+   "total": 0.07,
+   "wakelock_ms": {},
+   "wakelocks": []
+  },
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": 0,
+   "jobs": [],
+   "judged": true,
+   "log_lines": 1,
+   "mem": {
+    "code": 1684,
+    "graphics": 0,
+    "java": 5436,
+    "native": 13188,
+    "other": 1248,
+    "stack": 28,
+    "system": 6293,
+    "total": 27877
+   },
+   "name": "asleep",
+   "net_bytes": 0,
+   "open_files": 58,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the tablet lay still with its screen off",
+   "seconds": 300.0,
+   "settled": true,
+   "state": "mWakefulness=Asleep IDLE",
+   "thread_count": 18,
+   "threads": {
+    "fast-vpn": 0.0
+   },
+   "total": 0.0,
+   "wakelock_ms": {},
+   "wakelocks": []
+  }
+ ]
+}
