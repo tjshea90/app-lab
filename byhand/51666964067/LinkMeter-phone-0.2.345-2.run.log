@@ -1,0 +1,14 @@
+   3.3  device: {'kind': 'phone', 'android': '17', 'api': '37', 'build': 'CE4A.260930.018', 'low_ram': False, 'size': '540x1170', 'cores': '4'}
+  23.7  0.2.343: port 8765 60
+  23.7  0.2.343: port 8767 30
+  24.9  0.2.343: partner-uses-it 90
+  62.9  starts of the old version: [948, 1088, 1958, 2359, 2575] ms
+  68.1  update from 0.2.343 to 0.2.345
+  88.0  data after the update: all kept
+  92.2  0.2.345: port 8765 60
+  92.2  0.2.345: port 8767 30
+  93.2  0.2.345: partner-uses-it 90
+ 138.6  the stand-in partner: {'made': 29, 'failed': 0, 'held': 28} 
+ 520.4  asleep: 0.00 % of a core in all over 300 s; most: []
+ 557.2  starts of the new version: [1133, 1349, 1424, 1432, 1721] ms
+ 557.3  RESULT GREEN
