@@ -1,0 +1,19 @@
+STEP ok the helper answers: {"ok":true,"app":"tiklive","version":"1.0.52","code":52,"check":false,"asleep":true,"state":"asleep","signedIn":false,"signin":false,"acct":"out","account":"","
+STEP ok the helper wakes: {"ok":true,"state":"awake"}
+STEP ok the helper says where its list of shares stands: {"ok":true,"seq":1798143227,"pv":52,"target":""}
+CASE ok BEFORE_A_WORD CLOSE
+CASE ok BEFORE_A_WORD RESET
+CASE ok BEFORE_A_WORD CLOSE_THEN_RESET
+CASE ok BEFORE_A_WORD SILENCE
+CASE ok HALF_A_REQUEST CLOSE
+CASE ok HALF_A_REQUEST RESET
+CASE ok HALF_A_REQUEST CLOSE_THEN_RESET
+CASE ok HALF_A_REQUEST SILENCE
+CASE ok WAITING_FOR_THE_ANSWER CLOSE
+CASE ok WAITING_FOR_THE_ANSWER RESET
+CASE ok WAITING_FOR_THE_ANSWER CLOSE_THEN_RESET
+CASE ok WAITING_FOR_THE_ANSWER SILENCE
+STEP ok the helper is told that TikLive closed on the tablet: {"ok":true}
+STEP ok the helper sleeps: {"ok":true,"app":"tiklive","version":"1.0.52","code":52,"check":false,"asleep":true,"state":"asleep","signedIn":false,"signin":false,"acct":"out","account":"","
+BREAKS made=12 failed=0 held=12
+HOLDING
