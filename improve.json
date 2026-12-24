@@ -1,12 +1,6 @@
 {
  "v": 1,
- "running": {
-  "app": "LinkMeter",
-  "since": "2026-12-24T22:04:04Z",
-  "last": "2026-12-24T22:32:19Z",
-  "branch": "claude/improve-2026-12-24",
-  "step": "Reviewed (no High, no Medium), released from the branch; checking the pipeline and the release file"
- },
+ "running": null,
  "log": [
   {
    "at": "2026-12-24T22:02:25Z",
@@ -17,6 +11,18 @@
    "shown": "",
    "look": "",
    "undo": ""
+  },
+  {
+   "at": "2026-12-24T22:37:01Z",
+   "app": "LinkMeter",
+   "did": "released",
+   "version": "0.2.355",
+   "says": "When the tablet's dark theme or Battery saver switches, an open Run app stays open and LinkMeter stays on its tab. Before, both were lost.",
+   "shown": "Simulated Android 10 and 17: the old version was rebuilt at 5 of 5 switches, the new one at 0 of 5. Lab: 12 of 12 runs green, processor use at rest and memory unchanged. Reviewer: nothing serious.",
+   "look": "Open something with Run app on the tablet, switch Battery saver on and off, and see that it stays open with live video.",
+   "undo": "A new release without the change; say: undo the last LinkMeter update.",
+   "branch": "claude/improve-2026-12-24",
+   "area": "errors, full storage, lost network, rotation"
   }
  ],
  "ideas": []
