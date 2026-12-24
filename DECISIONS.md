@@ -34,3 +34,16 @@ Asked "How should I tell you when the lab has built an update?" (each update, we
   shown, what still needs a look on the device, and how to undo it.
 - A run that built nothing sends no message; it only goes on the page.
 - Faults found by the nightly check stay on the page only (the owner's earlier choice).
+
+## 2026-12-24, 20:23Z: the proof, first time: **passed**
+
+Judged by RULES.md as it stood before the first run; runs 51658794150 and 51658791136, all six from commit 902c8e5, each on its own fresh machine.
+Busiest thread of the app's phone side while it lay asleep for 5 minutes, in percent of one processor core (limit 3 %):
+
+| Version | Run 1 | Run 2 | Run 3 | Verdict |
+| --- | --- | --- | --- | --- |
+| v0.2.343 (known battery fault) | `fast-relay` 99.3 | `fast-relay` 99.3 | `fast-relay` 99.5 | red, red, red |
+| v0.2.345 (fault fixed) | 0.00 | 0.00 | 0.00 | green, green, green |
+
+Same 29 broken connections in all six, none failed. The thread the lab names is the one that had the fault. No grey run, nothing was repeated, no
+limit was changed. What this shows and what it doesn't: RULES.md, "Known weakness".
