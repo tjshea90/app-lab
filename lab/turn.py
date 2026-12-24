@@ -18,7 +18,7 @@ QUIET_HOURS = 12  # a branch with younger, unmerged work belongs to a session th
 
 def at_work(branches, main="main"):
     """[(name, hours since its last commit)] of the unmerged branches with fresh work. branches: [(name, hours, merged)]"""
-    return [(n, h) for n, h, merged in branches if n != main and not merged and h < QUIET_HOURS]
+    return [(n, h) for n, h, merged in branches if n != main and not merged and h < QUIET_HOURS and not n.startswith("claude/improve-")]  # those are the runs' own; the notebook keeps two apart
 
 
 def branches(repo):
@@ -40,13 +40,13 @@ def branches(repo):
 
 
 def order(apps, now=None):
-    """Apps that may have their turn, the most urgent first. apps: {name: {"red": time of a confirmed fault or "", "last": time of its last automatic run or "", "busy": bool}}
+    """Apps that may have their turn, the most urgent first. apps: {name: {"red": time of a confirmed fault or "", "last": time of its last automatic run or "", "busy": bool, "open": is there unfinished work of the last run}}
     One run a week for each app; a fault goes first only while it is news to the app's last run, so that one app with a fault nobody can repair
     doesn't keep the others waiting."""
     def news(x):
         return x["red"] > x["last"]
-    free = [n for n, x in apps.items() if not x["busy"] and (not x["last"] or note.age_hours(x["last"], now) >= DAYS * 24 or news(x))]
-    return sorted(free, key=lambda n: (not news(apps[n]), apps[n]["last"], n))
+    free = [n for n, x in apps.items() if not x["busy"] and (not x["last"] or note.age_hours(x["last"], now) >= DAYS * 24 or news(x) or x.get("open"))]
+    return sorted(free, key=lambda n: (not news(apps[n]), not apps[n].get("open"), apps[n]["last"], n))
 
 
 def main():
@@ -74,11 +74,19 @@ def main():
             busy = at_work(b, main_branch)
             last = max([x["at"] for x in book["log"] if x["app"] == r["app"]], default="")
             red = max([x.get("at", "") for x in found if x["status"] == "red" and x.get("confirmed")], default="")
-            apps[r["app"]] = {"red": red, "last": last, "busy": bool(busy)}
+            left = note.unfinished(book["log"], r["app"])
+            apps[r["app"]] = {"red": red, "last": last, "busy": bool(busy), "open": bool(left)}
             print("%s (%s)\n  newest release %s (its code: tag %s), default branch %s, newest tested %s, last automatic run %s" % (r["app"], r["repo"], newest[0] if newest else "?", r.get("tag", "v{version}").format(version=newest[0]) if newest else "?", main_branch, tested[-1] if tested else "none", last or "never"))
             for x in found:
                 for y in x["reasons"]:
                     print("  %s%s: %s" % (y["level"], " (confirmed)" if y["level"] == "red" and x.get("confirmed") else "", y["text"][:250]))
+            if newest and tested and newest[0] != tested[-1]:
+                print("  the newest release has no test yet: go on, and look at its result before you release anything")
+            if left:
+                print("  UNFINISHED on branch %s: %s" % (left["branch"], left["says"]))
+            areas = ["%s (%s)" % (x["area"], x["at"][:10]) for x in book["log"] if x["app"] == r["app"] and x.get("area")]
+            if areas:
+                print("  areas looked at: " + ", ".join(areas[-12:]))
             for n, h in busy:
                 print("  AT WORK: branch %s, last commit %.0f h ago, not merged" % (n, h))
         if note.stopped(here):

@@ -341,7 +341,7 @@ class Improve(unittest.TestCase):
     """The tools of the automatic improvement runs (IMPROVE.md)."""
 
     def do(self, d, t, what, **k):
-        a = argparse.Namespace(**dict({x: "" for x in ("app", "did", "says", "why", "version", "shown", "look", "undo", "branch")}, what=what, **k))
+        a = argparse.Namespace(**dict({x: "" for x in ("app", "did", "says", "why", "version", "shown", "look", "undo", "branch", "area")}, what=what, **k))
         return note.change(d, a, t)
 
     def book(self):
@@ -370,6 +370,19 @@ class Improve(unittest.TestCase):
         d = self.do(d, "2026-12-25T00:00:00Z", "start", app="Swoop")
         d = self.do(d, "2026-12-25T01:00:00Z", "undone", app="Swoop", version="9", says="the owner said so")
         self.assertEqual((d["running"], d["log"][0]["undone"]["says"]), (None, "the owner said so"))
+
+    def test_unfinished_work_goes_first_but_not_for_ever(self):
+        d = self.do(self.book(), "2026-12-24T00:00:00Z", "start", app="Swoop")
+        d = self.do(d, "2026-12-24T01:00:00Z", "step", says="built", branch="claude/improve-x")
+        d = self.do(d, "2026-12-24T02:00:00Z", "done", app="Swoop", did="stopped", says="reviewer missing")
+        self.assertEqual(note.unfinished(d["log"], "Swoop")["branch"], "claude/improve-x")
+        a = {"Swoop": {"red": "", "last": "2026-12-24T02:00:00Z", "busy": False, "open": True}, "Kestrel": {"red": "", "last": "", "busy": False}}
+        self.assertEqual(turn.order(a, "2026-12-26T00:00:00Z"), ["Swoop", "Kestrel"])
+        d = self.do(d, "2026-12-26T00:00:00Z", "start", app="Swoop")
+        d = self.do(d, "2026-12-26T01:00:00Z", "step", says="again", branch="claude/improve-x")
+        d = self.do(d, "2026-12-26T02:00:00Z", "done", app="Swoop", did="stopped", says="still missing")
+        self.assertIsNone(note.unfinished(d["log"], "Swoop"))
+        self.assertIsNone(note.unfinished(d["log"], "Kestrel"))
 
     def test_an_app_that_ended_is_not_better(self):
         def res(n):

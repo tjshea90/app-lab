@@ -13,7 +13,7 @@ Read `HANDOFF.md`, `RULES.md` and `DECISIONS.md` before any work.
 - A step that no longer fits an app is "test out of date" (grey), never a broken app. If one app's test needs repair more than
   twice a month, make the test simpler.
 - **Adding an app** is one recipe in `recipes/`, and a stand-in in `partners/` only if it needs one. The runner stays the same.
-- **After any change to `lab/`, `partners/` or a LinkMeter recipe:** the proof in RULES.md again (six runs, about 15 minutes) before the change goes to `main`.
+- **After any change to `lab/` (but `note.py`, `turn.py` and `compare.py`, which take no part in a test), `partners/` or LinkMeter's recipe:** the proof in RULES.md again (six runs, about 15 minutes) before the change goes to `main`.
 - Python 3 standard library only; the stand-ins are plain Java without libraries. `python3 -m unittest discover -s tests` must
   pass before a push; the tests use recorded device output and need no device.
 - The lab may reject an idea or nominate one. It never proves that an app got faster.

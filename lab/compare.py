@@ -2,6 +2,7 @@
 """Is B better than A? Two runs by hand of the same app part, several machines each, usually the current release (A) and a branch (B).
 
 python3 -m lab.compare RUN_A RUN_B      (numbers of the runs on GitHub; reads the branch "results")
+python3 -m lab.compare --runs LinkMeter  lists the runs by hand of one app, to see whether the current release was measured already
 "better" or "worse" only when every machine of one side lies beyond every machine of the other, and the middle values differ by at least the smallest
 difference that matters. Anything else is "can't tell". Start times are shown for the reader: a simulated device can't judge speed."""
 import json
@@ -63,15 +64,32 @@ def table(a, b):
     return out
 
 
+def runs(folder, app):
+    """One line for each run by hand of the app."""
+    out = {}
+    for run in sorted(os.listdir(folder)):
+        for n in sorted(os.listdir(os.path.join(folder, run))):
+            if n.endswith(".json"):
+                with open(os.path.join(folder, run, n), encoding="utf-8") as f:
+                    r = json.load(f)
+                if r["app"].lower() == app.lower():
+                    out.setdefault((run, r["old"], r["new"], r["role"], r.get("profile", "default") + (", FAULT MADE ON PURPOSE" if r.get("sabotage") else ""), r.get("lab", "")[:7]), []).append(r["status"])
+    return ["%s  %s to %s, %s, settings %s, lab %s: %s" % (k + (" ".join(v),)) for k, v in out.items()]
+
+
 def main():
-    if len(sys.argv) != 3 or not all(x.isdigit() for x in sys.argv[1:]):
+    listing = len(sys.argv) == 3 and sys.argv[1] == "--runs"
+    if not listing and (len(sys.argv) != 3 or not all(x.isdigit() for x in sys.argv[1:])):
         sys.exit(__doc__)
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     url = subprocess.run(["git", "-C", here, "remote", "get-url", "origin"], capture_output=True, text=True, check=True).stdout.strip()
     d = tempfile.mkdtemp()
     try:
         subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", "results", "--filter=blob:none", "--sparse", url, d], check=True)
-        subprocess.run(["git", "-C", d, "sparse-checkout", "set"] + ["byhand/" + x for x in sys.argv[1:]], check=True)
+        subprocess.run(["git", "-C", d, "sparse-checkout", "set"] + (["byhand"] if listing else ["byhand/" + x for x in sys.argv[1:]]), check=True)
+        if listing:
+            print("\n".join(runs(os.path.join(d, "byhand"), sys.argv[2])) or "none")
+            return
         sides = []
         for x in sys.argv[1:]:
             got = []

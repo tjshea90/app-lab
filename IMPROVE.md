@@ -17,6 +17,8 @@ Only these four apps: **Kestrel** (tjshea90/Browser), **Swoop** (tjshea90/Keyboa
 
 ## 1. Start (a few minutes)
 
+0. Look at your own tools first. Without the Agent tool the reviewer of section 5 can't be started, so nothing can be released: then only do work that ends at
+   section 5.3 (`done --did stopped`), or stop.
 1. In app-lab: `git fetch origin results`, then `python3 -m lab.turn`. It prints what the nightly test found, which apps have a session at work,
    whether a run was cut off, and whose turn it is.
 2. **Stop at once** (no message to the owner) when: it says `RUNNING` with a last word under 4 hours old; it says `STOP` (the brake: a file
@@ -26,12 +28,15 @@ Only these four apps: **Kestrel** (tjshea90/Browser), **Swoop** (tjshea90/Keyboa
 4. Otherwise take the **first** app named after `TURN`: `python3 -m lab.note start --app NAME`. If that refuses, somebody was faster: stop.
    A new confirmed fault goes first, then the app whose last automatic run is longest ago; each app at most once a week.
 5. Attach the app's repository. **Start from the code of the newest release** (`lab.turn` prints its tag), on a new branch `claude/improve-DATE`. The default
-   branch can be far behind: Kestrel's and Swoop's are, and notes there describe old work. Read `CLAUDE.md` and `HANDOFF.md` **at that tag**, and the
+   branch can be far behind: Kestrel's and Swoop's are, and notes there describe old work. (LinkMeter and yt-lite: `main` is the newest release plus notes, and
+   LinkMeter's pipeline only takes branches that contain `main`, so start from `main` there.) Read `CLAUDE.md` and `HANDOFF.md` **at that tag**, and the
    newest notes of the branch that release came from. The app's own rules (branches, saving, claims, reviews, releases) hold for everything below.
    Where they and this page differ, the stricter one wins.
 6. If `HANDOFF.md` shows a session of the last 12 hours in the middle of something, or your lead lies in code that another open branch changes:
    leave that lead, or `done --did nothing` and stop. Never touch another session's branch. In LinkMeter that includes
    `claude/linkmeter-ai-review-p5w8j1` for good.
+
+`lab.turn` says that the newest release has no test yet? Go on, and look at its result before you release anything: if it is red, that fault is the job.
 
 After every finished step: push the app's work branch, keep its `HANDOFF.md` current, and `python3 -m lab.note step --says "..." --branch ...`.
 
@@ -39,14 +44,17 @@ After every finished step: push the app's work branch, keep its `HANDOFF.md` cur
 
 In this order. Take the first that survives section 3.
 
+0. **`UNFINISHED`** in `lab.turn`: the last run left work on a branch. Finish exactly that (its `HANDOFF.md` says what is missing), or, if it no longer fits, drop
+   it with `done --did nothing` and the reason. Don't start anything new beside it. Only a new confirmed fault goes before it.
 1. **A confirmed fault** of the nightly test in the newest version (`red (confirmed)`). It is the job; nothing else is looked for.
 2. **An automatic update that turned out badly**: the lab is red after it, or the owner said so. The job is to undo it (section 7).
-3. **What the owner already asked for** and nobody finished: open items in the app's `TASKS.md` or `HANDOFF.md` in the owner's own words (at the newest release, not on an old branch).
+3. **What the owner already asked for** and nobody finished: open items in the app's `TASKS.md` (not every app has one) or `HANDOFF.md` in the owner's own words (at the newest release, not on an old branch).
 4. **A number that got worse**: amber findings that repeat; memory, wake-ups or log lines against older versions (`results/`).
 5. **Reports from the owner's own devices** that they sent for this purpose: Kestrel's live diagnostics (private repository; read with
    `tools/diag_digest.py`), yt-lite's performance reports, LinkMeter's power page, Swoop's diagnostics, where a repository or its notes hold them.
    Private reports stay private: **never** a site name, a text or a line of them in app-lab, a commit or a public note. Numbers without names are fine.
-6. **A look at the code**, one area a run, the one not looked at for longest (the notebook's log says which were): start; work while idle or with
+6. **A look at the code**, one area a run, the one not looked at for longest (`lab.turn` lists the areas earlier runs named; the app's own
+   audits in `docs/` count too; name yours with `done --area`): start; work while idle or with
    the screen off; memory; disk and network on the main thread; what happens on errors, full storage, lost network, rotation; the screens at the
    tablet's size with large text; labels for screen readers; small additions that finish something the app half does.
 
@@ -56,7 +64,7 @@ and say so in the notebook.
 
 ## 3. What "confident" means
 
-Build it only if **all** of these are true. Write the answers down in the app's repository before the first line of code.
+Build it only if **all** of these are true. Write the answers down in the app's `HANDOFF.md` before the first line of code.
 
 - **It is real.** You have seen it: a number from the lab or the device, a test that fails today, or a way through the code with the exact
   steps that lead to the fault. "Could be cleaner" is not a lead.
@@ -84,6 +92,10 @@ What the lab does prove by counting: processor time while idle, memory, threads,
 apps are cut off from the internet.) A change that
 only takes such work away may ship switched on.
 
+**An event the lab doesn't play** (Battery saver, another text size, a call coming in): the lab's result is then no proof of the repair, only of what it didn't
+break. Show the repair on a simulated device of your own: a small workflow on a second branch of the app, `claude/improve-DATE-check`, that is never merged; old
+release first, where the fault must show, then the branch. LinkMeter's `claude/improve-2026-12-24-check` is an example.
+
 ## 5. Before a release, all of this
 
 1. **A test that fails without the change and passes with it** (for a fault: seen failing first).
@@ -91,12 +103,13 @@ only takes such work away may ship switched on.
 3. **The lab, old against new.** The change is pushed to its branch; then, in app-lab, three machines each:
    `gh api -X POST repos/OWNER/app-lab/actions/workflows/lab.yml/dispatches -f ref=main -f 'inputs[app]=NAME' -f 'inputs[old]=CURRENT' -f 'inputs[new]=try-1' -f 'inputs[branch]=YOUR-BRANCH' -f 'inputs[copies]=3'`
    (The lab builds the branch itself, about 5 to 10 minutes.)
-   and the same once for the current release (`old` = the one before it, `new` = current, no `branch`) unless those three exist already.
+   and the same once for the current release (`old` = the one before it, `new` = current, no `branch`) unless
+   those three exist already (`python3 -m lab.compare --runs NAME` lists them; the same version, parts and lab).
    (In LinkMeter save with `WIP=1` until the review is done: its other saves are merged, and the plain one is released.)
    Every run must be green, or amber only for things the change is meant to do. `python3 -m lab.compare RUN_CURRENT RUN_BRANCH`: no line may say `WORSE`.
    A claimed gain must say `better`; otherwise don't claim it.
 4. **One separate fresh reviewer** (Agent tool: model opus, effort max) that gets only the diff, this section, section 3 and the app's rules, and looks for
-   what breaks: other Android versions, updates over old data, both devices of a pair, being killed at any moment, large text, no network.
+   what breaks, in proportion to the change (a one-line change needs no look at the whole app): other Android versions, updates over old data, both devices of a pair, being killed at any moment, large text, no network.
    Its findings are claims: **check each one in the code**. Every real High or Medium one is fixed and looked at again; twice at most, then the lead is dropped.
    What it found and what became of it goes where that app keeps its reviews (LinkMeter: `docs/PRERELEASE_REVIEW_v0.2.N.md`, needed for its release).
 5. Read the whole diff once more yourself. Anything in it that isn't needed goes out.
@@ -107,8 +120,10 @@ A step can't be done, or it fails twice: no release. Keep the branch, note it wi
 
 - Release exactly as the app's own `CLAUDE.md` says. **One release a run**, and none while an earlier automatic update of the same app is
   red or not tested by the lab yet.
-- Keep the change in as few commits as possible, so that `git revert` of them is the whole undo. Write their ids into the app's `HANDOFF.md`.
+- Keep the change in as few commits as possible and write their ids into the app's `HANDOFF.md`, with one sentence on how to undo it. (Where every save also
+  touches the notes, as in LinkMeter, the undo is the reverse of those commits in `app/` and the tests; the notes stay.)
 - `python3 -m lab.note done --app NAME --did released --version V --says ... --shown ... --look ... --undo ...`
+- Check the release itself: the file is there, its version is higher, its signing key is the same as before.
 - **One message to the owner for this update**, in plain words, short: which app and version; what got better; how that was shown (with the number);
   what still needs a look on the device; how to undo it. A run that released nothing sends **no** message.
 - The nightly test takes the new version the next night by itself.
@@ -122,8 +137,10 @@ Until the new release is out, a switch in the app's settings is the quickest way
 
 ## 8. Usage
 
-- One run a week for each app, never two at once. Aim at 100,000 to 150,000 tokens written by Claude for a run that releases something; a run that
-  finds nothing should stay under 40,000. (For comparison: a small LinkMeter fix took 66,000, a Swoop fix 112,000, a LinkMeter feature 170,000.)
+- One run a week for each app, never two at once.
+- **Measured, first complete run** (LinkMeter, 2026-12-24, a one-line repair with its tests and its own check on simulated devices): 39 minutes of work and 536,000
+  tokens for the run, 24 minutes and 481,000 tokens for the reviewer, as Claude Code counts them for a helper (reading and writing together). About one million
+  tokens for a released update, then. A run that finds nothing should stay well under a third of that.
 - So: one lead, one change, one reviewer, at most two rounds of repairs. No other helpers. Read the parts of a file you need, not whole repositories.
 - Waiting for GitHub costs nothing if you don't look every minute: look after about 15 minutes, or let the end of the run wake you.
 - Usage is running low, or the work turns out twice as big: save, note the exact next step, stop. The next run carries on.

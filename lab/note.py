@@ -7,7 +7,9 @@ python3 -m lab.note start --app Kestrel                          takes the run; 
 python3 -m lab.note step  --says "..." [--branch claude/x]       where the run stands, after every finished step
 python3 -m lab.note idea  --app Swoop --says "..." --why "..."   listed for the owner, never built by itself
 python3 -m lab.note done  --app Kestrel --did released --version V --says "what got better" --shown "how that was shown" --look "what still needs a look" --undo "how"
-python3 -m lab.note done  --app Kestrel --did nothing --says "what was looked at"
+python3 -m lab.note done  --app Kestrel --did nothing --area "start" --says "what was looked at, and why nothing was worth it"
+python3 -m lab.note done  --app Kestrel --did stopped --says "what is ready, what is missing"      its branch stays; the next run finishes it
+(--area: the part of the code that was looked at, for a lead from section 2, point 6)
 python3 -m lab.note undone --app Kestrel --version V --says "why"   an automatic update was taken back; this also closes the run
 The file improve/STOP on the branch main stops every new run."""
 import argparse
@@ -74,7 +76,7 @@ def change(d, a, t):
             raise SystemExit("no run for %s was started" % a.app)
         if a.did == "released" and not all((a.version, a.says, a.shown, a.look, a.undo)):
             raise SystemExit("a released update needs --version --says --shown --look --undo")
-        d["log"].append({"at": t, "app": a.app, "did": a.did, "version": text(a.version, 60), "says": text(a.says), "shown": text(a.shown), "look": text(a.look), "undo": text(a.undo)})
+        d["log"].append({"at": t, "app": a.app, "did": a.did, "version": text(a.version, 60), "says": text(a.says), "shown": text(a.shown), "look": text(a.look), "undo": text(a.undo), "branch": run["branch"], "area": text(a.area, 60)})
         d["running"] = None
     elif a.what == "undone":
         hit = [x for x in d["log"] if x["app"] == a.app and x["version"] == a.version and x["did"] == "released"]
@@ -84,6 +86,14 @@ def change(d, a, t):
         if run and run["app"] == a.app:
             d["running"] = None
     return d
+
+
+def unfinished(log, app):
+    """The entry of the app's last run when that stopped with work on a branch. Stopped twice in a row: nobody can finish it, so it no longer goes first."""
+    mine = [x for x in log if x["app"] == app]
+    if mine and mine[-1]["did"] == "stopped" and mine[-1].get("branch") and not (len(mine) > 1 and mine[-2]["did"] == "stopped"):
+        return mine[-1]
+    return None
 
 
 def stopped(here):
@@ -106,7 +116,7 @@ def main(argv=None):
     p.add_argument("what", choices=["show", "start", "step", "idea", "done", "undone"])
     p.add_argument("--app", choices=APPS)
     p.add_argument("--did", choices=["released", "nothing", "stopped"])
-    for x in ("says", "why", "version", "shown", "look", "undo", "branch"):
+    for x in ("says", "why", "version", "shown", "look", "undo", "branch", "area"):
         p.add_argument("--" + x, default="")
     a = p.parse_args(argv)
     if a.what in ("start", "idea", "done", "undone") and not a.app or a.what == "done" and not a.did or a.what in ("step", "idea", "done", "undone") and not a.says:
