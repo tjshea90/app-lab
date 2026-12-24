@@ -1,8 +1,40 @@
 {
- "at": "2026-12-24T20:54:11Z",
- "lab": "6b33b468f63e",
- "run": "51661559587",
+ "at": "2026-12-24T21:52:39Z",
+ "lab": "e5ebc92cd44f",
+ "run": "51669558124",
  "tested": [
+  {
+   "app": "Kestrel",
+   "confirmed": false,
+   "new": "0.3.0-alpha171",
+   "profile": "default",
+   "role": "browser",
+   "status": "green"
+  },
+  {
+   "app": "LinkMeter",
+   "confirmed": false,
+   "new": "0.2.353",
+   "profile": "default",
+   "role": "phone",
+   "status": "green"
+  },
+  {
+   "app": "LinkMeter",
+   "confirmed": false,
+   "new": "0.2.353",
+   "profile": "default",
+   "role": "tablet",
+   "status": "green"
+  },
+  {
+   "app": "Swoop",
+   "confirmed": false,
+   "new": "0.7.0-alpha40",
+   "profile": "default",
+   "role": "keyboard",
+   "status": "green"
+  },
   {
    "app": "TikLive",
    "confirmed": false,
@@ -18,7 +50,16 @@
    "profile": "default",
    "role": "tablet",
    "status": "green"
+  },
+  {
+   "app": "yt-lite",
+   "confirmed": false,
+   "new": "m37-quick-start",
+   "profile": "default",
+   "role": "app",
+   "status": "green"
   }
  ],
+ "trouble": [],
  "v": 1
 }
