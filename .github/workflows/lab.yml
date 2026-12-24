@@ -9,6 +9,7 @@ on:
       new: { description: 'Version to test', type: string, default: '' }
       role: { description: 'Part of the app (empty: all)', type: string, default: '' }
       profile: { description: 'Settings profile (empty: the app''s defaults)', type: string, default: '' }
+      branch: { description: 'Test this branch of the app instead of a release (new: any name for it)', type: string, default: '' }
       copies: { description: 'Machines for each part', type: string, default: '1' }
 
 permissions:
@@ -25,6 +26,7 @@ jobs:
       todo: ${{ steps.p.outputs.todo }}
       count: ${{ steps.p.outputs.count }}
       mode: ${{ steps.p.outputs.mode }}
+      build: ${{ steps.p.outputs.build }}
     env:
       GH_TOKEN: ${{ github.token }}
       APP: ${{ inputs.app }}
@@ -32,6 +34,7 @@ jobs:
       NEW: ${{ inputs.new }}
       ROLE: ${{ inputs.role }}
       PROFILE: ${{ inputs.profile }}
+      BRANCH: ${{ inputs.branch }}
       COPIES: ${{ inputs.copies }}
     steps:
       - uses: actions/checkout@v4
@@ -42,11 +45,35 @@ jobs:
           python3 -m unittest discover -s tests
           mkdir -p res; if git fetch -q --depth 1 origin results; then git archive FETCH_HEAD | tar x -C res; fi
           echo "mode=$([ -n "$NEW" ] && echo byhand || echo nightly)" >> "$GITHUB_OUTPUT"
-          python3 -m lab.plan --results res --app "$APP" --old "$OLD" --new "$NEW" --role "$ROLE" --profile "$PROFILE" --copies "${COPIES:-1}"
+          python3 -m lab.plan --results res --app "$APP" --old "$OLD" --new "$NEW" --role "$ROLE" --profile "$PROFILE" --branch "$BRANCH" --copies "${COPIES:-1}"
+
+  # A version that is not released yet, built from a branch of the app's own repository, exactly as its release workflow builds it.
+  build:
+    needs: plan
+    if: inputs.branch != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      B: ${{ needs.plan.outputs.build }}
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ fromJSON(needs.plan.outputs.build).java }}
+      - name: Build
+        run: |
+          set -euo pipefail
+          get() { jq -r ".$1" <<< "$B"; }
+          git clone -q --depth 1 --branch "$(get branch)" "https://github.com/$(get repo)" src
+          cd src; git log -1 --format='built from %H'
+          ./gradlew --no-daemon "$(get task)" --console=plain 2>&1 | tail -40
+          cp $(get apk) ../candidate.apk; ls -l ../candidate.apk; sha256sum ../candidate.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: candidate, path: candidate.apk, retention-days: 30 }
 
   test:
-    needs: plan
-    if: needs.plan.outputs.count > 0
+    needs: [plan, build]
+    if: ${{ !cancelled() && needs.plan.outputs.count > 0 && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
     strategy:
       fail-fast: false
       max-parallel: 6

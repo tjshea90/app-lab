@@ -1,12 +1,15 @@
 """The lab's own logic, without a device."""
 import copy
+import argparse
+import contextlib
 import glob
+import io
 import json
 import os
 import tempfile
 import unittest
 
-from lab import judge, parse, plan, profiles, save
+from lab import compare, judge, note, parse, plan, profiles, save, turn
 
 
 def stat(pid, name, ticks, start):
@@ -258,6 +261,54 @@ class Profiles(unittest.TestCase):
                 sw = role.get("switches")
                 if sw:
                     self.assertIn(sw["file"], role["data"])
+
+
+class Improve(unittest.TestCase):
+    """The tools of the automatic improvement runs (IMPROVE.md)."""
+
+    def do(self, d, t, what, **k):
+        a = argparse.Namespace(**dict({x: "" for x in ("app", "did", "says", "why", "version", "shown", "look", "undo", "branch")}, what=what, **k))
+        return note.change(d, a, t)
+
+    def book(self):
+        return {"v": 1, "running": None, "log": [], "ideas": []}
+
+    def test_never_two_at_once_and_a_cut_off_run_is_carried_on(self):
+        d = self.do(self.book(), "2026-12-24T10:00:00Z", "start", app="Kestrel")
+        d = self.do(d, "2026-12-24T11:00:00Z", "step", says="test written", branch="claude/x")
+        with self.assertRaisesRegex(SystemExit, "Never two at once"):
+            self.do(d, "2026-12-24T12:00:00Z", "start", app="Swoop")
+        with self.assertRaisesRegex(SystemExit, "Finish that one first"):
+            self.do(d, "2026-12-24T16:00:00Z", "start", app="Swoop")
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            d = self.do(d, "2026-12-24T16:00:00Z", "start", app="Kestrel")
+        self.assertIn("claude/x, last step: test written", said.getvalue())
+        self.assertEqual(d["running"]["since"], "2026-12-24T10:00:00Z")
+
+    def test_an_update_needs_its_whole_story(self):
+        d = self.do(self.book(), "2026-12-24T10:00:00Z", "start", app="Swoop")
+        with self.assertRaisesRegex(SystemExit, "--undo"):
+            self.do(d, "2026-12-24T11:00:00Z", "done", app="Swoop", did="released", version="1", says="x", shown="y", look="z")
+        d = self.do(d, "2026-12-24T11:00:00Z", "done", app="Swoop", did="nothing", says="looked at the start")
+        self.assertEqual((d["running"], d["log"][0]["did"]), (None, "nothing"))
+        with self.assertRaises(SystemExit):
+            self.do(d, "2026-12-24T11:00:00Z", "done", app="Swoop", did="nothing", says="again")
+        with self.assertRaisesRegex(SystemExit, "too long"):
+            self.do(d, "2026-12-24T11:00:00Z", "idea", app="Swoop", says="x" * 401, why="y")
+
+    def test_whose_turn(self):
+        a = {"A": {"red": False, "last": "2026-12-20", "busy": False}, "B": {"red": False, "last": "", "busy": False},
+             "C": {"red": True, "last": "2026-12-23", "busy": False}, "D": {"red": True, "last": "", "busy": True}}
+        self.assertEqual(turn.order(a), ["C", "B", "A"])
+        self.assertEqual(turn.at_work([("main", 0, True), ("claude/a", 2, False), ("claude/b", 2, True), ("old", 40, False)]), [("claude/a", 2)])
+
+    def test_better_only_when_every_machine_says_so(self):
+        v = compare.verdict
+        self.assertEqual(v("processor", [2.0, 2.1, 2.2], [0.5, 0.6, 0.7]), "better")
+        self.assertEqual(v("processor", [0.5, 0.6, 0.7], [2.0, 2.1, 2.2]), "WORSE")
+        self.assertEqual(v("processor", [2.0, 2.1, 0.7], [0.5, 0.6, 0.8]), "can't tell")
+        self.assertEqual(v("memory MB", [22.0, 22.1, 22.2], [21.8, 21.9, 21.7]), "no difference that matters")
+        self.assertIn("needs three", v("memory MB", [22.0], [11.0]))
 
 
 if __name__ == "__main__":

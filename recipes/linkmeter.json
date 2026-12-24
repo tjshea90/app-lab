@@ -4,52 +4,150 @@
   "repo": "tjshea90/LinkMeter",
   "file": "LinkMeter-{version}.apk",
   "partner": "lab.LinkMeterPartner",
+  "build": {
+    "java": "17",
+    "task": "assembleRelease",
+    "apk": "app/build/outputs/apk/release/app-release.apk"
+  },
   "roles": {
     "phone": {
       "device": "phone",
       "about": "The phone side: the paired tablet uses it, then its connections break.",
-      "addresses": ["10.99.0.1", "198.51.100.10"],
-      "silent": ["198.51.100.66"],
+      "addresses": [
+        "10.99.0.1",
+        "198.51.100.10"
+      ],
+      "silent": [
+        "198.51.100.66"
+      ],
       "data": {
         "shared_prefs/cfg.xml": "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"mode\">phone</string>\n    <set name=\"trusted\">\n        <string>00112233445566778899aabbccddeeff</string>\n    </set>\n    <boolean name=\"ecoAuto\" value=\"true\" />\n    <string name=\"headsetName\">Made-up headset</string>\n    <long name=\"callsSeenAt\" value=\"1700000000000\" />\n</map>\n"
       },
       "keep": [
-        ["shared_prefs/cfg.xml", "mode"],
-        ["shared_prefs/cfg.xml", "trusted"],
-        ["shared_prefs/cfg.xml", "ecoAuto"],
-        ["shared_prefs/cfg.xml", "headsetName"],
-        ["shared_prefs/cfg.xml", "callsSeenAt"]
+        [
+          "shared_prefs/cfg.xml",
+          "mode"
+        ],
+        [
+          "shared_prefs/cfg.xml",
+          "trusted"
+        ],
+        [
+          "shared_prefs/cfg.xml",
+          "ecoAuto"
+        ],
+        [
+          "shared_prefs/cfg.xml",
+          "headsetName"
+        ],
+        [
+          "shared_prefs/cfg.xml",
+          "callsSeenAt"
+        ]
       ],
-      "setup": [["no-battery-limits"]],
-      "after_update": [["port", 8765, 60], ["port", 8767, 30]],
-      "partner_args": ["tablet", "00112233445566778899aabbccddeeff"],
+      "setup": [
+        [
+          "no-battery-limits"
+        ]
+      ],
+      "after_update": [
+        [
+          "port",
+          8765,
+          60
+        ],
+        [
+          "port",
+          8767,
+          30
+        ]
+      ],
+      "partner_args": [
+        "tablet",
+        "00112233445566778899aabbccddeeff"
+      ],
       "watches": [
-        {"name": "asleep", "says": "the phone lay still with its screen off", "screen": "off", "seconds": 300}
+        {
+          "name": "asleep",
+          "says": "the phone lay still with its screen off",
+          "screen": "off",
+          "seconds": 300
+        }
       ]
     },
     "tablet": {
       "device": "tablet",
       "about": "The tablet side: its internet goes through a stand-in phone, then those connections break.",
-      "addresses": ["10.99.0.1"],
+      "addresses": [
+        "10.99.0.1"
+      ],
       "silent": [],
       "data": {
         "shared_prefs/cfg.xml": "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"mode\">tablet</string>\n    <string name=\"token\">00112233445566778899aabbccddeeff</string>\n    <string name=\"host\">10.99.0.1</string>\n    <boolean name=\"fastWanted\" value=\"true\" />\n    <long name=\"interval\" value=\"10000\" />\n    <string name=\"tabletHeadsetAddr\">00:11:22:33:44:55</string>\n</map>\n"
       },
       "keep": [
-        ["shared_prefs/cfg.xml", "mode"],
-        ["shared_prefs/cfg.xml", "token"],
-        ["shared_prefs/cfg.xml", "host"],
-        ["shared_prefs/cfg.xml", "fastWanted"],
-        ["shared_prefs/cfg.xml", "interval"],
-        ["shared_prefs/cfg.xml", "tabletHeadsetAddr"]
+        [
+          "shared_prefs/cfg.xml",
+          "mode"
+        ],
+        [
+          "shared_prefs/cfg.xml",
+          "token"
+        ],
+        [
+          "shared_prefs/cfg.xml",
+          "host"
+        ],
+        [
+          "shared_prefs/cfg.xml",
+          "fastWanted"
+        ],
+        [
+          "shared_prefs/cfg.xml",
+          "interval"
+        ],
+        [
+          "shared_prefs/cfg.xml",
+          "tabletHeadsetAddr"
+        ]
       ],
-      "setup": [["allow", "ACTIVATE_VPN"], ["partner"]],
-      "after_update": [["interface", "tun", 120]],
-      "partner_args": ["phone", "00112233445566778899aabbccddeeff"],
-      "partner_file": ["linkmeter-status.json", "status.json"],
+      "setup": [
+        [
+          "allow",
+          "ACTIVATE_VPN"
+        ],
+        [
+          "partner"
+        ]
+      ],
+      "after_update": [
+        [
+          "interface",
+          "tun",
+          120
+        ]
+      ],
+      "partner_args": [
+        "phone",
+        "00112233445566778899aabbccddeeff"
+      ],
+      "partner_file": [
+        "linkmeter-status.json",
+        "status.json"
+      ],
       "watches": [
-        {"name": "screen-on", "says": "the tablet lay untouched with its screen on and the app in the background", "screen": "on", "seconds": 120},
-        {"name": "asleep", "says": "the tablet lay still with its screen off", "screen": "off", "seconds": 300}
+        {
+          "name": "screen-on",
+          "says": "the tablet lay untouched with its screen on and the app in the background",
+          "screen": "on",
+          "seconds": 120
+        },
+        {
+          "name": "asleep",
+          "says": "the tablet lay still with its screen off",
+          "screen": "off",
+          "seconds": 300
+        }
       ]
     }
   }

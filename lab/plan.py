@@ -19,6 +19,7 @@ from . import profiles
 
 GREY_TRIES = 3
 VERSION = re.compile(r"[0-9A-Za-z][0-9A-Za-z.\-]{0,40}")
+BRANCH = re.compile(r"[0-9A-Za-z][0-9A-Za-z._/-]{0,100}")
 
 
 def version_key(v):
@@ -123,8 +124,8 @@ def one_profile(results, r, path, rid, vs):
     return []
 
 
-def item(r, path, role, part, old, new, n, profile="default"):
-    return {"profile": profile, "app": r["app"], "recipe": path, "repo": r["repo"], "file": r["file"], "tag": r.get("tag", "v{version}"), "role": role, "device": part["device"], "old": old, "new": new,
+def item(r, path, role, part, old, new, n, profile="default", branch=""):
+    return {"profile": profile, "branch": branch, "app": r["app"], "recipe": path, "repo": r["repo"], "file": r["file"], "tag": r.get("tag", "v{version}"), "role": role, "device": part["device"], "old": old, "new": new,
             "n": n, "id": "%s-%s-%s%s-%d" % (r["app"], role, new, "" if profile == "default" else "-" + profile, n)}
 
 
@@ -137,25 +138,32 @@ def by_hand(a):
     else:
         sys.exit("no recipe for " + a.app)
     roles = [a.role] if a.role else list(r["roles"])
-    return [item(r, path, role, r["roles"][role], a.old, a.new, n + 1, a.profile or "default") for role in roles for n in range(a.copies)]
+    return [item(r, path, role, r["roles"][role], a.old, a.new, n + 1, a.profile or "default", a.branch) for role in roles for n in range(a.copies)]
 
 
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--results", required=True)
-    for x in ("app", "old", "new", "role", "profile"):
+    for x in ("app", "old", "new", "role", "profile", "branch"):
         p.add_argument("--" + x, default="")
     p.add_argument("--copies", type=int, default=1)
     a = p.parse_args(argv)
     if a.new and not (a.app and a.old):
         sys.exit("a test by hand needs the app, the old and the new version")
+    if a.branch and not (a.new and BRANCH.fullmatch(a.branch)):
+        sys.exit("a test of a branch needs its name and a name for the version (new)")
     if a.profile and not re.fullmatch(r"[a-z0-9-]{1,20}", a.profile):
         sys.exit("odd profile")
     for v in (a.old, a.new):
         if v and not VERSION.fullmatch(v):
             sys.exit("odd version " + v)
     todo = by_hand(a) if a.new else tonight(a.results, a.app or None)
-    line = "todo=" + json.dumps(todo)
+    build = {}
+    if a.branch:
+        with open(todo[0]["recipe"], encoding="utf-8") as f:
+            build = json.load(f).get("build") or sys.exit("this recipe does not say how the app is built")
+        build = dict(build, repo=todo[0]["repo"], branch=a.branch)
+    line = "todo=" + json.dumps(todo) + "\nbuild=" + json.dumps(build)
     print(line)
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:

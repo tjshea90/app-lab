@@ -6,6 +6,11 @@
   "tag": "kestrel-g-v{version}",
   "prereleases": true,
   "partner": "lab.WebPartner",
+  "build": {
+    "java": "21",
+    "task": ":geckoapp:assembleRelease",
+    "apk": "geckoapp/build/outputs/apk/release/*.apk"
+  },
   "roles": {
     "browser": {
       "device": "tablet-arm",

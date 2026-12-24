@@ -4,6 +4,11 @@
   "repo": "tjshea90/yt-lite",
   "file": "YTLite-{version}.apk",
   "tag": "{version}",
+  "build": {
+    "java": "21",
+    "task": ":android:assembleRelease",
+    "apk": "android/build/outputs/apk/release/*.apk"
+  },
   "roles": {
     "app": {
       "device": "tablet-arm",

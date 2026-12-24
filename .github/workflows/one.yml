@@ -25,12 +25,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: actions/download-artifact@v4
+        if: ${{ fromJSON(inputs.t).branch != '' }}
+        with: { name: candidate, path: w }
       - name: The two releases and the stand-in partner
         run: |
           set -euo pipefail
           mkdir -p w out
           get() { jq -r ".$1" <<< "$T"; }
           for which in old new; do
+            if [ $which = new ] && [ -f w/candidate.apk ]; then mv w/candidate.apk w/new.apk; continue; fi
             v=$(get $which); f=$(get file); f=${f//\{version\}/$v}
             tag=$(get tag); tag=${tag//\{version\}/$v}
             gh release download "$tag" -R "$(get repo)" -p "$f" -O "w/$which.apk"
