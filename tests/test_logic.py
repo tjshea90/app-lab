@@ -101,6 +101,14 @@ class Judge(unittest.TestCase):
             r["events"]["kept"] = {"mode in cfg.xml": ["phone", now]}
             self.assertEqual(judge.judge(r)[0], "red")
 
+    def test_a_real_crash_as_android_17_writes_it(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "crash-real.txt"), encoding="utf-8") as f:
+            log = f.read()
+        got = parse.crashes(log, "com.tj.linkmeter")
+        self.assertEqual([(c["kind"], c["who"], c["own"]) for c in got], [("java", "com.tj.linkmeter", True)])
+        self.assertIn("CrashedByAdbException", got[0]["text"])
+        self.assertEqual(parse.crashes(log, "com.tj"), [])
+
     def test_own_crash_is_red_and_androids_own_is_grey(self):
         r = run()
         r["events"]["crashes"] = [{"kind": "java", "who": "a", "own": True, "text": "FATAL EXCEPTION: main\nProcess: a, PID: 1\njava.lang.IllegalStateException: x"}]

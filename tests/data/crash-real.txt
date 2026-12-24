@@ -1,0 +1,10 @@
+12-24 21:10:17.781  5363  5363 E AndroidRuntime: FATAL EXCEPTION: main
+12-24 21:10:17.781  5363  5363 E AndroidRuntime: Process: com.tj.linkmeter, PID: 5363
+12-24 21:10:17.781  5363  5363 E AndroidRuntime: android.app.RemoteServiceException$CrashedByAdbException: shell-induced crash
+12-24 21:10:17.781  5363  5363 E AndroidRuntime: 	at android.app.ActivityThread.throwRemoteServiceException(ActivityThread.java:2505)
+12-24 21:10:17.781  5363  5363 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mthrowRemoteServiceException(ActivityThread.java:0)
+12-24 21:10:17.781  5363  5363 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2860)
+12-24 21:10:17.781  5363  5363 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+12-24 21:10:17.781  5363  5363 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-24 21:10:17.781  5363  5363 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:285)
+12-24 21:10:17.781  5363  5363 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:390)

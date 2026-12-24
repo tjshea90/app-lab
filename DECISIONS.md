@@ -59,3 +59,11 @@ docs/REVIEW_2026-12-24.md:
 - **Updated from the newest version that was not found broken**: otherwise the repair of a broken version could never be tested.
 - **The lab's own check**: faults made on purpose, to show that the lab sees more than busy threads.
 - Written down as the code already did it: what "did not stay open" means, three grey nights, and a second machine that could not say.
+
+## 2026-12-24, 21:20Z: the proof again after the repairs (commit 34f1f00): **passed**
+
+Runs 51666961226 and 51666964067, six fresh machines, same limit and rules: v0.2.343 red three times (`fast-relay` 99.3, 99.4 and 99.3 % of a core), v0.2.345
+green three times (0.00 %). Nothing was repeated.
+
+**The lab's own check**, faults made on purpose in v0.2.353, one machine each: a crash after the update (51666967145), its data taken away (51666970023) and the app
+ended before its rest (51666972966) all came out red, each for its own reason. The real crash text is now a test (tests/data/crash-real.txt).
