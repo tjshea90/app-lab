@@ -9,8 +9,11 @@
   Three faults made on purpose were all found.
 - **Separate review done** (docs/REVIEW_2026-12-24.md): 15 findings, all repaired.
 - **Kestrel's and yt-lite's releases hold only ARM code.** They run on Google's Android 11 image that translates it; no other machine is needed.
-- **In progress:** the first run in nightly mode with the repaired lab (results from before the repairs were moved to `before-review/` on the branch `results`);
-  then one complete trial of `IMPROVE.md`. The schedule for the automatic improvement runs is set up by the owner's main chat, not here.
+- **First full round in nightly mode** (run 51669558124, 21:52Z): LinkMeter 0.2.353 and TikLive 1.0.52 (phone and tablet), Kestrel 0.3.0-alpha171, Swoop
+  0.7.0-alpha40 and yt-lite m37: seven tests, seven green, no findings. (Results from before the review's repairs: `before-review/` on the branch `results`.)
+- **First complete improvement run** (LinkMeter, `improve.json` on the branch `results`): a fresh session followed `IMPROVE.md` from the start, found and repaired one
+  fault, measured it here (51671177882 against 51671197306), one fresh reviewer, release. What it showed to be missing in the rulebook and the tools is repaired.
+- **Exact next step:** nothing is open here. The schedule for the automatic improvement runs is set up by the owner's main chat (IMPROVE.md, section 10).
 - **Steps 2 and 3 of the plan** (a 60 minute watch, comparisons of experiments) are not started and need the owner's word.
 - **Files touched:** everything here is new. `lab/run.py` runs one test, `lab/parse.py` reads Android's output, `lab/judge.py` decides,
   `lab/plan.py` picks what to test, `lab/save.py` stores it.
