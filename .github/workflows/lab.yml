@@ -117,6 +117,7 @@ jobs:
               for d in logs/logs-*; do
                 n=${d#logs/logs-}; o="res/byhand/$GITHUB_RUN_ID"; mkdir -p "$o"
                 for f in run.log partner.log crash.log; do [ -f "$d/out/$f" ] && head -c 60000 "$d/out/$f" > "$o/$n.$f" || true; done
+                [ -f "$d/out/device.log" ] && head -c 400000 "$d/out/device.log" | gzip -9 > "$o/$n.device.log.gz" || true
               done
             fi
             (cd res && git add -A && (git diff --cached --quiet || git commit -qm "$MODE run $GITHUB_RUN_ID") && git push -q origin HEAD:refs/heads/results) && exit 0

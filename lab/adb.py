@@ -16,8 +16,9 @@ GONE = ("error: device offline", "error: no devices", "no devices/emulators foun
 
 
 class Adb:
-    def __init__(self, log=None):
+    def __init__(self, log=None, record=None):
         self.log = log or (lambda s: None)
+        self.record = record  # a file that keeps what the device said, word for word: the recorded output of the offline tests, and for finding mistakes
 
     def raw(self, args, t=60, data=None):
         """(return code, output) of one adb command; -1 when it did not end in time."""
@@ -45,6 +46,9 @@ class Adb:
             if "alive" not in out2:
                 raise DeviceFailed("the simulated device no longer answers")
             self.log("no end within %d s: %s" % (t, cmd[:120]))
+        if self.record and not cmd.startswith(("logcat", "cat " + "/data/data")):
+            self.record.write("$ %s\n%s\n" % (cmd[:300], out if len(out) < 5000 else out[:4000] + "\n[... %d more letters ...]\n" % (len(out) - 4000)))
+            self.record.flush()
         return out
 
     def prop(self, name):

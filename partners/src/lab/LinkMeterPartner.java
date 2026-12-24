@@ -313,7 +313,12 @@ public final class LinkMeterPartner {
                             c.write(ByteBuffer.wrap(new byte[] {0}));
                             c.close();
                         } else if (port == NEVER_ANSWERED) {
+                            // a real phone gives a server that stays silent 15 seconds and then says so (FastRelayCore.CONNECT_MS); without that answer
+                            // the tablet rightly takes the phone itself for lost and switches its fast way off
                             LEFT.add(c);
+                            Thread.sleep(15_000);
+                            c.write(ByteBuffer.wrap(new byte[] {2}));
+                            c.close();
                         } else if (ASKED.containsKey(port)) {
                             c.socket().setSendBufferSize(64 * 1024);
                             c.write(ByteBuffer.wrap(new byte[] {0}));
@@ -322,7 +327,7 @@ public final class LinkMeterPartner {
                             c.write(ByteBuffer.wrap(new byte[] {1})); // everything else on the device that wants the internet: refused
                             c.close();
                         }
-                    } catch (IOException e) {
+                    } catch (IOException | InterruptedException e) {
                         // that one is gone
                     }
                 });

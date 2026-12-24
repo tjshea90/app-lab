@@ -28,7 +28,7 @@ class Run:
         self.t0 = time.time()
         os.makedirs(a.out, exist_ok=True)
         self.logf = open(os.path.join(a.out, "run.log"), "a", encoding="utf-8")
-        self.adb = Adb(self.log)
+        self.adb = Adb(self.log, open(os.path.join(a.out, "device.log"), "w", encoding="utf-8"))
         self.sh = self.adb.sh
         self.uid = None
         self.partner_on = False
@@ -309,7 +309,7 @@ class Run:
         c = parse.cpu(samples)
         if c is None:
             raise DeviceFailed("the device's clock stood still during the watch")
-        state = self.sh("dumpsys power | grep -m1 mWakefulness=; dumpsys deviceidle get deep").split()
+        state = self.sh("dumpsys power 2>/dev/null | grep -m1 mWakefulness=; dumpsys deviceidle get deep").split()
         b = parse.battery(self.sh("dumpsys batterystats --checkin " + self.pkg), self.uid)
         pids = parse.pids(self.sh("ps -A -o PID,UID,NAME"), self.uid)
         mem = {}
@@ -326,7 +326,7 @@ class Run:
         out = {"name": w["name"], "says": w["says"], "judged": w.get("judged", True), "seconds": c["seconds"], "settled": settled, "state": " ".join(state),
                "total": parse.percent(c["total_ms"], c["seconds"]),
                "threads": {n: parse.percent(ms, c["seconds"]) for n, ms in sorted(c["threads"].items(), key=lambda x: -x[1]) if ms > 0},
-               "processes": len(pids), "restarts": c["started_during"], "mem": mem, "thread_count": count["threads"], "open_files": count["files"],
+               "android_cpu_ms": b["cpu_ms"], "processes": len(pids), "restarts": c["started_during"], "mem": mem, "thread_count": count["threads"], "open_files": count["files"],
                "wakelocks": sorted(set(b["wakelocks"]) | set(parse.wakelocks(self.sh("dumpsys power"), self.uid))), "wakelock_ms": b["wakelocks"],
                "alarms": parse.alarms(self.sh("dumpsys alarm"), self.pkg), "alarm_wakeups": b["alarms"], "jobs": parse.jobs(self.sh("dumpsys jobscheduler"), self.pkg),
                "net_bytes": b["net_bytes"], "log_lines": sum(1 for x in lines if (m := re.match(r"^\w/.*?\(\s*(\d+)\)", x)) and m.group(1) in mine)}
