@@ -1,6 +1,12 @@
 {
  "v": 1,
- "running": null,
+ "running": {
+  "app": "LinkMeter",
+  "since": "2026-12-24T22:04:04Z",
+  "last": "2026-12-24T22:04:04Z",
+  "branch": "",
+  "step": "started"
+ },
  "log": [
   {
    "at": "2026-12-24T22:02:25Z",
