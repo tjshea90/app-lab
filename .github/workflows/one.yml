@@ -32,13 +32,14 @@ jobs:
           get() { jq -r ".$1" <<< "$T"; }
           for which in old new; do
             v=$(get $which); f=$(get file); f=${f//\{version\}/$v}
-            gh release download "v$v" -R "$(get repo)" -p "$f" -O "w/$which.apk"
+            tag=$(get tag); tag=${tag//\{version\}/$v}
+            gh release download "$tag" -R "$(get repo)" -p "$f" -O "w/$which.apk"
           done
           ls -l w; sha256sum w/*.apk
           lab/partner.sh
           if [ "${{ inputs.mode }}" = nightly ] && git fetch -q --depth 1 origin results; then
             mkdir -p res && git archive FETCH_HEAD | tar x -C res
-            python3 -m lab.before --results res --app "$(get app)" --role "$(get role)" --version "$(get new)" --out w/before.json
+            python3 -m lab.before --results res --app "$(get app)" --role "$(get role)" --version "$(get new)" --profile "$(get profile)" --out w/before.json
           fi
       - name: The simulated device
         run: lab/device.sh "$(jq -r .device <<< "$T")"
@@ -46,7 +47,7 @@ jobs:
         timeout-minutes: 35
         run: |
           get() { jq -r ".$1" <<< "$T"; }
-          python3 -u -m lab.run --recipe "$(get recipe)" --role "$(get role)" --old "$(get old)=w/old.apk" --new "$(get new)=w/new.apk" --out out --before w/before.json
+          python3 -u -m lab.run --recipe "$(get recipe)" --role "$(get role)" --old "$(get old)=w/old.apk" --new "$(get new)=w/new.apk" --profile "$(get profile)" --out out --before w/before.json
       - name: The emulator's own words
         if: failure()
         run: tail -30 w/emulator.log w/sdk.log w/avd.log || true

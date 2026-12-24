@@ -1,0 +1,77 @@
+{
+  "app": "Swoop",
+  "package": "app.swoop.keyboard",
+  "repo": "tjshea90/Keyboard",
+  "file": "swoop-{version}.apk",
+  "tag": "swoop-v{version}",
+  "prereleases": true,
+  "roles": {
+    "keyboard": {
+      "device": "tablet",
+      "about": "The keyboard is chosen, types into a text box, then rests while another screen is open.",
+      "data": {
+        "shared_prefs/swoop.xml": "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <int name=\"theme\" value=\"1\" />\n    <int name=\"key_height\" value=\"2\" />\n    <boolean name=\"glide_typing\" value=\"true\" />\n</map>\n"
+      },
+      "keep": [
+        [
+          "shared_prefs/swoop.xml",
+          "theme"
+        ],
+        [
+          "shared_prefs/swoop.xml",
+          "key_height"
+        ],
+        [
+          "shared_prefs/swoop.xml",
+          "glide_typing"
+        ]
+      ],
+      "does": [
+        [
+          "keyboard",
+          "app.swoop.keyboard/.KeysService"
+        ],
+        [
+          "types",
+          "Tap here to type",
+          6
+        ]
+      ],
+      "switches": {
+        "file": "shared_prefs/swoop.xml",
+        "on_off": {
+          "glide_typing": true,
+          "trail": true,
+          "suggestions": true,
+          "auto_fix": true,
+          "capitalize_i": true,
+          "auto_caps": true,
+          "auto_space_punct": true,
+          "double_space_period": true,
+          "space_slide": true,
+          "float_enabled": true,
+          "learn_typing": true,
+          "number_row": true,
+          "show_globe": false,
+          "key_preview": true,
+          "haptics": true,
+          "sound": false
+        }
+      },
+      "watches": [
+        {
+          "name": "screen-on",
+          "says": "the tablet lay untouched with its screen on and the keyboard closed",
+          "screen": "on",
+          "seconds": 120
+        },
+        {
+          "name": "asleep",
+          "says": "the tablet lay still with its screen off",
+          "screen": "off",
+          "seconds": 300
+        }
+      ]
+    }
+  }
+}

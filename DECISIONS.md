@@ -17,3 +17,11 @@
   because those are the devices the apps are used on.
 - **2026-12-24:** the stand-in partner runs inside the simulated device, on addresses that exist only there. Nothing depends on the
   internet, and a reset arrives as a real reset.
+
+## 2026-12-24, 20:20Z: three additions to RULES.md, written before any of them had run
+
+- **"What an app must still be able to do":** needed for apps without a stand-in partner (a keyboard, a browser). The old version goes first
+  on the same device, so a test that is out of date can't be mistaken for a fault. Nothing in the existing rules changes.
+- **Settings profiles:** from the approved plan (its step 2), now for the four apps the owner named.
+- **ARM-only apps:** the plan's one-time try. If the translated device doesn't work, those two apps leave the nightly run again.
+- The limit of 3 %, the watch and the proof are unchanged.

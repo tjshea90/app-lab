@@ -7,7 +7,7 @@ happens to make a particular run pass or fail.
 
 | Result | When |
 | --- | --- |
-| **red** | The app's process ended through a crash of its own, the update failed, made-up data was lost, the app did not start or stay open, or it used too much processor time while idle. |
+| **red** | The app's process ended through a crash of its own, the update failed, made-up data was lost, the app did not start or stay open, it no longer does something the version before still did on the same device, or it used too much processor time while idle. |
 | **amber** | Something to know, not a fault: a freeze, a kill for low memory, an alarm, job, wake lock or permission that the version tested before did not have, clearly more memory, size or log lines, or a red that did not repeat. |
 | **grey** | The test itself did not work: the device failed, a step or a port was not found, the stand-in partner could not connect, or Android's own libraries crashed. Says "test out of date" or "device failed". It never counts against the app. |
 | **green** | None of the above. |
@@ -46,12 +46,33 @@ the whole watch, like a paused video or an app that has not noticed.
 An app that only answers its partner (TikLive's helper) gets the near side's half of the table: before a word is said, after half a
 request, and while it waits for the answer. TikLive's player gets a stream that closes, one that is reset and one that falls silent.
 
+## What an app must still be able to do
+
+A recipe can name a few plain actions ("choose this keyboard, tap the text box, tap six keys, the letters arrive"; "open this page, the page
+reports that it has loaded"). The **old version does them first**, on the same device, minutes earlier:
+
+- It fails there already: the test is out of date, grey. It never counts against the app.
+- It works there and fails with the new version: red, and like every red only confirmed when a second machine shows the same.
+
+## Settings profiles
+
+An app's on/off switches in a few fixed combinations: its own defaults, all on, all off, and mixes in which every pair of switches meets in
+all four ways. A new version is always tested with the defaults first. On nights with nothing new, one more combination of the newest
+version is tested for each app, until all are done. Same rules, same limits. They look for faults only and never say which setting is better.
+
+## Apps built only for ARM processors
+
+GitHub's machines have another kind of processor. Such an app runs on Google's Android 11 device, which translates the code. That device is
+slower and is not the owner's Android 10, so its numbers are only compared with the same device, and a fault found there is worded that way.
+
 ## Kept, never judged
 
 Start time and slow frames, old version against new in the same boot. Also memory by type, threads, open files, stored data,
 wake-ups, network bytes and app size.
 
 ## The proof the lab has to pass first
+
+(Also the lab's own check: whoever changes `lab/` or `partners/` runs it again before the change goes to `main`.)
 
 LinkMeter v0.2.343 has a known battery fault on the phone side; v0.2.345 has it fixed. Three runs of each, every run on its own
 fresh machine, with the same runner, recipe and limit (the commit is stored in each result):

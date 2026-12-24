@@ -21,7 +21,7 @@ def result(got, t):
         with open(p, encoding="utf-8") as f:
             return json.load(f)
     except (OSError, ValueError):
-        return {"v": 1, "app": t["app"], "role": t["role"], "old": t["old"], "new": t["new"], "profile": "default", "status": "grey", "watches": [],
+        return {"v": 1, "app": t["app"], "role": t["role"], "old": t["old"], "new": t["new"], "profile": t.get("profile", "default"), "status": "grey", "watches": [],
                 "events": {}, "starts": {}, "device": {"kind": t["device"]}, "seconds": 0, "run": os.environ.get("GITHUB_RUN_ID", ""),
                 "lab": os.environ.get("GITHUB_SHA", "")[:12], "at": now(),
                 "reasons": [judge.reason("grey", "device", "Device failed: the simulated device did not start, or the test was cut off.")]}
@@ -32,7 +32,7 @@ def now():
 
 
 def second(t):
-    return dict(t, n=t["n"] + 1, id="%s-%s-%s-%d" % (t["app"], t["role"], t["new"], t["n"] + 1))
+    return dict(t, n=t["n"] + 1, id=re.sub(r"\d+$", str(t["n"] + 1), t["id"]))
 
 
 def again(todo, got):
@@ -64,7 +64,7 @@ def save(todo, got, results, mode):
         kept.append(res)
     if mode == "nightly":
         write(os.path.join(results, "last-run.json"), {"v": 1, "at": now(), "run": os.environ.get("GITHUB_RUN_ID", ""), "lab": os.environ.get("GITHUB_SHA", "")[:12],
-              "tested": [{"app": r["app"], "role": r["role"], "new": r["new"], "status": r["status"], "confirmed": r.get("confirmed", False)} for r in kept]})
+              "tested": [{"app": r["app"], "role": r["role"], "new": r["new"], "profile": r.get("profile", "default"), "status": r["status"], "confirmed": r.get("confirmed", False)} for r in kept]})
     return kept
 
 
@@ -88,7 +88,7 @@ def main(argv=None):
     kept = save(todo, a.got, a.results, a.mode)
     lines = ["| App | Part | Version | Result |", "| --- | --- | --- | --- |"]
     for r in kept:
-        lines.append("| %s | %s | %s after %s | %s%s |" % (r["app"], r["role"], r["new"], r["old"], r["status"], " (confirmed)" if r.get("confirmed") else ""))
+        lines.append("| %s | %s%s | %s after %s | %s%s |" % (r["app"], r["role"], "" if r.get("profile", "default") == "default" else ", settings " + r["profile"], r["new"], r["old"], r["status"], " (confirmed)" if r.get("confirmed") else ""))
         for x in r["reasons"]:
             lines.append("| | | | %s: %s |" % (x["level"], x["text"].replace("|", "/").replace("\n", " ")))
     if not kept:

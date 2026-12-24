@@ -1,4 +1,5 @@
 """Reads what Android prints. Pure functions: tested with recorded output, no device needed."""
+import json
 import re
 
 TICK_MS = 10  # /proc counts processor time in hundredths of a second on every Android device
@@ -267,6 +268,21 @@ def deaths(events, pkg):
         if m and re.search(r",%s(?:[:,]|$)" % re.escape(pkg), m.group(1)):
             out.append(m.group(1).split(",", 3)[-1])
     return out
+
+
+def kept(name, text, key):
+    """One piece of an app's stored data: a preference (.xml), a value in a JSON file ("wl.0.title"), or a whole line of a text file."""
+    if name.endswith(".xml"):
+        return pref(text, key)
+    if name.endswith(".json"):
+        try:
+            v = json.loads(text)
+            for k in key.split("."):
+                v = v[int(k)] if isinstance(v, list) else v[k]
+        except (ValueError, KeyError, IndexError, TypeError):
+            return None
+        return v if isinstance(v, str) else json.dumps(v)
+    return key if key in text.splitlines() else None
 
 
 def pref(xml, name):

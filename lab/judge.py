@@ -48,6 +48,8 @@ def judge(res, before=None, limit=IDLE_LIMIT):
         out.append(reason("red", "start", "Version %s did not open after the update." % v))
     elif e.get("stayed") is False:
         out.append(reason("red", "start", "Version %s opened after the update but did not stay open." % v))
+    if e.get("lost"):
+        out.append(reason("red", "does", "Version %s no longer does what %s did on the same device a few minutes earlier: %s." % (v, res["old"], e["lost"])))
     for name, (was, now) in sorted(e.get("kept", {}).items()):
         if was != now:
             out.append(reason("red", "data", "The update to %s lost made-up data: %s was \"%s\" and is now %s." % (

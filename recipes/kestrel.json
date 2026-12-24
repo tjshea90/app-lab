@@ -1,0 +1,106 @@
+{
+  "app": "Kestrel",
+  "package": "app.kestrel.browser.gecko",
+  "repo": "tjshea90/Browser",
+  "file": "kestrel-g-{version}.apk",
+  "tag": "kestrel-g-v{version}",
+  "prereleases": true,
+  "partner": "lab.WebPartner",
+  "roles": {
+    "browser": {
+      "device": "tablet-arm",
+      "about": "The browser opens a page of a small web site inside the device, then rests with that page in the background.",
+      "addresses": [
+        "10.99.0.1"
+      ],
+      "breaks": false,
+      "partner_args": [
+        "10.99.0.1"
+      ],
+      "data": {
+        "shared_prefs/kestrel.xml": "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"search\">ddg</string>\n    <int name=\"text_zoom\" value=\"110\" />\n    <boolean name=\"pull_refresh\" value=\"false\" />\n    <boolean name=\"app_upd_auto\" value=\"false\" />\n</map>\n"
+      },
+      "keep": [
+        [
+          "shared_prefs/kestrel.xml",
+          "text_zoom"
+        ],
+        [
+          "shared_prefs/kestrel.xml",
+          "pull_refresh"
+        ],
+        [
+          "databases/browser.db",
+          "select count(*) from history where url like 'http://10.99.0.1:8080/%'"
+        ]
+      ],
+      "setup": [
+        [
+          "no-internet"
+        ],
+        [
+          "partner"
+        ]
+      ],
+      "does": [
+        [
+          "page",
+          "http://10.99.0.1:8080/",
+          "LOADED /loaded?",
+          180
+        ],
+        [
+          "page",
+          "http://10.99.0.1:8080/still",
+          "LOADED /loaded/still?",
+          120
+        ]
+      ],
+      "switches": {
+        "file": "shared_prefs/kestrel.xml",
+        "on_off": {
+          "sh_ads": true,
+          "sh_cos": true,
+          "sh_scripts": true,
+          "instant_back": true,
+          "extra_tracker_lists": true,
+          "block_popups": true,
+          "sh_cookies": true,
+          "sh_fp": true,
+          "sh_embeds": true,
+          "net_doh": true,
+          "net_preconnect": true,
+          "site_fixes": true,
+          "lab_buf": false,
+          "lab_font": true,
+          "last_look": true,
+          "lazy_start": true,
+          "light_motion": false,
+          "calm_pages": false,
+          "glide_typing": true
+        }
+      },
+      "watches": [
+        {
+          "name": "front",
+          "says": "a still page lay open and untouched on the screen",
+          "screen": "on",
+          "seconds": 120,
+          "front": true
+        },
+        {
+          "name": "screen-on",
+          "says": "the tablet lay untouched with its screen on and the browser in the background",
+          "screen": "on",
+          "seconds": 120
+        },
+        {
+          "name": "asleep",
+          "says": "the tablet lay still with its screen off",
+          "screen": "off",
+          "seconds": 300
+        }
+      ]
+    }
+  }
+}

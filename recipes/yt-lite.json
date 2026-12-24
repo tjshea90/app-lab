@@ -1,0 +1,98 @@
+{
+  "app": "yt-lite",
+  "package": "io.github.tjshea90.ytlite",
+  "repo": "tjshea90/yt-lite",
+  "file": "YTLite-{version}.apk",
+  "tag": "{version}",
+  "roles": {
+    "app": {
+      "device": "tablet-arm",
+      "about": "The app without any internet: its library, its settings and rest. Nothing is asked of YouTube.",
+      "data": {
+        "files/ytlite/library.json": "{\"subs\": {\"UCmadeup0000000000000001\": {\"name\": \"Made-up channel\", \"at\": 1700000000}}, \"wl\": [{\"id\": \"madeup00001\", \"title\": \"Made-up video one\", \"author\": \"Made-up channel\", \"authorId\": \"UCmadeup0000000000000001\", \"len\": 61}], \"hist\": [{\"id\": \"madeup00002\", \"title\": \"Made-up video two\", \"author\": \"Made-up channel\", \"authorId\": \"UCmadeup0000000000000001\", \"len\": 125, \"at\": 1700000000}], \"playlists\": {\"p1\": {\"title\": \"Made-up playlist\", \"items\": [], \"updated\": 1700000000}}}",
+        "files/ytlite/settings.json": "{\"quality\": 480, \"captionSize\": 120, \"skipReaderWork\": false, \"checkUpdates\": false, \"dark\": 2}"
+      },
+      "keep": [
+        [
+          "files/ytlite/library.json",
+          "wl.0.title"
+        ],
+        [
+          "files/ytlite/library.json",
+          "hist.0.title"
+        ],
+        [
+          "files/ytlite/library.json",
+          "playlists.p1.title"
+        ],
+        [
+          "files/ytlite/library.json",
+          "subs.UCmadeup0000000000000001.name"
+        ],
+        [
+          "files/ytlite/settings.json",
+          "quality"
+        ],
+        [
+          "files/ytlite/settings.json",
+          "captionSize"
+        ],
+        [
+          "files/ytlite/settings.json",
+          "dark"
+        ]
+      ],
+      "setup": [
+        [
+          "no-internet"
+        ]
+      ],
+      "does": [
+        [
+          "open"
+        ]
+      ],
+      "switches": {
+        "file": "files/ytlite/settings.json",
+        "on_off": {
+          "autoplay": true,
+          "captions": false,
+          "doubleTapSeek": true,
+          "swipeGestures": true,
+          "backgroundPlay": true,
+          "calm": false,
+          "hideThumbs": false,
+          "hideComments": false,
+          "homeOff": false,
+          "hideShorts": false,
+          "sortViews": false,
+          "longBuffer": false,
+          "glPicture": true,
+          "ambient": false,
+          "theater": false
+        }
+      },
+      "watches": [
+        {
+          "name": "front",
+          "says": "the app lay open and untouched on the screen",
+          "screen": "on",
+          "seconds": 120,
+          "front": true
+        },
+        {
+          "name": "screen-on",
+          "says": "the tablet lay untouched with its screen on and the app in the background",
+          "screen": "on",
+          "seconds": 120
+        },
+        {
+          "name": "asleep",
+          "says": "the tablet lay still with its screen off",
+          "screen": "off",
+          "seconds": 300
+        }
+      ]
+    }
+  }
+}

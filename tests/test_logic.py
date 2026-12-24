@@ -1,11 +1,12 @@
 """The lab's own logic, without a device."""
 import copy
+import glob
 import json
 import os
 import tempfile
 import unittest
 
-from lab import judge, parse, plan, save
+from lab import judge, parse, plan, profiles, save
 
 
 def stat(pid, name, ticks, start):
@@ -187,10 +188,76 @@ class Recipes(unittest.TestCase):
             with open(os.path.join(root, n)) as f:
                 r = json.load(f)
             for role in r["roles"].values():
-                self.assertIn(role["device"], ("phone", "tablet"))
+                self.assertIn(role["device"], ("phone", "tablet", "tablet-arm"))
                 self.assertTrue(role["watches"])
                 for name, key in role["keep"]:
-                    self.assertIsNotNone(parse.pref(role["data"][name], key), key)
+                    if not key.startswith("select "):
+                        self.assertIsNotNone(parse.kept(name, role["data"][name], key), key)
+
+
+class Profiles(unittest.TestCase):
+    SW = {"a": True, "b": False, "c": True, "d": False, "e": True}
+
+    def test_every_pair_of_switches_meets_in_all_four_ways(self):
+        t = profiles.table(self.SW)
+        rows = [dict(self.SW, **r) for r in t.values()]
+        for x in self.SW:
+            for y in self.SW:
+                if x < y:
+                    self.assertEqual({(r[x], r[y]) for r in rows}, {(p, q) for p in (True, False) for q in (True, False)})
+        self.assertEqual(t, profiles.table(self.SW))  # the same name always means the same settings
+        self.assertLessEqual(len(profiles.table({"s%d" % i: True for i in range(19)})), 13)
+
+    def test_seeds(self):
+        x = profiles.seed("shared_prefs/a.xml", '<map>\n    <boolean name="a" value="true" />\n</map>\n', {"a": False, "b": True})
+        self.assertEqual((parse.kept("a.xml", x, "a"), parse.kept("a.xml", x, "b")), ("false", "true"))
+        j = profiles.seed("s.json", '{"a": true, "n": {"t": ["x", "y"]}}', {"a": False})
+        self.assertEqual((parse.kept("s.json", j, "a"), parse.kept("s.json", j, "n.t.1"), parse.kept("s.json", j, "zz")), ("false", "y", None))
+
+    def test_profiles_take_turns_only_when_nothing_is_new(self):
+        r = {"app": "X", "repo": "o/x", "file": "X-{version}.apk", "roles": {"p": {"device": "tablet", "switches": {"file": "f", "on_off": self.SW}}}}
+        with tempfile.TemporaryDirectory() as d:
+            def keep(profile, status="green"):
+                p = os.path.join(d, "results", "X", "2.0")
+                os.makedirs(p, exist_ok=True)
+                with open(os.path.join(p, "p.%d.json" % (1 + len(os.listdir(p)))), "w") as f:
+                    json.dump({"status": status, "profile": profile, "new": "2.0", "recipe": "r"}, f)
+            keep("default")
+            got = [x["profile"] for x in plan.one_profile(d, r, "recipes/x.json", "r", ["2.0", "1.0"])]
+            self.assertEqual(got, ["all-on"])
+            keep("all-on")
+            got = plan.one_profile(d, r, "recipes/x.json", "r", ["2.0", "1.0"])
+            self.assertEqual((got[0]["profile"], got[0]["id"], save.second(got[0])["id"]), ("all-off", "X-p-2.0-all-off-1", "X-p-2.0-all-off-2"))
+            for name in profiles.table(self.SW):
+                keep(name)
+            self.assertEqual(plan.one_profile(d, r, "recipes/x.json", "r", ["2.0", "1.0"]), [])
+
+    def test_release_names_of_every_recipe(self):
+        def rel(tag, file, **k):
+            return dict({"tag_name": tag, "draft": False, "prerelease": False, "assets": [{"name": file}]}, **k)
+        k = {"tag": "kestrel-g-v{version}", "file": "kestrel-g-{version}.apk", "prereleases": True}
+        self.assertEqual(plan.versions(k, [rel("zz-probe-1", "x"), rel("kestrel-g-v0.3.0-alpha99", "kestrel-g-0.3.0-alpha99.apk", prerelease=True),
+                                           rel("kestrel-g-v0.3.0-alpha171", "kestrel-g-0.3.0-alpha171.apk", prerelease=True)]), ["0.3.0-alpha171", "0.3.0-alpha99"])
+        y = {"tag": "{version}", "file": "YTLite-{version}.apk"}
+        self.assertEqual(plan.versions(y, [rel("m9-old", "YTLite-m9-old.apk"), rel("m37-quick-start", "YTLite-m37-quick-start.apk")]), ["m37-quick-start", "m9-old"])
+        self.assertEqual(plan.versions({"file": "L-{version}.apk"}, [rel("v1.2", "L-1.2.apk"), rel("v1.3", "L-1.3.apk", prerelease=True)]), ["1.2"])
+
+    def test_what_the_old_version_could_do_counts_against_the_new_one(self):
+        res = {"new": "2", "old": "1", "watches": [], "events": {"lost": "the keyboard did not show for a text box", "opened": True, "stayed": True}}
+        status, why = judge.judge(res)
+        self.assertEqual((status, why[0]["check"]), ("red", "does"))
+
+    def test_every_recipe_names_only_known_steps(self):
+        from lab.steps import Steps
+        for p in glob.glob("recipes/*.json"):
+            with open(p, encoding="utf-8") as f:
+                r = json.load(f)
+            for role in r["roles"].values():
+                for s in role.get("does", []) + role.get("after_update", []) + [x for x in role.get("setup", []) if x[0] not in ("no-battery-limits", "allow", "no-internet", "partner")]:
+                    self.assertTrue(hasattr(Steps, "do_" + s[0].replace("-", "_")), s)
+                sw = role.get("switches")
+                if sw:
+                    self.assertIn(sw["file"], role["data"])
 
 
 if __name__ == "__main__":

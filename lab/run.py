@@ -11,8 +11,9 @@ import shlex
 import sys
 import time
 
-from . import judge, parse
+from . import judge, parse, profiles
 from .adb import Adb, DeviceFailed, StepFailed
+from .steps import Steps
 
 TMP = "/data/local/tmp/lab"
 STARTS = 5
@@ -31,11 +32,15 @@ class Run:
         self.adb = Adb(self.log, open(os.path.join(a.out, "device.log"), "w", encoding="utf-8"))
         self.sh = self.adb.sh
         self.uid = None
+        self.steps = Steps(self)
         self.partner_on = False
+        self.switches = profiles.table(self.role.get("switches", {}).get("on_off", {})).get(a.profile)
+        if self.switches is None:
+            sys.exit("no settings profile " + a.profile)
         self.events = {"grey": [], "crashes": [], "freezes": [], "kills": [], "kept": {}}
         self.old_v, self.old_apk = a.old.split("=", 1)
         self.new_v, self.new_apk = a.new.split("=", 1)
-        self.res = {"v": 1, "app": recipe["app"], "role": a.role, "old": self.old_v, "new": self.new_v, "profile": "default",
+        self.res = {"v": 1, "app": recipe["app"], "role": a.role, "old": self.old_v, "new": self.new_v, "profile": a.profile,
                     "events": self.events, "watches": [], "starts": {}, "apk_bytes": os.path.getsize(self.new_apk)}
 
     def log(self, s):
@@ -64,7 +69,7 @@ class Run:
                 "settings put system screen_off_timeout 1800000; settings put secure show_ime_with_hard_keyboard 0; settings put global stay_on_while_plugged_in 7; "
                 "settings put global verifier_verify_adb_installs 0; settings put global package_verifier_enable 0; locksettings set-disabled true; "
                 "input keyevent 224; wm dismiss-keyguard")
-        if self.role["device"] == "tablet":
+        if self.role["device"].startswith("tablet"):
             self.sh("settings put system font_scale 1.2")
         for ip in self.role.get("addresses", []):
             self.sh("ip addr add %s/32 dev lo" % ip)
@@ -106,10 +111,15 @@ class Run:
     def kept(self):
         files = {}
         out = {}
-        for name, key in self.role.get("keep", []):
+        mine = [[self.role["switches"]["file"], k] for k in self.switches]
+        for name, key in self.role.get("keep", []) + mine:
+            if key.startswith("select "):
+                # a row in the app's own database, as sqlite3 on the device prints it
+                out["%s in %s" % (key, name.split("/")[-1])] = self.sh("sqlite3 %s \"%s\"" % (self.data_path(name), key)).strip() or None
+                continue
             if name not in files:
                 files[name] = self.sh("cat " + self.data_path(name))
-            out["%s in %s" % (key, name.split("/")[-1])] = parse.pref(files[name], key)
+            out["%s in %s" % (key, name.split("/")[-1])] = parse.kept(name, files[name], key)
         return out
 
     def starts(self, which):
@@ -143,6 +153,8 @@ class Run:
         time.sleep(4)
         self.sh("am force-stop " + self.pkg)
         for name, text in self.role.get("data", {}).items():
+            if self.switches and name == self.role["switches"]["file"]:
+                text = profiles.seed(name, text, self.switches)
             local = os.path.join(self.a.out, "data.tmp")
             with open(local, "w", encoding="utf-8") as f:
                 f.write(text)
@@ -153,6 +165,7 @@ class Run:
                 p, TMP, self.uid, self.pkg))
         self.open()
         time.sleep(6)
+        self.use(self.old_v)
         self.seeded = self.kept()
         missing = [k for k, v in self.seeded.items() if v is None]
         if missing:
@@ -181,7 +194,7 @@ class Run:
         elif what == "partner":
             self.partner_start()
         else:
-            raise StepFailed("the recipe names a step the runner does not know: " + what)
+            self.steps.do(step)
 
     def update(self):
         self.sh("logcat -b all -c")
@@ -208,28 +221,25 @@ class Run:
         self.adb.shot(os.path.join(self.a.out, "new.png"))
         time.sleep(4)
         self.events["stayed"] = self.alive()
+        if self.events["stayed"]:
+            try:
+                self.use(self.new_v)
+            except StepFailed as e:
+                self.events["lost"] = str(e)  # the version before it did the same step on this device a few minutes ago
+            self.adb.shot(os.path.join(self.a.out, "used.png"))
         return True
+
+    def use(self, version):
+        """What the recipe says the app must be able to do. The old version goes first: only what works there can be a fault of the new one."""
+        for step in self.role.get("does", []):
+            self.steps.do(step)
+            self.log("%s: %s" % (version, " ".join(str(x) for x in step)[:120]))
 
     # ------------------------------------------------------------------------------------------- steps after the update
 
     def after_update(self):
         for step in self.role.get("after_update", []):
-            if step[0] == "port":
-                self.wait(lambda: parse.listening(self.sh("cat /proc/net/tcp /proc/net/tcp6"), step[1]), step[2],
-                          "after the update the app did not open its port %d" % step[1])
-            elif step[0] == "interface":
-                self.wait(lambda: re.search(r"^%s\d*\s" % step[1], self.sh("cat /proc/net/dev | sed 's/^ *//;s/:/ /'"), re.M), step[2],
-                          "after the update the app did not set up its network \"%s\"" % step[1])
-            else:
-                raise StepFailed("the recipe names a step the runner does not know: " + step[0])
-
-    def wait(self, ok, secs, otherwise):
-        end = time.time() + secs
-        while time.time() < end:
-            if ok():
-                return
-            time.sleep(2)
-        raise StepFailed(otherwise)
+            self.steps.do(step)
 
     def partner_start(self):
         if not self.r.get("partner") or self.partner_on:
@@ -245,7 +255,7 @@ class Run:
 
     def partner(self):
         """The stand-in uses the app, then breaks its connections in every way of the table; it holds what is left until the end."""
-        if not self.r.get("partner"):
+        if not self.r.get("partner") or not self.role.get("breaks", True):
             return
         self.partner_start()
         self.sh("touch %s/go" % TMP)
@@ -405,6 +415,7 @@ def main(argv=None):
         p.add_argument("--" + x, required=True)
     p.add_argument("--partner", default="w/partner.jar")
     p.add_argument("--before")
+    p.add_argument("--profile", default="default")
     a = p.parse_args(argv)
     with open(a.recipe, encoding="utf-8") as f:
         Run(a, json.load(f)).go()

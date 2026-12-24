@@ -8,6 +8,7 @@ on:
       old: { description: 'Version to update from', type: string, default: '' }
       new: { description: 'Version to test', type: string, default: '' }
       role: { description: 'Part of the app (empty: all)', type: string, default: '' }
+      profile: { description: 'Settings profile (empty: the app''s defaults)', type: string, default: '' }
       copies: { description: 'Machines for each part', type: string, default: '1' }
 
 permissions:
@@ -30,6 +31,7 @@ jobs:
       OLD: ${{ inputs.old }}
       NEW: ${{ inputs.new }}
       ROLE: ${{ inputs.role }}
+      PROFILE: ${{ inputs.profile }}
       COPIES: ${{ inputs.copies }}
     steps:
       - uses: actions/checkout@v4
@@ -40,7 +42,7 @@ jobs:
           python3 -m unittest discover -s tests
           mkdir -p res; if git fetch -q --depth 1 origin results; then git archive FETCH_HEAD | tar x -C res; fi
           echo "mode=$([ -n "$NEW" ] && echo byhand || echo nightly)" >> "$GITHUB_OUTPUT"
-          python3 -m lab.plan --results res --app "$APP" --old "$OLD" --new "$NEW" --role "$ROLE" --copies "${COPIES:-1}"
+          python3 -m lab.plan --results res --app "$APP" --old "$OLD" --new "$NEW" --role "$ROLE" --profile "$PROFILE" --copies "${COPIES:-1}"
 
   test:
     needs: plan
@@ -118,6 +120,7 @@ jobs:
                 n=${d#logs/logs-}; o="res/byhand/$GITHUB_RUN_ID"; mkdir -p "$o"
                 for f in run.log partner.log crash.log; do [ -f "$d/out/$f" ] && head -c 60000 "$d/out/$f" > "$o/$n.$f" || true; done
                 [ -f "$d/out/device.log" ] && head -c 400000 "$d/out/device.log" | gzip -9 > "$o/$n.device.log.gz" || true
+                for f in old new used; do [ -s "$d/out/$f.png" ] && cp "$d/out/$f.png" "$o/$n.$f.png" || true; done
               done
             fi
             (cd res && git add -A && (git diff --cached --quiet || git commit -qm "$MODE run $GITHUB_RUN_ID") && git push -q origin HEAD:refs/heads/results) && exit 0
