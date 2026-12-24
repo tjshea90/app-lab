@@ -1,0 +1,54 @@
+{
+  "app": "TikLive",
+  "package": "com.tj.tiklive",
+  "repo": "tjshea90/TikLive",
+  "file": "TikLive-{version}.apk",
+  "partner": "lab.TikLivePartner",
+  "roles": {
+    "phone": {
+      "device": "phone",
+      "about": "The phone helper: a stand-in tablet wakes it, waits on it, breaks its connections and lets it sleep. Cut off from the internet.",
+      "addresses": ["10.99.0.1"],
+      "silent": [],
+      "data": {
+        "shared_prefs/tiklive.xml": "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"mode\">phone</string>\n    <boolean name=\"helper\" value=\"true\" />\n    <string name=\"favs\">madeup1,madeup2</string>\n    <int name=\"quality\" value=\"480\" />\n</map>\n"
+      },
+      "keep": [
+        ["shared_prefs/tiklive.xml", "mode"],
+        ["shared_prefs/tiklive.xml", "helper"],
+        ["shared_prefs/tiklive.xml", "favs"],
+        ["shared_prefs/tiklive.xml", "quality"]
+      ],
+      "setup": [["no-battery-limits"], ["no-internet"]],
+      "after_update": [["port", 8833, 60]],
+      "partner_args": ["tablet", "00112233445566778899aabbccddeeff"],
+      "watches": [
+        {"name": "asleep", "says": "the helper slept and the phone lay still with its screen off", "screen": "off", "seconds": 300}
+      ]
+    },
+    "tablet": {
+      "device": "tablet",
+      "about": "The player: a stand-in phone offers three made-up lives, its streams break, then the app is left with the Home button. Cut off from the internet.",
+      "addresses": ["10.99.0.1"],
+      "silent": [],
+      "data": {
+        "shared_prefs/tiklive.xml": "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"mode\">tablet</string>\n    <string name=\"phone\">10.99.0.1</string>\n    <boolean name=\"openBrowse\" value=\"false\" />\n    <int name=\"browseFilter\" value=\"0\" />\n    <string name=\"favs\">madeup1,madeup2</string>\n    <string name=\"tabletKey\">00112233445566778899aabbccddeeff</string>\n</map>\n"
+      },
+      "keep": [
+        ["shared_prefs/tiklive.xml", "mode"],
+        ["shared_prefs/tiklive.xml", "phone"],
+        ["shared_prefs/tiklive.xml", "openBrowse"],
+        ["shared_prefs/tiklive.xml", "favs"],
+        ["shared_prefs/tiklive.xml", "tabletKey"]
+      ],
+      "setup": [["no-internet"], ["partner"]],
+      "after_update": [],
+      "partner_args": ["phone"],
+      "partner_file": ["tiklive-clip.flv", "clip.flv"],
+      "watches": [
+        {"name": "playing", "says": "a made-up live played", "screen": "on", "front": true, "judged": false, "seconds": 60},
+        {"name": "asleep", "says": "the app was in the background and the tablet lay still with its screen off", "screen": "off", "seconds": 300}
+      ]
+    }
+  }
+}

@@ -137,6 +137,8 @@ class Run:
         if i["version"] != self.old_v:
             self.log("the file says version %s, the release says %s" % (i["version"], self.old_v))
         self.sh("logcat -b all -c")
+        for step in self.role.get("setup", []):
+            self.setup(step)
         self.open()
         time.sleep(4)
         self.sh("am force-stop " + self.pkg)
@@ -149,8 +151,6 @@ class Run:
             p = self.data_path(name)
             self.sh("mkdir -p $(dirname {0}) && cp {1}/data.tmp {0} && chown {2}:{2} $(dirname {0}) {0} && chmod 660 {0} && chmod 771 $(dirname {0}) && restorecon -R /data/data/{3}".format(
                 p, TMP, self.uid, self.pkg))
-        for step in self.role.get("setup", []):
-            self.setup(step)
         self.open()
         time.sleep(6)
         self.seeded = self.kept()
@@ -172,6 +172,12 @@ class Run:
             self.sh("dumpsys deviceidle whitelist +" + self.pkg)
         elif what == "allow":
             self.sh("appops set %s %s allow" % (self.pkg, step[1]))
+        elif what == "no-internet":
+            # the app talks to its stand-in partner (addresses on this device) and to nobody else
+            for t in ("iptables", "ip6tables"):
+                self.sh("%s -I OUTPUT -m owner --uid-owner %d ! -o lo -j REJECT" % (t, self.uid))
+            if str(self.uid) not in self.sh("iptables -S OUTPUT") and "owner" not in self.sh("iptables -S OUTPUT"):
+                raise DeviceFailed("the device could not cut the app off from the internet")
         elif what == "partner":
             self.partner_start()
         else:
@@ -230,7 +236,8 @@ class Run:
             return
         self.adb.push(self.a.partner, TMP + "/partner.jar")
         if self.role.get("partner_file"):
-            self.adb.push(os.path.join("partners", self.role["partner_file"]), TMP + "/status.json")
+            src, dst = self.role["partner_file"]
+            self.adb.push(os.path.join("partners", src), TMP + "/" + dst)
         args = " ".join(shlex.quote(x) for x in self.role.get("partner_args", []))
         self.sh("cd {0}; CLASSPATH={0}/partner.jar nohup app_process /system/bin {1} {2} > {0}/partner.log 2>&1 < /dev/null & sleep 1".format(
             TMP, self.r["partner"], args))
@@ -291,7 +298,7 @@ class Run:
             self.sh("input keyevent 223")
             time.sleep(3)
             self.sh("dumpsys deviceidle force-idle")
-        settled = self.settle()
+        settled = self.settle() if w.get("judged", True) else None
         self.sh("dumpsys batterystats --reset")
         self.sh("logcat -b main -b system -c")
         samples = [self.sample()]
@@ -316,7 +323,7 @@ class Run:
                 count["files"] += int(n[1])
         lines = self.sh("logcat -b main -d -v brief", 60).splitlines()
         mine = {str(p) for p, _ in pids}
-        out = {"name": w["name"], "says": w["says"], "seconds": c["seconds"], "settled": settled, "state": " ".join(state),
+        out = {"name": w["name"], "says": w["says"], "judged": w.get("judged", True), "seconds": c["seconds"], "settled": settled, "state": " ".join(state),
                "total": parse.percent(c["total_ms"], c["seconds"]),
                "threads": {n: parse.percent(ms, c["seconds"]) for n, ms in sorted(c["threads"].items(), key=lambda x: -x[1]) if ms > 0},
                "processes": len(pids), "restarts": c["started_during"], "mem": mem, "thread_count": count["threads"], "open_files": count["files"],
@@ -325,7 +332,7 @@ class Run:
                "net_bytes": b["net_bytes"], "log_lines": sum(1 for x in lines if (m := re.match(r"^\w/.*?\(\s*(\d+)\)", x)) and m.group(1) in mine)}
         self.res["watches"].append(out)
         top = list(out["threads"].items())[:4]
-        self.log("%s: %.2f %% of a core in all over %.0f s; most: %s%s" % (w["name"], out["total"], out["seconds"], top, "" if settled else " (it never became quiet first)"))
+        self.log("%s: %.2f %% of a core in all over %.0f s; most: %s%s" % (w["name"], out["total"], out["seconds"], top, "" if settled is not False else " (it never became quiet first)"))
         self.sh("dumpsys deviceidle unforce; dumpsys battery reset; svc power stayon true; input keyevent 224; wm dismiss-keyguard")
 
     # ------------------------------------------------------------------------------------------- the end
@@ -356,10 +363,12 @@ class Run:
                     ran = True
                 except StepFailed as e:
                     self.grey("step", "Test out of date: %s." % e)
-                self.home()
-                if ran:
-                    for w in self.role["watches"]:
-                        self.watch(w)
+                away = False
+                for w in self.role["watches"] if ran else []:
+                    if not w.get("front") and not away:
+                        self.home()
+                        away = True
+                    self.watch(w)
                 self.collect()
                 self.starts("new")
             else:

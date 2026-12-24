@@ -76,6 +76,11 @@ class Judge(unittest.TestCase):
         self.assertEqual(s, "red")
         self.assertEqual([r["check"] for r in why], ["idle:asleep", "idle:asleep"])
 
+    def test_a_watch_that_is_only_kept(self):
+        r = run()
+        r["watches"][0].update(judged=False, threads={"decoder": 60.0})
+        self.assertEqual(judge.judge(r), ("green", []))
+
     def test_a_fault_that_is_also_in_the_version_before_is_still_red(self):
         r = run()
         r["watches"][0]["threads"] = {"fast-relay": 70.0}

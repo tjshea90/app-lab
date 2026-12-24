@@ -54,7 +54,7 @@ def judge(res, before=None, limit=IDLE_LIMIT):
                 v, name, was, "gone" if now is None else "\"%s\"" % now)))
     for w in res.get("watches", []):
         for name, pct in sorted(w["threads"].items(), key=lambda x: -x[1]):
-            if pct > limit:
+            if pct > limit and w.get("judged", True):
                 out.append(reason("red", "idle:" + w["name"], "While %s, the thread \"%s\" used %.1f %% of a processor core (limit %g %%)." % (
                     w["says"], name, pct, limit), thread=name, percent=pct, limit=limit))
     for g in e.get("grey", []):

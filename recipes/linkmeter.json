@@ -46,7 +46,7 @@
       "setup": [["allow", "ACTIVATE_VPN"], ["partner"]],
       "after_update": [["interface", "tun", 120]],
       "partner_args": ["phone", "00112233445566778899aabbccddeeff"],
-      "partner_file": "linkmeter-status.json",
+      "partner_file": ["linkmeter-status.json", "status.json"],
       "watches": [
         {"name": "screen-on", "says": "the tablet lay untouched with its screen on and the app in the background", "screen": "on", "seconds": 120},
         {"name": "asleep", "says": "the tablet lay still with its screen off", "screen": "off", "seconds": 300}

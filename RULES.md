@@ -33,6 +33,8 @@ is stored as amber with the words "seen once".
 - An app part that only works while the screen is on (LinkMeter's tablet side) gets a second watch of 2 minutes with the screen
   on, the app in the background and nobody touching the device. Same limit.
 
+- While an app does its real work in front (TikLive playing a made-up live), the watch is only kept, never judged.
+
 ## Connection faults (apps that carry other apps' connections)
 
 A full table instead of a hand-picked list. **Who** breaks it: the near side (the device that asked) or the far side (the
@@ -40,6 +42,9 @@ server). **How:** closes, resets, closes and resets 2 seconds later, or just goe
 open connection is quiet, while the breaker's own data is piling up unread, or while it leaves the other side's data unread.
 Combinations that can't exist are left out. The side that did not break the connection keeps its end open and does nothing for
 the whole watch, like a paused video or an app that has not noticed.
+
+An app that only answers its partner (TikLive's helper) gets the near side's half of the table: before a word is said, after half a
+request, and while it waits for the answer. TikLive's player gets a stream that closes, one that is reset and one that falls silent.
 
 ## Kept, never judged
 
