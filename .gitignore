@@ -1,0 +1,7 @@
+out/
+__pycache__/
+*.pyc
+*.apk
+*.dex
+*.jar
+w/
