@@ -1,0 +1,16 @@
+   3.3  device: {'kind': 'phone', 'android': '17', 'api': '37', 'build': 'CE4A.260930.018', 'low_ram': False, 'size': '540x1170', 'cores': '4'}
+  22.8  0.2.351: port 8765 60
+  22.8  0.2.351: port 8767 30
+  23.9  0.2.351: partner-uses-it 90
+  56.9  starts of the old version: [759, 788, 809, 885, 1430] ms
+  62.1  update from 0.2.351 to 0.2.353
+  81.7  data after the update: all kept
+  85.9  0.2.353: port 8765 60
+  85.9  0.2.353: port 8767 30
+  86.9  0.2.353: partner-uses-it 90
+  87.1  ON PURPOSE: the app is made to crash
+ 132.3  the stand-in partner: {'made': 29, 'failed': 0, 'held': 28} 
+ 513.8  asleep: 0.00 % of a core in all over 300 s; most: []
+ 547.8  starts of the new version: [899, 933, 950, 1013, 1036] ms
+ 547.9  RESULT RED
+ 547.9    red: Version 0.2.353 crashed: android.app.RemoteServiceException$CrashedByAdbException: shell-induced crash

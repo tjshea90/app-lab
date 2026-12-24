@@ -1,0 +1,197 @@
+{
+ "apk_bytes": 1387205,
+ "app": "LinkMeter",
+ "at": "2026-12-24T21:17:59Z",
+ "breaks": {
+  "failed": 0,
+  "held": 28,
+  "made": 29
+ },
+ "code": "353",
+ "data_kb": 56,
+ "device": {
+  "android": "17",
+  "api": "37",
+  "build": "CE4A.260930.018",
+  "cores": "4",
+  "kind": "phone",
+  "low_ram": false,
+  "size": "540x1170"
+ },
+ "ended_by_android": [
+  "50,stop com.tj.linkmeter due to killDueToPackageUpdate,152292",
+  "200,stop com.tj.linkmeter due to from pid 8565,115476",
+  "50,stop com.tj.linkmeter due to from pid 8696,151864",
+  "50,stop com.tj.linkmeter due to from pid 8785,151844",
+  "50,stop com.tj.linkmeter due to from pid 8871,151976",
+  "50,stop com.tj.linkmeter due to from pid 8977,151960"
+ ],
+ "events": {
+  "crashes": [
+   {
+    "kind": "java",
+    "own": true,
+    "text": "FATAL EXCEPTION: main\nProcess: com.tj.linkmeter, PID: 5363\nandroid.app.RemoteServiceException$CrashedByAdbException: shell-induced crash\n\tat android.app.ActivityThread.throwRemoteServiceException(ActivityThread.java:2505)\n\tat android.app.ActivityThread.-$$Nest$mthrowRemoteServiceException(ActivityThread.java:0)\n\tat android.app.ActivityThread$H.handleMessage(ActivityThread.java:2860)\n\tat android.os.Handler.dispatchMessageImpl(Handler.java:142)\n\tat android.os.Handler.dispatchMessage(Handler.java:126)\n\tat android.os.Looper.loopOnce(Looper.java:285)\n\tat android.os.Looper.loop(Looper.java:390)\n\tat android.app.ActivityThread.main(ActivityThread.java:9884)\n\tat java.lang.reflect.Method.invoke(Native Method)\n\tat com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)\n\tat com.android.internal.os.ZygoteInit.main(ZygoteInit.java:906)",
+    "who": "com.tj.linkmeter"
+   }
+  ],
+  "freezes": [],
+  "grey": [],
+  "kept": {
+   "callsSeenAt in cfg.xml": [
+    "1700000000000",
+    "1700000000000"
+   ],
+   "ecoAuto in cfg.xml": [
+    "true",
+    "true"
+   ],
+   "headsetName in cfg.xml": [
+    "Made-up headset",
+    "Made-up headset"
+   ],
+   "mode in cfg.xml": [
+    "phone",
+    "phone"
+   ],
+   "trusted in cfg.xml": [
+    "00112233445566778899aabbccddeeff",
+    "00112233445566778899aabbccddeeff"
+   ]
+  },
+  "kills": [],
+  "opened": true,
+  "stayed": true
+ },
+ "lab": "34f1f009b6c8",
+ "new": "0.2.353",
+ "old": "0.2.351",
+ "permissions": [
+  "android.permission.ACCESS_COARSE_LOCATION",
+  "android.permission.ACCESS_FINE_LOCATION",
+  "android.permission.ACCESS_LOCAL_NETWORK",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.ANSWER_PHONE_CALLS",
+  "android.permission.BLUETOOTH_CONNECT",
+  "android.permission.BLUETOOTH_SCAN",
+  "android.permission.CALL_PHONE",
+  "android.permission.CHANGE_WIFI_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+  "android.permission.INTERNET",
+  "android.permission.MANAGE_EXTERNAL_STORAGE",
+  "android.permission.MODIFY_AUDIO_SETTINGS",
+  "android.permission.NEARBY_WIFI_DEVICES",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.QUERY_ALL_PACKAGES",
+  "android.permission.READ_CALL_LOG",
+  "android.permission.READ_CONTACTS",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.READ_PHONE_STATE",
+  "android.permission.READ_SMS",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.SEND_SMS",
+  "android.permission.SYSTEM_ALERT_WINDOW",
+  "android.permission.WAKE_LOCK",
+  "android.permission.WRITE_CONTACTS",
+  "android.permission.WRITE_SECURE_SETTINGS",
+  "moe.shizuku.manager.permission.API_V23"
+ ],
+ "profile": "default",
+ "reasons": [
+  {
+   "check": "crash",
+   "data": {
+    "lines": [
+     "FATAL EXCEPTION: main",
+     "Process: com.tj.linkmeter, PID: 5363",
+     "android.app.RemoteServiceException$CrashedByAdbException: shell-induced crash",
+     "\tat android.app.ActivityThread.throwRemoteServiceException(ActivityThread.java:2505)",
+     "\tat android.app.ActivityThread.-$$Nest$mthrowRemoteServiceException(ActivityThread.java:0)",
+     "\tat android.app.ActivityThread$H.handleMessage(ActivityThread.java:2860)",
+     "\tat android.os.Handler.dispatchMessageImpl(Handler.java:142)",
+     "\tat android.os.Handler.dispatchMessage(Handler.java:126)",
+     "\tat android.os.Looper.loopOnce(Looper.java:285)",
+     "\tat android.os.Looper.loop(Looper.java:390)",
+     "\tat android.app.ActivityThread.main(ActivityThread.java:9884)",
+     "\tat java.lang.reflect.Method.invoke(Native Method)",
+     "\tat com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)",
+     "\tat com.android.internal.os.ZygoteInit.main(ZygoteInit.java:906)"
+    ]
+   },
+   "level": "red",
+   "text": "Version 0.2.353 crashed: android.app.RemoteServiceException$CrashedByAdbException: shell-induced crash"
+  }
+ ],
+ "recipe": "c0220b5b092d",
+ "role": "phone",
+ "run": "51666967145",
+ "sabotage": "crash",
+ "seconds": 548,
+ "starts": {
+  "new": {
+   "frames": {
+    "frames": 31,
+    "slow": 8
+   },
+   "ms": [
+    899,
+    933,
+    950,
+    1013,
+    1036
+   ]
+  },
+  "old": {
+   "frames": {
+    "frames": 24,
+    "slow": 6
+   },
+   "ms": [
+    759,
+    788,
+    809,
+    885,
+    1430
+   ]
+  }
+ },
+ "status": "red",
+ "target": "34",
+ "v": 1,
+ "watches": [
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": null,
+   "jobs": [],
+   "judged": true,
+   "log_lines": 1,
+   "mem": {
+    "code": 3872,
+    "graphics": 0,
+    "java": 2344,
+    "native": 1672,
+    "other": 988,
+    "stack": 288,
+    "system": 1597,
+    "total": 10761
+   },
+   "name": "asleep",
+   "net_bytes": 0,
+   "open_files": 124,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the phone lay still with its screen off",
+   "seconds": 300.0,
+   "settled": true,
+   "state": "mWakefulness=Asleep IDLE",
+   "thread_count": 16,
+   "threads": {},
+   "total": 0.0,
+   "wakelock_ms": {},
+   "wakelocks": []
+  }
+ ]
+}
