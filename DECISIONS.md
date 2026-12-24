@@ -25,3 +25,12 @@
 - **Settings profiles:** from the approved plan (its step 2), now for the four apps the owner named.
 - **ARM-only apps:** the plan's one-time try. If the translated device doesn't work, those two apps leave the nightly run again.
 - The limit of 3 %, the watch and the proof are unchanged.
+
+## 2026-12-24, 20:18Z: how the owner hears about built updates
+
+Asked "How should I tell you when the lab has built an update?" (each update, weekly summary, page only), the owner answered: "Each update".
+
+- An automatic improvement run ends with **one message for each update it released**: which app and version, what got better and how that was
+  shown, what still needs a look on the device, and how to undo it.
+- A run that built nothing sends no message; it only goes on the page.
+- Faults found by the nightly check stay on the page only (the owner's earlier choice).
