@@ -1,0 +1,14 @@
+   3.5  device: {'kind': 'tablet-arm', 'android': '11', 'api': '30', 'build': 'RSR1.240422.006', 'low_ram': True, 'size': '600x1024', 'cores': '4'}
+  53.4  0.3.0-alpha170: page http://10.99.0.1:8080/ LOADED /loaded? 180
+  76.0  0.3.0-alpha170: page http://10.99.0.1:8080/still LOADED /loaded/still? 120
+ 105.0  starts of the old version: [1525, 1579, 1597, 1600, 1692] ms
+ 110.7  update from 0.3.0-alpha170 to 0.3.0-alpha171
+ 133.5  data after the update: all kept
+ 164.2  0.3.0-alpha171: page http://10.99.0.1:8080/ LOADED /loaded? 180
+ 168.5  0.3.0-alpha171: page http://10.99.0.1:8080/still LOADED /loaded/still? 120
+ 381.9  front: 5.55 % of a core in all over 120 s; most: [('RenderThread', 3.96), ('AndroidUI', 0.4), ('TaskController ', 0.26), ('Gecko', 0.22)]
+ 583.3  screen-on: 0.34 % of a core in all over 120 s; most: [('Web Content', 0.17), ('TaskController ', 0.1), ('Gecko', 0.04), ('Socket Thread', 0.02)]
+ 964.5  asleep: 0.02 % of a core in all over 300 s; most: [('Socket Thread', 0.01), ('Gecko', 0.0), ('Timer', 0.0), ('(threads that ended)', 0.0)]
+ 994.1  starts of the new version: [1510, 1531, 1558, 1562, 1583] ms
+ 994.1  RESULT RED
+ 994.1    red: While a still page lay open and untouched on the screen, the thread "RenderThread" used 4.0 % of a processor core (limit 3 %).
