@@ -1,0 +1,13 @@
+   3.1  device: {'kind': 'tablet', 'android': '10', 'api': '29', 'build': 'QSR1.211112.011', 'low_ram': True, 'size': '600x1024', 'cores': '4'}
+  18.8  0.2.353: interface tun 120
+  19.9  0.2.353: partner-uses-it 90
+  52.1  starts of the old version: [664, 678, 698, 708, 861] ms
+  57.2  update from 0.2.353 to try-1
+  76.3  data after the update: all kept
+  80.4  try-1: interface tun 120
+  81.4  try-1: partner-uses-it 90
+ 120.7  the stand-in partner: {'made': 28, 'failed': 0, 'held': 27} 
+ 318.3  screen-on: 0.04 % of a core in all over 120 s; most: [('fast-engine', 0.03), ('fast-tun', 0.01)]
+ 697.1  asleep: 0.00 % of a core in all over 300 s; most: [('fast-vpn', 0.0)]
+ 731.6  starts of the new version: [928, 929, 964, 965, 1057] ms
+ 731.6  RESULT GREEN
