@@ -1,0 +1,12 @@
+   3.3  device: {'kind': 'tablet-arm', 'android': '11', 'api': '30', 'build': 'RSR1.240422.006', 'low_ram': True, 'size': '600x1024', 'cores': '4'}
+   8.1  the file says version 1.20.2, the release says m36-plain-downloads
+  29.4  m36-plain-downloads: open
+  63.7  starts of the old version: [702, 707, 751, 765, 886] ms
+  69.3  update from m36-plain-downloads to m37-quick-start
+  90.2  data after the update: all kept
+  97.9  m37-quick-start: open
+ 219.2  front: 8.33 % of a core in all over 120 s; most: [('RenderThread', 7.32), ('tjshea#.ytlite', 0.55), ('OkHttp TaskRunn', 0.13), ('HeapTaskDaemon', 0.12)]
+ 419.9  screen-on: 0.00 % of a core in all over 120 s; most: []
+ 800.6  asleep: 0.00 % of a core in all over 300 s; most: []
+ 837.3  starts of the new version: [883, 898, 922, 944, 966] ms
+ 837.4  RESULT GREEN
