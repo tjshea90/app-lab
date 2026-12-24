@@ -132,3 +132,15 @@ Until the new release is out, a switch in the app's settings is the quickest way
 
 Spending, new accounts, accepting terms, publishing anywhere but the app's own GitHub releases, changing who can see a repository, anything outside
 GitHub, anything on their devices. These are asked in a message, never done.
+
+## 10. What the schedule has to say
+
+The session that is started on a schedule needs: GitHub access to `app-lab` and to the four app repositories (reading and pushing), and the right to start one
+reviewer. Its whole prompt can be:
+
+> Do one automatic improvement run. Attach the GitHub repository app-lab (branch main), read IMPROVE.md there first and follow it from top to bottom.
+> `python3 -m lab.turn` says which app has its turn; attach only that app's repository. Stop where IMPROVE.md says stop. Best model, highest effort. If the run
+> released an update, end with one message to the owner as section 6 says; otherwise send no message.
+
+**How often:** at most four runs a week can find an app whose week is over, so every other day at most; a start on a day when nobody has a turn ends after one
+command. Not at the time of the nightly test (07:23 UTC and the two hours after it). **To stop them:** switch the schedule off, or a file `improve/STOP` on `main`.

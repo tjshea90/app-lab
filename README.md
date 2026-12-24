@@ -10,5 +10,8 @@ person and no AI involved. When an app has a new release, the lab:
 
 What counts as a problem is fixed in [RULES.md](RULES.md). Results are on the branch `results`, one small file for each run.
 
+For four of the apps an AI session may also build small improvements by itself, in that app's own repository. The rules it has to follow are in
+[IMPROVE.md](IMPROVE.md); this lab tests what it builds.
+
 Everything here is made-up test data. A simulator can't judge speed, smoothness, video, battery life or radio links, so
 this lab never says that an app got faster.

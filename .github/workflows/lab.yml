@@ -1,7 +1,10 @@
 name: lab
 
-# By hand: one app, an old and a new version, as many copies as wanted, each on its own machine. The nightly schedule is added when step 1 has passed its proof.
+# Every night: each app's newest release if it has no result yet, otherwise the next mix of settings. No AI in it, and it changes no app.
+# By hand: one app, an old and a new version, as many copies as wanted, each on its own machine.
 on:
+  schedule:
+    - cron: '23 7 * * *'  # 2:23 AM in New York (3:23 in summer), at a minute when GitHub is less busy; it can start up to an hour or so late
   workflow_dispatch:
     inputs:
       app: { description: 'App (empty: the nightly run now)', type: string, default: '' }

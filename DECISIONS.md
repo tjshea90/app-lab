@@ -7,7 +7,7 @@
   without me asking and find ways to improve the apps, such as by speed, functionality, gui, features , etc. Then automatically
   build updates that claude is confident improve the app and do not cause regression or unnecessary speed drops or break anything
   in the app". So for Kestrel, Swoop, yt-lite and LinkMeter a scheduled Claude run may look for improvements and build updates by
-  itself, under a rulebook in this repository (not written yet; nothing runs by itself until it exists and has had a trial). TikLive stays as agreed:
+  itself, under a rulebook in this repository (`IMPROVE.md`; nothing runs by itself until it has had a trial). TikLive stays as agreed:
   checked every night, not improved automatically. The nightly check itself still runs without any AI. All of it only if the lab
   passes its proof first.
 - **2026-12-24:** step 1 is LinkMeter and TikLive only. Other apps, settings profiles, a 60 minute watch and comparisons are
@@ -47,3 +47,15 @@ Busiest thread of the app's phone side while it lay asleep for 5 minutes, in per
 
 Same 29 broken connections in all six, none failed. The thread the lab names is the one that had the fault. No grey run, nothing was repeated, no
 limit was changed. What this shows and what it doesn't: RULES.md, "Known weakness".
+
+## 2026-12-24, 21:05Z: changes to RULES.md after the separate review, pushed before the runs that use them (commit 34f1f00)
+
+The limit of 3 %, the watch, the breaks and the verdict on the two proof versions are unchanged. New or clearer, each because of a finding in
+docs/REVIEW_2026-12-24.md:
+
+- **An app that lost a function is red, not "test out of date"**: the version before is asked first on the same device and vouches for the test.
+- **An app that quietly ended during its rest is red** (`still`): silence had counted as thrift.
+- **Watches with the app in front are only kept, never judged**, as RULES.md always said: one recipe judged them.
+- **Updated from the newest version that was not found broken**: otherwise the repair of a broken version could never be tested.
+- **The lab's own check**: faults made on purpose, to show that the lab sees more than busy threads.
+- Written down as the code already did it: what "did not stay open" means, three grey nights, and a second machine that could not say.
