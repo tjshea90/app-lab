@@ -3,9 +3,9 @@
  "running": {
   "app": "LinkMeter",
   "since": "2026-12-24T21:25:14Z",
-  "last": "2026-12-24T21:26:41Z",
+  "last": "2026-12-24T21:35:15Z",
   "branch": "claude/improve-2026-12-24",
-  "step": "read the rules, the handoff and the stored results; no confirmed fault, nothing the owner asked for left unfinished; looking at the code: errors, full storage, lost network, rotation (never audited before)"
+  "step": "lead chosen: Battery saver or the dark theme on the tablet rebuilds LinkMeter's main screen (Run app closes, back to Home); one word in the manifest plus tests written; now proving it on a real Android 10"
  },
  "log": [],
  "ideas": []
