@@ -1,0 +1,8 @@
+   3.3  device: {'kind': 'phone', 'android': '17', 'api': '37', 'build': 'CE4A.260930.018', 'low_ram': False, 'size': '540x1170', 'cores': '4'}
+  52.0  starts of the old version: [1044, 2031, 2062, 2086, 2355] ms
+  57.2  update from 0.2.343 to 0.2.345
+  76.7  data after the update: all kept
+ 124.2  the stand-in partner: {'made': 29, 'failed': 0, 'held': 28} 
+ 505.9  asleep: 0.00 % of a core in all over 300 s; most: []
+ 533.5  starts of the new version: [1020, 1029, 1066, 1082, 1617] ms
+ 533.5  RESULT GREEN
