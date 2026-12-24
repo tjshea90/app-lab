@@ -1,0 +1,208 @@
+{
+ "apk_bytes": 1387205,
+ "app": "LinkMeter",
+ "at": "2026-12-24T20:07:39Z",
+ "breaks": {
+  "failed": 6,
+  "held": 22,
+  "made": 22
+ },
+ "code": "353",
+ "data_kb": 56,
+ "device": {
+  "android": "10",
+  "api": "29",
+  "build": "QSR1.211112.011",
+  "cores": "4",
+  "kind": "tablet",
+  "low_ram": true,
+  "size": "600x1024"
+ },
+ "ended_by_android": [
+  "50,stop com.tj.linkmeter"
+ ],
+ "events": {
+  "crashes": [],
+  "freezes": [],
+  "grey": [
+   {
+    "check": "partner",
+    "text": "The stand-in partner could not break 6 of 28 connections as planned: OTHERS_DATA_UNREAD NEAR CLOSE_THEN_RESET: java.io.IOException: Connection reset by peer"
+   }
+  ],
+  "kept": {
+   "fastWanted in cfg.xml": [
+    "true",
+    "true"
+   ],
+   "host in cfg.xml": [
+    "10.99.0.1",
+    "10.99.0.1"
+   ],
+   "interval in cfg.xml": [
+    "10000",
+    "10000"
+   ],
+   "mode in cfg.xml": [
+    "tablet",
+    "tablet"
+   ],
+   "tabletHeadsetAddr in cfg.xml": [
+    "00:11:22:33:44:55",
+    "00:11:22:33:44:55"
+   ],
+   "token in cfg.xml": [
+    "00112233445566778899aabbccddeeff",
+    "00112233445566778899aabbccddeeff"
+   ]
+  },
+  "kills": [],
+  "opened": true,
+  "stayed": true
+ },
+ "lab": "b69b3f0d649f",
+ "new": "0.2.353",
+ "old": "0.2.351",
+ "permissions": [
+  "android.permission.ACCESS_COARSE_LOCATION",
+  "android.permission.ACCESS_FINE_LOCATION",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.ANSWER_PHONE_CALLS",
+  "android.permission.BLUETOOTH",
+  "android.permission.BLUETOOTH_ADMIN",
+  "android.permission.BLUETOOTH_CONNECT",
+  "android.permission.BLUETOOTH_SCAN",
+  "android.permission.CALL_PHONE",
+  "android.permission.CHANGE_WIFI_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+  "android.permission.INTERNET",
+  "android.permission.MANAGE_EXTERNAL_STORAGE",
+  "android.permission.MODIFY_AUDIO_SETTINGS",
+  "android.permission.NEARBY_WIFI_DEVICES",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.QUERY_ALL_PACKAGES",
+  "android.permission.READ_CALL_LOG",
+  "android.permission.READ_CONTACTS",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.READ_PHONE_STATE",
+  "android.permission.READ_SMS",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.SEND_SMS",
+  "android.permission.SYSTEM_ALERT_WINDOW",
+  "android.permission.WAKE_LOCK",
+  "android.permission.WRITE_CONTACTS",
+  "android.permission.WRITE_EXTERNAL_STORAGE",
+  "android.permission.WRITE_SECURE_SETTINGS",
+  "moe.shizuku.manager.permission.API_V23"
+ ],
+ "profile": "default",
+ "reasons": [
+  {
+   "check": "partner",
+   "level": "grey",
+   "text": "The stand-in partner could not break 6 of 28 connections as planned: OTHERS_DATA_UNREAD NEAR CLOSE_THEN_RESET: java.io.IOException: Connection reset by peer"
+  }
+ ],
+ "recipe": "f6b7cf6430bb",
+ "role": "tablet",
+ "run": "51656490781",
+ "seconds": 754,
+ "starts": {
+  "new": {
+   "frames": {
+    "frames": 20,
+    "slow": 3
+   },
+   "ms": [
+    1021,
+    1037,
+    1069,
+    1117,
+    1296
+   ]
+  },
+  "old": {
+   "frames": {
+    "frames": 20,
+    "slow": 14
+   },
+   "ms": [
+    1203,
+    1252,
+    1348,
+    1349,
+    1439
+   ]
+  }
+ },
+ "status": "grey",
+ "target": "34",
+ "v": 1,
+ "watches": [
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "jobs": [],
+   "log_lines": 1,
+   "mem": {
+    "code": 2016,
+    "graphics": 0,
+    "java": 5360,
+    "native": 11360,
+    "other": 1480,
+    "stack": 28,
+    "system": 5991,
+    "total": 26235
+   },
+   "name": "screen-on",
+   "net_bytes": 0,
+   "open_files": 72,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the tablet lay untouched with its screen on and the app in the background",
+   "seconds": 120.0,
+   "settled": true,
+   "state": "mWakefulness=Awake ACTIVE",
+   "thread_count": 21,
+   "threads": {
+    "Jit thread pool": 0.01,
+    "fast-engine": 0.01
+   },
+   "total": 0.01,
+   "wakelock_ms": {},
+   "wakelocks": []
+  },
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "jobs": [],
+   "log_lines": 1,
+   "mem": {
+    "code": 1968,
+    "graphics": 0,
+    "java": 3436,
+    "native": 11228,
+    "other": 1280,
+    "stack": 28,
+    "system": 6210,
+    "total": 24150
+   },
+   "name": "asleep",
+   "net_bytes": 0,
+   "open_files": 58,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the tablet lay still with its screen off",
+   "seconds": 300.0,
+   "settled": true,
+   "state": "mWakefulness=Asleep Failed to write while dumping service power: Broken pipe IDLE",
+   "thread_count": 18,
+   "threads": {},
+   "total": 0.0,
+   "wakelock_ms": {},
+   "wakelocks": []
+  }
+ ]
+}
