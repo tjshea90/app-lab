@@ -1,12 +1,17 @@
 {
  "v": 1,
- "running": {
-  "app": "LinkMeter",
-  "since": "2026-12-24T21:25:14Z",
-  "last": "2026-12-24T21:55:05Z",
-  "branch": "claude/improve-2026-12-24",
-  "step": "lab: 12 of 12 green, nothing worse (51671177882 against 51671197306); seen on simulated Android 10 and 17: v0.2.353 is rebuilt when Battery saver goes on, the branch is not; next: the last screen test run, then the one fresh reviewer"
- },
- "log": [],
+ "running": null,
+ "log": [
+  {
+   "at": "2026-12-24T22:02:25Z",
+   "app": "LinkMeter",
+   "did": "stopped",
+   "version": "",
+   "says": "Battery saver or the dark theme switched on the tablet rebuilds LinkMeter's screen: Run app closes, back to the first tab. Repaired and tested on branch claude/improve-2026-12-24 (12 of 12 lab machines green, seen on simulated Android 10 and 17). Missing: the one fresh reviewer, this session could not start one. HANDOFF.md there has the last steps.",
+   "shown": "",
+   "look": "",
+   "undo": ""
+  }
+ ],
  "ideas": []
 }
