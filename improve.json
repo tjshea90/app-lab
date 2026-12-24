@@ -3,9 +3,9 @@
  "running": {
   "app": "LinkMeter",
   "since": "2026-12-24T21:25:14Z",
-  "last": "2026-12-24T21:35:15Z",
+  "last": "2026-12-24T21:36:23Z",
   "branch": "claude/improve-2026-12-24",
-  "step": "lead chosen: Battery saver or the dark theme on the tablet rebuilds LinkMeter's main screen (Run app closes, back to Home); one word in the manifest plus tests written; now proving it on a real Android 10"
+  "step": "the fix is on the branch; lab runs started: 51671177882 = v0.2.353, 51671197306 = the branch (try-1); proof on real simulated devices: LinkMeter run 51671100717; next: read them, then the one reviewer"
  },
  "log": [],
  "ideas": []
