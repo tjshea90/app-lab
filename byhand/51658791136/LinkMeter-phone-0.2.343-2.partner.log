@@ -1,0 +1,34 @@
+STEP ok the phone answers its paired tablet: HTTP/1.0 200 OK
+STATUS {"bat":100,"chg":true,"tmp":25,"cur":900,"crash":"Last time the app ended: Dec 24, 8:12 PM: stopped because the app was updated (stop com.tj.linkmeter due to killDueToPackageUpdate)","holds":"","vc":343,"vn":"0.2.343","priv":0,"eco":false,"ecoAuto":true,"psm":false,"ecoSys":false,"esys":false,"hs":false,"psmHs":"","wifi":true,"scr":true,"air":false,"airlm":false,"loc":true,"deep":1,"fast":{"v":1,"port":8767,"allowed":true,"on":true,"exempt":true,"direct":false,"dup":false,"ssid":"DIRECT-LM-LinkMeter","pass":"p7manhjqpwhats45","conns":0,"flows":0,"up":0,"down":0},"bt":"on","btname":"sdk_gphone64_x86_64","lvl":4,"dbm":-54,"net":"5G"}
+STEP ok the app carries 2 MB each way
+CASE ok CONNECTING NEAR CLOSE
+CASE ok CONNECTING NEAR RESET
+CASE ok CONNECTING NEAR CLOSE_THEN_RESET
+CASE ok CONNECTING NEAR SILENCE
+CASE ok QUIET NEAR CLOSE
+CASE ok QUIET NEAR RESET
+CASE ok QUIET NEAR CLOSE_THEN_RESET
+CASE ok QUIET NEAR SILENCE
+CASE ok QUIET FAR CLOSE
+CASE ok QUIET FAR RESET
+CASE ok QUIET FAR CLOSE_THEN_RESET
+CASE ok QUIET FAR SILENCE
+CASE ok OWN_DATA_UNREAD NEAR CLOSE
+CASE ok OWN_DATA_UNREAD NEAR RESET
+CASE ok OWN_DATA_UNREAD NEAR CLOSE_THEN_RESET
+CASE ok OWN_DATA_UNREAD NEAR SILENCE
+CASE ok OWN_DATA_UNREAD FAR CLOSE
+CASE ok OWN_DATA_UNREAD FAR RESET
+CASE ok OWN_DATA_UNREAD FAR CLOSE_THEN_RESET
+CASE ok OWN_DATA_UNREAD FAR SILENCE
+CASE ok OTHERS_DATA_UNREAD NEAR CLOSE
+CASE ok OTHERS_DATA_UNREAD NEAR RESET
+CASE ok OTHERS_DATA_UNREAD NEAR CLOSE_THEN_RESET
+CASE ok OTHERS_DATA_UNREAD NEAR SILENCE
+CASE ok OTHERS_DATA_UNREAD FAR CLOSE
+CASE ok OTHERS_DATA_UNREAD FAR RESET
+CASE ok OTHERS_DATA_UNREAD FAR CLOSE_THEN_RESET
+CASE ok OTHERS_DATA_UNREAD FAR SILENCE
+CASE ok CONNECTING FAR REFUSED
+BREAKS made=29 failed=0 held=28
+HOLDING

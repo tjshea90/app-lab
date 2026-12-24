@@ -1,0 +1,9 @@
+   3.3  device: {'kind': 'phone', 'android': '17', 'api': '37', 'build': 'CE4A.260930.018', 'low_ram': False, 'size': '540x1170', 'cores': '4'}
+  41.2  starts of the old version: [566, 600, 638, 667, 726] ms
+  46.4  update from 0.2.339 to 0.2.343
+  65.3  data after the update: all kept
+ 112.7  the stand-in partner: {'made': 29, 'failed': 0, 'held': 28} 
+ 599.6  asleep: 102.21 % of a core in all over 300 s; most: [('fast-relay', 99.5), ('HeapTaskDaemon', 2.64), ('ReferenceQueueD', 0.04), ('FinalizerDaemon', 0.02)] (it never became quiet first)
+ 624.3  starts of the new version: [566, 579, 621, 669, 896] ms
+ 624.3  RESULT RED
+ 624.3    red: While the phone lay still with its screen off, the thread "fast-relay" used 99.5 % of a processor core (limit 3 %).
