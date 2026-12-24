@@ -1,0 +1,16 @@
+   3.2  device: {'kind': 'phone', 'android': '17', 'api': '37', 'build': 'CE4A.260930.018', 'low_ram': False, 'size': '540x1170', 'cores': '4'}
+  20.4  0.2.339: port 8765 60
+  20.4  0.2.339: port 8767 30
+  21.5  0.2.339: partner-uses-it 90
+  53.1  starts of the old version: [617, 674, 688, 692, 695] ms
+  58.3  update from 0.2.339 to 0.2.343
+  77.6  data after the update: all kept
+  81.7  0.2.343: port 8765 60
+  81.7  0.2.343: port 8767 30
+  82.7  0.2.343: partner-uses-it 90
+ 128.1  the stand-in partner: {'made': 29, 'failed': 0, 'held': 28} 
+ 615.2  asleep: 102.45 % of a core in all over 300 s; most: [('fast-relay', 99.37), ('HeapTaskDaemon', 3.02), ('ReferenceQueueD', 0.04), ('FinalizerDaemon', 0.03)] (it never became quiet first)
+ 648.3  starts of the new version: [730, 764, 769, 782, 855] ms
+ 648.4  RESULT RED
+ 648.4    red: While the phone lay still with its screen off, the thread "fast-relay" used 99.4 % of a processor core (limit 3 %).
+ 648.4    red: While the phone lay still with its screen off, the thread "HeapTaskDaemon" used 3.0 % of a processor core (limit 3 %).

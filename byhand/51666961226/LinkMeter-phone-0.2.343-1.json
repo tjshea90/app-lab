@@ -1,0 +1,192 @@
+{
+ "apk_bytes": 1379396,
+ "app": "LinkMeter",
+ "at": "2026-12-24T21:19:42Z",
+ "breaks": {
+  "failed": 0,
+  "held": 28,
+  "made": 29
+ },
+ "code": "343",
+ "data_kb": 96,
+ "device": {
+  "android": "17",
+  "api": "37",
+  "build": "CE4A.260930.018",
+  "cores": "4",
+  "kind": "phone",
+  "low_ram": false,
+  "size": "540x1170"
+ },
+ "ended_by_android": [
+  "50,stop com.tj.linkmeter due to killDueToPackageUpdate,148488",
+  "200,stop com.tj.linkmeter due to from pid 9342,155988",
+  "50,stop com.tj.linkmeter due to from pid 9447,148172",
+  "50,stop com.tj.linkmeter due to from pid 9534,148320",
+  "50,stop com.tj.linkmeter due to from pid 9623,148340",
+  "50,stop com.tj.linkmeter due to from pid 9711,148232"
+ ],
+ "events": {
+  "crashes": [],
+  "freezes": [],
+  "grey": [],
+  "kept": {
+   "callsSeenAt in cfg.xml": [
+    "1700000000000",
+    "1700000000000"
+   ],
+   "ecoAuto in cfg.xml": [
+    "true",
+    "true"
+   ],
+   "headsetName in cfg.xml": [
+    "Made-up headset",
+    "Made-up headset"
+   ],
+   "mode in cfg.xml": [
+    "phone",
+    "phone"
+   ],
+   "trusted in cfg.xml": [
+    "00112233445566778899aabbccddeeff",
+    "00112233445566778899aabbccddeeff"
+   ]
+  },
+  "kills": [],
+  "opened": true,
+  "stayed": true
+ },
+ "lab": "34f1f009b6c8",
+ "new": "0.2.343",
+ "old": "0.2.339",
+ "permissions": [
+  "android.permission.ACCESS_COARSE_LOCATION",
+  "android.permission.ACCESS_FINE_LOCATION",
+  "android.permission.ACCESS_LOCAL_NETWORK",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.ANSWER_PHONE_CALLS",
+  "android.permission.BLUETOOTH_CONNECT",
+  "android.permission.BLUETOOTH_SCAN",
+  "android.permission.CALL_PHONE",
+  "android.permission.CHANGE_WIFI_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+  "android.permission.INTERNET",
+  "android.permission.MANAGE_EXTERNAL_STORAGE",
+  "android.permission.MODIFY_AUDIO_SETTINGS",
+  "android.permission.NEARBY_WIFI_DEVICES",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.QUERY_ALL_PACKAGES",
+  "android.permission.READ_CALL_LOG",
+  "android.permission.READ_CONTACTS",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.READ_PHONE_STATE",
+  "android.permission.READ_SMS",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.SEND_SMS",
+  "android.permission.SYSTEM_ALERT_WINDOW",
+  "android.permission.WAKE_LOCK",
+  "android.permission.WRITE_CONTACTS",
+  "android.permission.WRITE_SECURE_SETTINGS",
+  "moe.shizuku.manager.permission.API_V23"
+ ],
+ "profile": "default",
+ "reasons": [
+  {
+   "check": "idle:asleep",
+   "data": {
+    "limit": 3.0,
+    "percent": 99.33,
+    "thread": "fast-relay"
+   },
+   "level": "red",
+   "text": "While the phone lay still with its screen off, the thread \"fast-relay\" used 99.3 % of a processor core (limit 3 %)."
+  },
+  {
+   "check": "idle:asleep",
+   "data": {
+    "limit": 3.0,
+    "percent": 3.73,
+    "thread": "HeapTaskDaemon"
+   },
+   "level": "red",
+   "text": "While the phone lay still with its screen off, the thread \"HeapTaskDaemon\" used 3.7 % of a processor core (limit 3 %)."
+  }
+ ],
+ "recipe": "c0220b5b092d",
+ "role": "phone",
+ "run": "51666961226",
+ "sabotage": "",
+ "seconds": 651,
+ "starts": {
+  "new": {
+   "frames": {
+    "frames": 31,
+    "slow": 7
+   },
+   "ms": [
+    796,
+    812,
+    854,
+    875,
+    881
+   ]
+  },
+  "old": {
+   "frames": {
+    "frames": 24,
+    "slow": 6
+   },
+   "ms": [
+    714,
+    742,
+    753,
+    810,
+    1149
+   ]
+  }
+ },
+ "status": "red",
+ "target": "34",
+ "v": 1,
+ "watches": [
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": 309628,
+   "jobs": [],
+   "judged": true,
+   "log_lines": 1,
+   "mem": {
+    "code": 1908,
+    "graphics": 0,
+    "java": 4356,
+    "native": 11888,
+    "other": 1544,
+    "stack": 492,
+    "system": 4157,
+    "total": 24345
+   },
+   "name": "asleep",
+   "net_bytes": 0,
+   "open_files": 146,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the phone lay still with its screen off",
+   "seconds": 300.0,
+   "settled": false,
+   "state": "mWakefulness=Asleep IDLE",
+   "thread_count": 23,
+   "threads": {
+    "FinalizerDaemon": 0.04,
+    "HeapTaskDaemon": 3.73,
+    "ReferenceQueueD": 0.06,
+    "fast-relay": 99.33
+   },
+   "total": 103.16,
+   "wakelock_ms": {},
+   "wakelocks": []
+  }
+ ]
+}
