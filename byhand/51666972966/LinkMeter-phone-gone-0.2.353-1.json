@@ -1,0 +1,164 @@
+{
+ "apk_bytes": 1387205,
+ "app": "LinkMeter",
+ "at": "2026-12-24T21:18:52Z",
+ "breaks": {
+  "failed": 0,
+  "held": 28,
+  "made": 29
+ },
+ "code": "353",
+ "data_kb": 48,
+ "device": {
+  "android": "17",
+  "api": "37",
+  "build": "CE4A.260930.018",
+  "cores": "4",
+  "kind": "phone",
+  "low_ram": false,
+  "size": "540x1170"
+ },
+ "ended_by_android": [
+  "50,stop com.tj.linkmeter due to killDueToPackageUpdate,152492",
+  "50,stop com.tj.linkmeter due to from pid 6146,155560",
+  "50,stop com.tj.linkmeter due to from pid 8927,152016",
+  "50,stop com.tj.linkmeter due to from pid 9016,152288",
+  "50,stop com.tj.linkmeter due to from pid 9104,152096",
+  "50,stop com.tj.linkmeter due to from pid 9192,152260"
+ ],
+ "events": {
+  "crashes": [],
+  "freezes": [],
+  "gone": "the app did not open its port 8765",
+  "grey": [],
+  "kept": {
+   "callsSeenAt in cfg.xml": [
+    "1700000000000",
+    "1700000000000"
+   ],
+   "ecoAuto in cfg.xml": [
+    "true",
+    "true"
+   ],
+   "headsetName in cfg.xml": [
+    "Made-up headset",
+    "Made-up headset"
+   ],
+   "mode in cfg.xml": [
+    "phone",
+    "phone"
+   ],
+   "trusted in cfg.xml": [
+    "00112233445566778899aabbccddeeff",
+    "00112233445566778899aabbccddeeff"
+   ]
+  },
+  "kills": [],
+  "opened": true,
+  "stayed": true
+ },
+ "lab": "34f1f009b6c8",
+ "new": "0.2.353",
+ "old": "0.2.351",
+ "permissions": [
+  "android.permission.ACCESS_COARSE_LOCATION",
+  "android.permission.ACCESS_FINE_LOCATION",
+  "android.permission.ACCESS_LOCAL_NETWORK",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.ANSWER_PHONE_CALLS",
+  "android.permission.BLUETOOTH_CONNECT",
+  "android.permission.BLUETOOTH_SCAN",
+  "android.permission.CALL_PHONE",
+  "android.permission.CHANGE_WIFI_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+  "android.permission.INTERNET",
+  "android.permission.MANAGE_EXTERNAL_STORAGE",
+  "android.permission.MODIFY_AUDIO_SETTINGS",
+  "android.permission.NEARBY_WIFI_DEVICES",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.QUERY_ALL_PACKAGES",
+  "android.permission.READ_CALL_LOG",
+  "android.permission.READ_CONTACTS",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.READ_PHONE_STATE",
+  "android.permission.READ_SMS",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.SEND_SMS",
+  "android.permission.SYSTEM_ALERT_WINDOW",
+  "android.permission.WAKE_LOCK",
+  "android.permission.WRITE_CONTACTS",
+  "android.permission.WRITE_SECURE_SETTINGS",
+  "moe.shizuku.manager.permission.API_V23"
+ ],
+ "profile": "default",
+ "reasons": [
+  {
+   "check": "gone",
+   "level": "red",
+   "text": "After it had rested, version 0.2.353 no longer did what it did right after the update: the app did not open its port 8765."
+  }
+ ],
+ "recipe": "c0220b5b092d",
+ "role": "phone",
+ "run": "51666972966",
+ "sabotage": "gone",
+ "seconds": 583,
+ "starts": {
+  "new": {
+   "frames": {
+    "frames": 28,
+    "slow": 8
+   },
+   "ms": [
+    1049,
+    1108,
+    1110,
+    1122,
+    1181
+   ]
+  },
+  "old": {
+   "frames": {
+    "frames": 24,
+    "slow": 4
+   },
+   "ms": [
+    878,
+    898,
+    917,
+    983,
+    1803
+   ]
+  }
+ },
+ "status": "red",
+ "target": "34",
+ "v": 1,
+ "watches": [
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": null,
+   "jobs": [],
+   "judged": true,
+   "log_lines": 0,
+   "mem": {},
+   "name": "asleep",
+   "net_bytes": 0,
+   "open_files": 0,
+   "processes": 0,
+   "restarts": 0,
+   "says": "the phone lay still with its screen off",
+   "seconds": 300.0,
+   "settled": true,
+   "state": "mWakefulness=Asleep IDLE",
+   "thread_count": 0,
+   "threads": {},
+   "total": 0.0,
+   "wakelock_ms": {},
+   "wakelocks": []
+  }
+ ]
+}

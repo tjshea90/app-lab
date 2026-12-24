@@ -1,0 +1,17 @@
+   3.3  device: {'kind': 'phone', 'android': '17', 'api': '37', 'build': 'CE4A.260930.018', 'low_ram': False, 'size': '540x1170', 'cores': '4'}
+  25.2  0.2.351: port 8765 60
+  25.2  0.2.351: port 8767 30
+  26.4  0.2.351: partner-uses-it 90
+  60.5  starts of the old version: [878, 898, 917, 983, 1803] ms
+  65.7  update from 0.2.351 to 0.2.353
+  85.4  data after the update: all kept
+  89.6  0.2.353: port 8765 60
+  89.6  0.2.353: port 8767 30
+  90.7  0.2.353: partner-uses-it 90
+ 136.1  the stand-in partner: {'made': 29, 'failed': 0, 'held': 28} 
+ 138.1  ON PURPOSE: the app is ended
+ 517.8  asleep: 0.00 % of a core in all over 300 s; most: []
+ 549.2  AFTER THE REST: the app did not open its port 8765
+ 582.7  starts of the new version: [1049, 1108, 1110, 1122, 1181] ms
+ 582.8  RESULT RED
+ 582.8    red: After it had rested, version 0.2.353 no longer did what it did right after the update: the app did not open its port 8765.
