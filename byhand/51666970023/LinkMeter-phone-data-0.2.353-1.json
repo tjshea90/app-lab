@@ -1,0 +1,160 @@
+{
+ "apk_bytes": 1387205,
+ "app": "LinkMeter",
+ "at": "2026-12-24T21:11:46Z",
+ "code": "353",
+ "data_kb": 48,
+ "device": {
+  "android": "17",
+  "api": "37",
+  "build": "CE4A.260930.018",
+  "cores": "4",
+  "kind": "phone",
+  "low_ram": false,
+  "size": "540x1170"
+ },
+ "ended_by_android": [
+  "50,stop com.tj.linkmeter due to killDueToPackageUpdate,153164",
+  "700,stop com.tj.linkmeter due to from pid 6236,138592",
+  "700,stop com.tj.linkmeter due to from pid 6314,138116",
+  "700,stop com.tj.linkmeter due to from pid 6391,138184",
+  "700,stop com.tj.linkmeter due to from pid 6467,138320",
+  "700,stop com.tj.linkmeter due to from pid 6545,137860"
+ ],
+ "events": {
+  "crashes": [],
+  "freezes": [],
+  "grey": [],
+  "kept": {
+   "callsSeenAt in cfg.xml": [
+    "1700000000000",
+    null
+   ],
+   "ecoAuto in cfg.xml": [
+    "true",
+    null
+   ],
+   "headsetName in cfg.xml": [
+    "Made-up headset",
+    null
+   ],
+   "mode in cfg.xml": [
+    "phone",
+    null
+   ],
+   "trusted in cfg.xml": [
+    "00112233445566778899aabbccddeeff",
+    null
+   ]
+  },
+  "kills": [],
+  "lost": "the app did not open its port 8765",
+  "opened": true,
+  "stayed": true
+ },
+ "lab": "34f1f009b6c8",
+ "new": "0.2.353",
+ "old": "0.2.351",
+ "permissions": [
+  "android.permission.ACCESS_COARSE_LOCATION",
+  "android.permission.ACCESS_FINE_LOCATION",
+  "android.permission.ACCESS_LOCAL_NETWORK",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.ANSWER_PHONE_CALLS",
+  "android.permission.BLUETOOTH_CONNECT",
+  "android.permission.BLUETOOTH_SCAN",
+  "android.permission.CALL_PHONE",
+  "android.permission.CHANGE_WIFI_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+  "android.permission.INTERNET",
+  "android.permission.MANAGE_EXTERNAL_STORAGE",
+  "android.permission.MODIFY_AUDIO_SETTINGS",
+  "android.permission.NEARBY_WIFI_DEVICES",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.QUERY_ALL_PACKAGES",
+  "android.permission.READ_CALL_LOG",
+  "android.permission.READ_CONTACTS",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.READ_PHONE_STATE",
+  "android.permission.READ_SMS",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.SEND_SMS",
+  "android.permission.SYSTEM_ALERT_WINDOW",
+  "android.permission.WAKE_LOCK",
+  "android.permission.WRITE_CONTACTS",
+  "android.permission.WRITE_SECURE_SETTINGS",
+  "moe.shizuku.manager.permission.API_V23"
+ ],
+ "profile": "default",
+ "reasons": [
+  {
+   "check": "does",
+   "level": "red",
+   "text": "Version 0.2.353 no longer does what 0.2.351 did on the same device a few minutes earlier: the app did not open its port 8765."
+  },
+  {
+   "check": "data",
+   "level": "red",
+   "text": "The update to 0.2.353 lost made-up data: callsSeenAt in cfg.xml was \"1700000000000\" and is now gone."
+  },
+  {
+   "check": "data",
+   "level": "red",
+   "text": "The update to 0.2.353 lost made-up data: ecoAuto in cfg.xml was \"true\" and is now gone."
+  },
+  {
+   "check": "data",
+   "level": "red",
+   "text": "The update to 0.2.353 lost made-up data: headsetName in cfg.xml was \"Made-up headset\" and is now gone."
+  },
+  {
+   "check": "data",
+   "level": "red",
+   "text": "The update to 0.2.353 lost made-up data: mode in cfg.xml was \"phone\" and is now gone."
+  },
+  {
+   "check": "data",
+   "level": "red",
+   "text": "The update to 0.2.353 lost made-up data: trusted in cfg.xml was \"00112233445566778899aabbccddeeff\" and is now gone."
+  }
+ ],
+ "recipe": "c0220b5b092d",
+ "role": "phone",
+ "run": "51666970023",
+ "sabotage": "data",
+ "seconds": 176,
+ "starts": {
+  "new": {
+   "frames": {
+    "frames": 19,
+    "slow": 3
+   },
+   "ms": [
+    517,
+    568,
+    574,
+    596,
+    616
+   ]
+  },
+  "old": {
+   "frames": {
+    "frames": 24,
+    "slow": 6
+   },
+   "ms": [
+    763,
+    820,
+    846,
+    867,
+    1371
+   ]
+  }
+ },
+ "status": "red",
+ "target": "34",
+ "v": 1,
+ "watches": []
+}

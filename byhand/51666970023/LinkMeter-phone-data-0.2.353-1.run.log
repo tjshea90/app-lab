@@ -1,0 +1,16 @@
+   3.2  device: {'kind': 'phone', 'android': '17', 'api': '37', 'build': 'CE4A.260930.018', 'low_ram': False, 'size': '540x1170', 'cores': '4'}
+  21.6  0.2.351: port 8765 60
+  21.7  0.2.351: port 8767 30
+  22.9  0.2.351: partner-uses-it 90
+  55.9  starts of the old version: [763, 820, 846, 867, 1371] ms
+  61.1  update from 0.2.351 to 0.2.353
+  61.8  ON PURPOSE: the made-up data is taken away
+  80.3  data after the update: LOST mode in cfg.xml, trusted in cfg.xml, ecoAuto in cfg.xml, headsetName in cfg.xml, callsSeenAt in cfg.xml
+ 175.9  starts of the new version: [517, 568, 574, 596, 616] ms
+ 175.9  RESULT RED
+ 175.9    red: Version 0.2.353 no longer does what 0.2.351 did on the same device a few minutes earlier: the app did not open its port 8765.
+ 175.9    red: The update to 0.2.353 lost made-up data: callsSeenAt in cfg.xml was "1700000000000" and is now gone.
+ 175.9    red: The update to 0.2.353 lost made-up data: ecoAuto in cfg.xml was "true" and is now gone.
+ 175.9    red: The update to 0.2.353 lost made-up data: headsetName in cfg.xml was "Made-up headset" and is now gone.
+ 175.9    red: The update to 0.2.353 lost made-up data: mode in cfg.xml was "phone" and is now gone.
+ 175.9    red: The update to 0.2.353 lost made-up data: trusted in cfg.xml was "00112233445566778899aabbccddeeff" and is now gone.
