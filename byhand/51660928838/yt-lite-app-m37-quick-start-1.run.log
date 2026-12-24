@@ -1,0 +1,12 @@
+   3.3  device: {'kind': 'tablet-arm', 'android': '11', 'api': '30', 'build': 'RSR1.240422.006', 'low_ram': True, 'size': '600x1024', 'cores': '4'}
+   8.4  the file says version 1.20.2, the release says m36-plain-downloads
+  27.9  m36-plain-downloads: open
+  51.9  starts of the old version: [669, 675, 716, 717, 761] ms
+  57.4  update from m36-plain-downloads to m37-quick-start
+  77.8  data after the update: all kept
+  85.5  m37-quick-start: open
+ 282.6  front: 0.01 % of a core in all over 120 s; most: [('(threads that ended)', 0.01)]
+ 483.3  screen-on: 0.00 % of a core in all over 120 s; most: []
+ 865.0  asleep: 0.00 % of a core in all over 300 s; most: []
+ 890.1  starts of the new version: [684, 684, 685, 689, 722] ms
+ 890.1  RESULT GREEN
