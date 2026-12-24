@@ -1,0 +1,68 @@
+name: one test
+
+# One app part on one fresh machine. Called by lab.yml; needs no rights at all beyond reading public releases.
+on:
+  workflow_call:
+    inputs:
+      t: { type: string, required: true }
+      mode: { type: string, required: true }
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ fromJSON(inputs.t).id }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      GH_TOKEN: ${{ github.token }}
+      T: ${{ inputs.t }}
+      ANDROID_AVD_HOME: /home/runner/avd
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: The two releases and the stand-in partner
+        run: |
+          set -euo pipefail
+          mkdir -p w out
+          get() { jq -r ".$1" <<< "$T"; }
+          for which in old new; do
+            v=$(get $which); f=$(get file); f=${f//\{version\}/$v}
+            gh release download "v$v" -R "$(get repo)" -p "$f" -O "w/$which.apk"
+          done
+          ls -l w; sha256sum w/*.apk
+          lab/partner.sh
+          if [ "${{ inputs.mode }}" = nightly ] && git fetch -q --depth 1 origin results; then
+            mkdir -p res && git archive FETCH_HEAD | tar x -C res
+            python3 -m lab.before --results res --app "$(get app)" --role "$(get role)" --version "$(get new)" --out w/before.json
+          fi
+      - name: The simulated device
+        run: lab/device.sh "$(jq -r .device <<< "$T")"
+      - name: The test
+        timeout-minutes: 35
+        run: |
+          get() { jq -r ".$1" <<< "$T"; }
+          python3 -u -m lab.run --recipe "$(get recipe)" --role "$(get role)" --old "$(get old)=w/old.apk" --new "$(get new)=w/new.apk" --out out --before w/before.json
+      - name: The emulator's own words
+        if: failure()
+        run: tail -30 w/emulator.log w/sdk.log w/avd.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ fromJSON(inputs.t).id }}
+          path: out/result.json
+          retention-days: 30
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ fromJSON(inputs.t).id }}
+          path: |
+            out
+            w/emulator.log
+          retention-days: 30
+          if-no-files-found: ignore

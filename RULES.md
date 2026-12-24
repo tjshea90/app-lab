@@ -12,6 +12,10 @@ happens to make a particular run pass or fail.
 | **grey** | The test itself did not work: the device failed, a step or a port was not found, the stand-in partner could not connect, or Android's own libraries crashed. Says "test out of date" or "device failed". It never counts against the app. |
 | **green** | None of the above. |
 
+Amber is measured against the version tested before, on the same kind of device: memory 20 % and 10 MB more, app file 20 % and
+500 KB more, twice as many log lines and at least 200 more, or a new alarm, job, wake lock or permission. The first test of an app has
+nothing to compare with, so it has no such amber.
+
 A run can hold several findings. A red that does not depend on the step that failed stays red. A crash inside Android's own
 libraries makes the whole run grey.
 

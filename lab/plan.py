@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Decides what to test tonight: the newest release of each app, once (RULES.md). Prints the list for GitHub Actions.
+
+python3 -m lab.plan --results DIR [--app LinkMeter --old 0.2.339 --new 0.2.343 --role phone --copies 3]
+DIR is a copy of the branch "results"."""
+import argparse
+import glob
+import hashlib
+import json
+import os
+import re
+import sys
+import urllib.request
+
+GREY_TRIES = 3
+
+
+def version_key(v):
+    return [int(x) for x in re.findall(r"\d+", v)]
+
+
+def releases(repo):
+    """Version names of a repository's finished releases, newest first."""
+    req = urllib.request.Request("https://api.github.com/repos/%s/releases?per_page=30" % repo, headers={"Accept": "application/vnd.github+json"})
+    token = os.environ.get("GH_TOKEN")
+    if token:
+        req.add_header("Authorization", "Bearer " + token)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        got = json.load(r)
+    return [x for x in got if not x["draft"] and not x["prerelease"]]
+
+
+def versions(recipe, got):
+    """[version] that have this app's file, newest first."""
+    out = []
+    for x in got:
+        v = x["tag_name"].lstrip("v")
+        if recipe["file"].format(version=v) in {a["name"] for a in x["assets"]}:
+            out.append(v)
+    return sorted(set(out), key=version_key, reverse=True)
+
+
+def recipe_hash(path):
+    """Changes when the recipe or a stand-in changes: a test that was out of date is then tried again."""
+    h = hashlib.sha256()
+    for p in [path] + sorted(glob.glob("partners/src/lab/*.java")) + sorted(glob.glob("partners/*.json")):
+        with open(p, "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:12]
+
+
+def stored(results, app, role, version):
+    out = []
+    for p in sorted(glob.glob(os.path.join(results, "results", app, version, role + ".*.json"))):
+        try:
+            with open(p, encoding="utf-8") as f:
+                out.append(json.load(f))
+        except (OSError, ValueError):
+            continue
+    return out
+
+
+def due(done, recipe_id):
+    """Is a test of this version still wanted, given the results stored for it?"""
+    if any(r["status"] != "grey" for r in done):
+        return False
+    return sum(1 for r in done if r.get("recipe") == recipe_id) < GREY_TRIES
+
+
+def last_good(results, app, role, before):
+    """The newest stored result of an older version that is not grey: what this one is compared with."""
+    best = None
+    for d in glob.glob(os.path.join(results, "results", app, "*")):
+        v = os.path.basename(d)
+        if version_key(v) >= version_key(before):
+            continue
+        for r in stored(results, app, role, v):
+            if r["status"] != "grey" and (best is None or version_key(v) > version_key(best["new"])):
+                best = r
+    return best
+
+
+def tonight(results, only=None, got=None):
+    out = []
+    for path in sorted(glob.glob("recipes/*.json")):
+        with open(path, encoding="utf-8") as f:
+            r = json.load(f)
+        if only and r["app"].lower() != only.lower():
+            continue
+        vs = versions(r, (got or releases)(r["repo"]))
+        if len(vs) < 2:
+            continue
+        rid = recipe_hash(path)
+        for role, part in r["roles"].items():
+            if due(stored(results, r["app"], role, vs[0]), rid):
+                out.append(item(r, path, role, part, vs[1], vs[0], 1))
+    return out
+
+
+def item(r, path, role, part, old, new, n):
+    return {"app": r["app"], "recipe": path, "repo": r["repo"], "file": r["file"], "role": role, "device": part["device"], "old": old, "new": new,
+            "n": n, "id": "%s-%s-%s-%d" % (r["app"], role, new, n)}
+
+
+def by_hand(a):
+    for path in sorted(glob.glob("recipes/*.json")):
+        with open(path, encoding="utf-8") as f:
+            r = json.load(f)
+        if r["app"].lower() == a.app.lower():
+            break
+    else:
+        sys.exit("no recipe for " + a.app)
+    roles = [a.role] if a.role else list(r["roles"])
+    return [item(r, path, role, r["roles"][role], a.old, a.new, n + 1) for role in roles for n in range(a.copies)]
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("--results", required=True)
+    for x in ("app", "old", "new", "role"):
+        p.add_argument("--" + x, default="")
+    p.add_argument("--copies", type=int, default=1)
+    a = p.parse_args(argv)
+    if a.new and not (a.app and a.old):
+        sys.exit("a test by hand needs the app, the old and the new version")
+    for v in (a.old, a.new):
+        if v and not re.fullmatch(r"[0-9][0-9A-Za-z.\-]{0,30}", v):
+            sys.exit("odd version " + v)
+    todo = by_hand(a) if a.new else tonight(a.results, a.app or None)
+    line = "todo=" + json.dumps(todo)
+    print(line)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(line + "\n" + "count=%d\n" % len(todo))
+
+
+if __name__ == "__main__":
+    main()

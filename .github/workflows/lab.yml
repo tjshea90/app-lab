@@ -1,0 +1,125 @@
+name: lab
+
+# By hand: one app, an old and a new version, as many copies as wanted, each on its own machine. The nightly schedule is added when step 1 has passed its proof.
+on:
+  workflow_dispatch:
+    inputs:
+      app: { description: 'App (empty: the nightly run now)', type: string, default: '' }
+      old: { description: 'Version to update from', type: string, default: '' }
+      new: { description: 'Version to test', type: string, default: '' }
+      role: { description: 'Part of the app (empty: all)', type: string, default: '' }
+      copies: { description: 'Machines for each part', type: string, default: '1' }
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-${{ inputs.new && github.run_id || 'nightly' }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      todo: ${{ steps.p.outputs.todo }}
+      count: ${{ steps.p.outputs.count }}
+      mode: ${{ steps.p.outputs.mode }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APP: ${{ inputs.app }}
+      OLD: ${{ inputs.old }}
+      NEW: ${{ inputs.new }}
+      ROLE: ${{ inputs.role }}
+      COPIES: ${{ inputs.copies }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: What there is to test
+        id: p
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests
+          mkdir -p res; if git fetch -q --depth 1 origin results; then git archive FETCH_HEAD | tar x -C res; fi
+          echo "mode=$([ -n "$NEW" ] && echo byhand || echo nightly)" >> "$GITHUB_OUTPUT"
+          python3 -m lab.plan --results res --app "$APP" --old "$OLD" --new "$NEW" --role "$ROLE" --copies "${COPIES:-1}"
+
+  test:
+    needs: plan
+    if: needs.plan.outputs.count > 0
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        t: ${{ fromJSON(needs.plan.outputs.todo) }}
+    uses: ./.github/workflows/one.yml
+    with:
+      t: ${{ toJSON(matrix.t) }}
+      mode: ${{ needs.plan.outputs.mode }}
+
+  look:
+    needs: [plan, test]
+    if: ${{ !cancelled() && needs.plan.outputs.count > 0 && needs.plan.outputs.mode == 'nightly' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      todo: ${{ steps.a.outputs.todo }}
+      count: ${{ steps.a.outputs.count }}
+    env:
+      TODO: ${{ needs.plan.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'result-*', path: got }
+      - id: a
+        run: mkdir -p got; python3 -m lab.save again --todo "$TODO" --got got
+
+  again:
+    needs: [plan, look]
+    if: ${{ !cancelled() && needs.look.outputs.count > 0 }}
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        t: ${{ fromJSON(needs.look.outputs.todo) }}
+    uses: ./.github/workflows/one.yml
+    with:
+      t: ${{ toJSON(matrix.t) }}
+      mode: ${{ needs.plan.outputs.mode }}
+
+  save:
+    needs: [plan, test, look, again]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TODO: ${{ needs.plan.outputs.todo }}
+      MODE: ${{ needs.plan.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.count > 0
+        with: { pattern: 'result-*', path: got }
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.mode == 'byhand'
+        with: { pattern: 'logs-*', path: logs }
+      - name: Keep the results on the branch "results"
+        run: |
+          set -euo pipefail
+          mkdir -p got
+          git config --global user.name "app-lab"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3; do
+            rm -rf res
+            if git fetch -q --depth 1 origin results 2>/dev/null; then git worktree prune; git worktree add -q --detach res FETCH_HEAD
+            else git worktree prune; git worktree add -q --detach res HEAD; (cd res && git checkout -q --orphan fresh && git rm -rfq . && echo "Results of the app lab, written by its nightly run." > README.md && git add -A && git commit -qm "Results"); fi
+            python3 -m lab.save save --todo "$TODO" --got got --results res --mode "$MODE"
+            if [ "$MODE" = byhand ]; then
+              for d in logs/logs-*; do
+                n=${d#logs/logs-}; o="res/byhand/$GITHUB_RUN_ID"; mkdir -p "$o"
+                for f in run.log partner.log crash.log; do [ -f "$d/out/$f" ] && head -c 60000 "$d/out/$f" > "$o/$n.$f" || true; done
+              done
+            fi
+            (cd res && git add -A && (git diff --cached --quiet || git commit -qm "$MODE run $GITHUB_RUN_ID") && git push -q origin HEAD:refs/heads/results) && exit 0
+            git worktree remove --force res; sleep 5
+          done
+          exit 1

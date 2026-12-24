@@ -190,7 +190,9 @@ public final class LinkMeterPartner {
         relay(key);
         // the app looks for its phone by itself; lab/run.py waits for its VPN before it says "go"
         System.out.println("READY");
-        System.in.read();
+        while (!new java.io.File("/data/local/tmp/lab/go").exists()) {
+            Thread.sleep(200);
+        }
         final int[] port = {10000};
         Breaks.Maker m = new Breaks.Maker() {
             @Override
