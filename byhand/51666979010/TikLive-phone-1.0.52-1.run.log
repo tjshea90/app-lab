@@ -1,0 +1,12 @@
+   3.2  device: {'kind': 'phone', 'android': '17', 'api': '37', 'build': 'CE4A.260930.018', 'low_ram': False, 'size': '540x1170', 'cores': '4'}
+  21.2  1.0.51: port 8833 60
+  22.3  1.0.51: partner-uses-it 60
+  54.0  starts of the old version: [538, 552, 581, 596, 1120] ms
+  59.2  update from 1.0.51 to 1.0.52
+  78.6  data after the update: all kept
+  82.7  1.0.52: port 8833 60
+  83.8  1.0.52: partner-uses-it 60
+ 102.0  the stand-in partner: {'made': 12, 'failed': 0, 'held': 12} 
+ 483.5  asleep: 0.00 % of a core in all over 300 s; most: []
+ 516.3  starts of the new version: [663, 665, 693, 697, 702] ms
+ 516.4  RESULT GREEN

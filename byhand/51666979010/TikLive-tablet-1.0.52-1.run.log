@@ -1,0 +1,13 @@
+   3.3  device: {'kind': 'tablet', 'android': '10', 'api': '29', 'build': 'QSR1.211112.011', 'low_ram': True, 'size': '600x1024', 'cores': '4'}
+  26.8  1.0.51: open
+  33.2  1.0.51: partner-uses-it 90
+  65.7  starts of the old version: [463, 494, 620, 670, 695] ms
+  70.8  update from 1.0.51 to 1.0.52
+  90.1  data after the update: all kept
+  97.5  1.0.52: open
+ 104.6  1.0.52: partner-uses-it 90
+ 150.0  the stand-in partner: {'made': 3, 'failed': 0, 'held': 0} 
+ 210.8  playing: 19.72 % of a core in all over 60 s; most: [('ExoPlayer:Playb', 10.75), ('MediaCodec_loop', 6.6), ('ExoPlayer:Loade', 0.9), ('CodecLooper', 0.85)]
+ 592.2  asleep: 0.00 % of a core in all over 300 s; most: []
+ 627.1  starts of the new version: [867, 887, 903, 946, 1008] ms
+ 627.3  RESULT GREEN

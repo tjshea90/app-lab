@@ -1,0 +1,6 @@
+READY
+USED ok
+USED ok
+STEP ok the app plays on after three broken streams: 10 streams asked for, 3 broken
+BREAKS made=3 failed=0 held=0
+HOLDING
