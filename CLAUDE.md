@@ -2,15 +2,18 @@
 
 Read `HANDOFF.md`, `RULES.md` and `DECISIONS.md` before any work.
 
-- **This repository is public, its history and run logs too.** Only made-up test data. Never a word about any server, account,
-  key, token, address, bet or personal detail of the owner. If something like that would be needed here, stop and ask.
-- **Start nothing on your own.** The nightly run needs no Claude. Look at a finding only when the owner asks for it.
-- **The lab never changes an app.** A fault in an app is reported; it is fixed in that app's own repository, on the owner's word.
+- **This repository is public, its history and run logs too.** Only made-up test data, and nothing private: no
+  account, key, token or address, nothing about the owner as a person or their other projects. If something like that would be needed here, stop and ask.
+- **Start nothing on your own.** The nightly run needs no Claude. Look at a finding only when the owner asks for it. **One exception, the owner's own
+  order (DECISIONS.md, 19:56Z):** a session that was started for the automatic improvement run follows `IMPROVE.md`, for the four apps named there.
+- **The lab never changes an app.** A fault in an app is reported; it is fixed in that app's own repository, on the owner's word or
+  in an automatic improvement run.
 - **Never bend a rule to a result.** Limits and fault steps in RULES.md change only with a dated reason in DECISIONS.md, before
   the run that uses them.
 - A step that no longer fits an app is "test out of date" (grey), never a broken app. If one app's test needs repair more than
   twice a month, make the test simpler.
 - **Adding an app** is one recipe in `recipes/`, and a stand-in in `partners/` only if it needs one. The runner stays the same.
+- **After any change to `lab/`, `partners/` or a LinkMeter recipe:** the proof in RULES.md again (six runs, about 15 minutes) before the change goes to `main`.
 - Python 3 standard library only; the stand-ins are plain Java without libraries. `python3 -m unittest discover -s tests` must
   pass before a push; the tests use recorded device output and need no device.
 - The lab may reject an idea or nominate one. It never proves that an app got faster.

@@ -47,7 +47,7 @@ class Cpu(unittest.TestCase):
 
     def test_threads_that_came_and_went_are_not_lost(self):
         a = look(1000, {5: ("app", 100, 1, {5: ("main", 100, 1)})})
-        b = look(1030, {5: ("app", 400, 1, {5: ("main", 100, 1), 9: ("w", 100, 50)})})
+        b = look(1030, {5: ("app", 400, 1, {5: ("main", 100, 1), 9: ("w", 100, 101000)})})
         c = look(1300, {5: ("app", 3100, 1, {5: ("main", 100, 1)})})
         r = parse.cpu([a, b, c])
         self.assertEqual(r["total_ms"], 30000)
@@ -55,9 +55,14 @@ class Cpu(unittest.TestCase):
 
     def test_a_process_that_starts_again_counts_from_zero(self):
         a = look(1000, {5: ("app", 5000, 1, {5: ("main", 5000, 1)})})
-        b = look(1300, {8: ("app", 700, 900, {8: ("main", 700, 900)})})
+        b = look(1300, {8: ("app", 700, 109000, {8: ("main", 700, 109000)})})
         r = parse.cpu([a, b])
         self.assertEqual((r["total_ms"], r["started_during"]), (7000, 1))
+
+    def test_a_first_look_that_saw_nothing_does_not_charge_the_app_its_whole_life(self):
+        b = look(1030, {5: ("app", 900, 2000, {5: ("main", 900, 2000)})})
+        c = look(1300, {5: ("app", 910, 2000, {5: ("main", 910, 2000)})})
+        self.assertEqual(parse.cpu([look(1000, {}), b, c])["total_ms"], 100)
 
     def test_no_process_at_all_is_quiet_not_an_error(self):
         r = parse.cpu([look(1000, {}), look(1300, {})])
@@ -155,23 +160,78 @@ class Plan(unittest.TestCase):
 
     def test_newest_against_the_one_before_and_only_once(self):
         with tempfile.TemporaryDirectory() as d:
-            todo = plan.tonight(d, "LinkMeter", lambda repo: self.REL)
+            todo, _ = plan.tonight(d, "LinkMeter", lambda repo: self.REL)
             self.assertEqual({(t["old"], t["new"], t["role"]) for t in todo}, {("0.2.351", "0.2.353", "phone"), ("0.2.351", "0.2.353", "tablet")})
             kept = save.save(todo[:1], d, d, "nightly")  # no result file at all: the device failed
             self.assertEqual(kept[0]["status"], "grey")
-            self.assertEqual(len(plan.tonight(d, "LinkMeter", lambda repo: self.REL)), 2)
+            self.assertEqual(len(plan.tonight(d, "LinkMeter", lambda repo: self.REL)[0]), 2)
             for _ in range(2):
                 save.save(todo[:1], d, d, "nightly")
-            self.assertEqual(len(plan.tonight(d, "LinkMeter", lambda repo: self.REL)), 1)  # three grey nights are enough
+            self.assertEqual([t["role"] for t in plan.tonight(d, "LinkMeter", lambda repo: self.REL)[0]], [todo[1]["role"]])  # three grey nights are enough
+
+    def put(self, d, app, version, n=1, role="phone", **r):
+        p = os.path.join(d, "results", app, version)
+        os.makedirs(p, exist_ok=True)
+        with open(os.path.join(p, "%s.%d.json" % (role, n)), "w") as f:
+            json.dump(dict({"status": "green", "profile": "default", "new": version, "recipe": "r"}, **r), f)
+
+    def test_a_repair_is_tested_over_a_version_that_works(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.put(d, "LinkMeter", "0.2.351", status="red", confirmed=True)
+            self.assertEqual(plan.base(d, "LinkMeter", "phone", ["0.2.353", "0.2.351", "0.2.350"]), "0.2.350")
+            self.assertEqual(plan.base(d, "LinkMeter", "tablet", ["0.2.353", "0.2.351", "0.2.350"]), "0.2.351")
+            self.put(d, "LinkMeter", "0.2.350", status="red", confirmed=True)
+            self.assertEqual(plan.base(d, "LinkMeter", "phone", ["0.2.353", "0.2.351", "0.2.350"]), "0.2.351")
+
+    def test_one_app_that_cannot_be_read_costs_the_others_nothing(self):
+        def got(repo):
+            if repo == "tjshea90/TikLive":
+                raise OSError("HTTP Error 404: Not Found")
+            return self.REL if repo == "tjshea90/LinkMeter" else []
+        with tempfile.TemporaryDirectory() as d:
+            todo, trouble = plan.tonight(d, None, got)
+            self.assertEqual({t["app"] for t in todo}, {"LinkMeter"})
+            self.assertTrue(any(x.startswith("TikLive: its releases could not be read") for x in trouble), trouble)
+            self.assertTrue(any(x.startswith("Kestrel: no two releases") for x in trouble), trouble)
+            save.save([], d, d, "nightly", trouble)
+            with open(os.path.join(d, "last-run.json")) as f:
+                self.assertEqual(json.load(f)["trouble"], trouble)
+
+    def test_versions_in_order(self):
+        vs = ["0.3.0-alpha9", "0.3.0-alpha171", "0.3.0-beta1", "0.3.0", "0.3.1-alpha1", "0.3.1"]
+        self.assertEqual(sorted(reversed(vs), key=plan.version_key), vs)
+        self.assertEqual(max(["m9-old", "m37-new", "m8-x"], key=plan.version_key), "m37-new")
+
+    def test_the_mix_with_an_open_fault_comes_first_then_the_one_that_waited_longest(self):
+        r = {"app": "X", "repo": "o/x", "file": "X-{version}.apk", "roles": {"p": {"device": "tablet", "switches": {"file": "f", "on_off": {"a": True, "b": False, "c": True}}}}}
+        turn_ = lambda d, v: plan.one_profile(d, r, "recipes/x.json", "r", [v, "1.0"])[0]["profile"]
+        with tempfile.TemporaryDirectory() as d:
+            self.put(d, "X", "2.0", 1, "p", profile="all-on")
+            self.put(d, "X", "2.0", 2, "p", profile="mix-2", status="red", confirmed=True)
+            self.assertEqual(turn_(d, "3.0"), "mix-2")
+            self.put(d, "X", "3.0", 1, "p", profile="mix-2")
+            self.assertEqual(turn_(d, "3.0"), "all-off")  # never had its turn; all-on had it with 2.0
+            self.put(d, "X", "3.0", 2, "p", profile="all-off")
+            self.put(d, "X", "3.0", 3, "p", profile="mix-1")
+            self.put(d, "X", "3.0", 4, "p", profile="mix-3")
+            self.assertEqual(turn_(d, "3.0"), "all-on")
+
+    def test_a_fault_made_on_purpose_only_by_hand(self):
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            plan.main(["--results", "/nowhere", "--app", "LinkMeter", "--old", "0.2.351", "--new", "0.2.353", "--role", "phone", "--sabotage", "gone"])
+        t = json.loads(said.getvalue().splitlines()[0][5:])[0]
+        self.assertEqual((t["sabotage"], t["id"]), ("gone", "LinkMeter-phone-gone-0.2.353-1"))
+        with self.assertRaises(SystemExit):
+            plan.main(["--results", "/nowhere", "--app", "LinkMeter", "--sabotage", "gone"])
 
     def test_a_result_ends_it(self):
         with tempfile.TemporaryDirectory() as d:
-            todo = plan.tonight(d, "LinkMeter", lambda repo: self.REL)
+            todo, _ = plan.tonight(d, "LinkMeter", lambda repo: self.REL)
             os.makedirs(os.path.join(d, "result-" + todo[0]["id"]))
             with open(os.path.join(d, "result-" + todo[0]["id"], "result.json"), "w") as f:
                 json.dump(dict(run(new=todo[0]["new"]), status="green", reasons=[]), f)
             save.save(todo[:1], d, d, "nightly")
-            left = plan.tonight(d, "LinkMeter", lambda repo: self.REL)
+            left, _ = plan.tonight(d, "LinkMeter", lambda repo: self.REL)
             self.assertEqual([t["role"] for t in left], [todo[1]["role"]])
             with open(os.path.join(d, "last-run.json")) as f:
                 self.assertEqual(json.load(f)["tested"][0]["status"], "green")
@@ -250,13 +310,19 @@ class Profiles(unittest.TestCase):
         status, why = judge.judge(res)
         self.assertEqual((status, why[0]["check"]), ("red", "does"))
 
+    def test_quiet_because_it_ended_is_a_fault(self):
+        res = {"new": "2", "old": "1", "watches": [], "device": {"kind": "tablet-arm"}, "events": {"gone": "the app did not open its port 8765", "opened": True, "stayed": True}}
+        status, why = judge.judge(res)
+        self.assertEqual((status, why[0]["check"]), ("red", "gone"))
+        self.assertIn("translates ARM code", why[0]["text"])
+
     def test_every_recipe_names_only_known_steps(self):
         from lab.steps import Steps
         for p in glob.glob("recipes/*.json"):
             with open(p, encoding="utf-8") as f:
                 r = json.load(f)
             for role in r["roles"].values():
-                for s in role.get("does", []) + role.get("after_update", []) + [x for x in role.get("setup", []) if x[0] not in ("no-battery-limits", "allow", "no-internet", "partner")]:
+                for s in role.get("does", []) + role.get("still", []) + [x for x in role.get("setup", []) if x[0] not in ("no-battery-limits", "allow", "no-internet", "partner")]:
                     self.assertTrue(hasattr(Steps, "do_" + s[0].replace("-", "_")), s)
                 sw = role.get("switches")
                 if sw:
@@ -285,6 +351,24 @@ class Improve(unittest.TestCase):
         self.assertIn("claude/x, last step: test written", said.getvalue())
         self.assertEqual(d["running"]["since"], "2026-12-24T10:00:00Z")
 
+    def test_a_run_can_not_be_carried_on_for_ever_and_an_undo_closes_it(self):
+        d = self.do(self.book(), "2026-12-24T00:00:00Z", "start", app="Swoop")
+        with contextlib.redirect_stdout(io.StringIO()):
+            for h in ("05", "10"):
+                d = self.do(d, "2026-12-24T%s:00:00Z" % h, "start", app="Swoop")
+            with self.assertRaisesRegex(SystemExit, "Close it"):
+                self.do(d, "2026-12-24T15:00:00Z", "start", app="Swoop")
+        d = self.do(d, "2026-12-24T15:00:00Z", "done", app="Swoop", did="released", version="9", says="a", shown="b", look="c", undo="d")
+        d = self.do(d, "2026-12-25T00:00:00Z", "start", app="Swoop")
+        d = self.do(d, "2026-12-25T01:00:00Z", "undone", app="Swoop", version="9", says="the owner said so")
+        self.assertEqual((d["running"], d["log"][0]["undone"]["says"]), (None, "the owner said so"))
+
+    def test_an_app_that_ended_is_not_better(self):
+        def res(n):
+            return {"app": "X", "role": "p", "status": "green", "watches": [{"name": "asleep", "total": 0.0 if not n else 1.0, "processes": n, "mem": {"total": 9999}, "thread_count": n * 9, "open_files": n, "log_lines": 0, "net_bytes": 0}]}
+        got = compare.table([res(1)] * 3, [res(0)] * 3)
+        self.assertEqual([x[5] for x in got], ["WORSE"])
+
     def test_an_update_needs_its_whole_story(self):
         d = self.do(self.book(), "2026-12-24T10:00:00Z", "start", app="Swoop")
         with self.assertRaisesRegex(SystemExit, "--undo"):
@@ -297,9 +381,11 @@ class Improve(unittest.TestCase):
             self.do(d, "2026-12-24T11:00:00Z", "idea", app="Swoop", says="x" * 401, why="y")
 
     def test_whose_turn(self):
-        a = {"A": {"red": False, "last": "2026-12-20", "busy": False}, "B": {"red": False, "last": "", "busy": False},
-             "C": {"red": True, "last": "2026-12-23", "busy": False}, "D": {"red": True, "last": "", "busy": True}}
-        self.assertEqual(turn.order(a), ["C", "B", "A"])
+        z = "T10:00:00Z"
+        a = {"A": {"red": "", "last": "2026-12-10" + z, "busy": False}, "B": {"red": "", "last": "", "busy": False}, "C": {"red": "2026-12-24" + z, "last": "2026-12-23" + z, "busy": False},
+             "D": {"red": "2026-12-24" + z, "last": "", "busy": True}, "E": {"red": "2026-12-20" + z, "last": "2026-12-22" + z, "busy": False}, "F": {"red": "2026-12-01" + z, "last": "2026-12-09" + z, "busy": False}}
+        # E: its fault is no news and it had its run two days ago; F: no news either, but its week is over
+        self.assertEqual(turn.order(a, "2026-12-25" + z), ["C", "B", "F", "A"])
         self.assertEqual(turn.at_work([("main", 0, True), ("claude/a", 2, False), ("claude/b", 2, True), ("old", 40, False)]), [("claude/a", 2)])
 
     def test_better_only_when_every_machine_says_so(self):

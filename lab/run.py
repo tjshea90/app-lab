@@ -40,7 +40,7 @@ class Run:
         self.events = {"grey": [], "crashes": [], "freezes": [], "kills": [], "kept": {}}
         self.old_v, self.old_apk = a.old.split("=", 1)
         self.new_v, self.new_apk = a.new.split("=", 1)
-        self.res = {"v": 1, "app": recipe["app"], "role": a.role, "old": self.old_v, "new": self.new_v, "profile": a.profile,
+        self.res = {"v": 1, "app": recipe["app"], "role": a.role, "old": self.old_v, "new": self.new_v, "profile": a.profile, "sabotage": a.sabotage,
                     "events": self.events, "watches": [], "starts": {}, "apk_bytes": os.path.getsize(self.new_apk)}
 
     def log(self, s):
@@ -98,6 +98,12 @@ class Run:
         s = self.sh("dumpsys activity activities | grep -E 'ResumedActivity'")
         return self.pkg + "/" in s
 
+    def leave(self):
+        """Home first, then the end: an app that is ended while it is still drawing its first picture may rightly take that for a crash."""
+        self.sh("input keyevent 3")
+        time.sleep(1.5)
+        self.sh("am force-stop " + self.pkg)
+
     def home(self):
         self.sh("input keyevent 3")
         time.sleep(2)
@@ -115,7 +121,10 @@ class Run:
         for name, key in self.role.get("keep", []) + mine:
             if key.startswith("select "):
                 # a row in the app's own database, as sqlite3 on the device prints it
-                out["%s in %s" % (key, name.split("/")[-1])] = self.sh("sqlite3 %s \"%s\"" % (self.data_path(name), key)).strip() or None
+                said = self.sh("sqlite3 %s \"%s\"" % (self.data_path(name), key)).strip()
+                if re.search(r"error|unable to open|not found", said, re.I):
+                    raise StepFailed("the app's database could not be read: " + said[:150])
+                out["%s in %s" % (key, name.split("/")[-1])] = said or None
                 continue
             if name not in files:
                 files[name] = self.sh("cat " + self.data_path(name))
@@ -127,7 +136,7 @@ class Run:
         got = []
         main = self.main_screen()
         for _ in range(STARTS):
-            self.sh("am force-stop " + self.pkg)
+            self.leave()
             time.sleep(2)
             ms = parse.start_ms(self.sh("am start -W -n " + main, 90))
             if ms is not None:
@@ -151,7 +160,7 @@ class Run:
             self.setup(step)
         self.open()
         time.sleep(4)
-        self.sh("am force-stop " + self.pkg)
+        self.leave()
         for name, text in self.role.get("data", {}).items():
             if self.switches and name == self.role["switches"]["file"]:
                 text = profiles.seed(name, text, self.switches)
@@ -205,6 +214,7 @@ class Run:
             self.log("not installed: %s" % said)
             self.events["install"] = list(v)
             return False
+        self.sabotage("installed")
         i = self.info()
         self.uid = i["uid"] or self.uid
         self.res["code"], self.res["target"], self.res["permissions"] = i["code"], i["target"], i["permissions"]
@@ -237,9 +247,30 @@ class Run:
 
     # ------------------------------------------------------------------------------------------- steps after the update
 
-    def after_update(self):
-        for step in self.role.get("after_update", []):
-            self.steps.do(step)
+    def still(self):
+        """After the last rest: does the app still offer what it offered after the update? An app that quietly ended used no processor time either."""
+        for step in self.role.get("still", []):
+            try:
+                self.steps.do(step)
+            except StepFailed as e:
+                self.events["gone"] = str(e)
+                self.log("AFTER THE REST: %s" % e)
+                return
+
+    def sabotage(self, when):
+        """The lab's own check, by hand only: a fault made on purpose has to come out red (RULES.md, "The lab's own check")."""
+        kind = self.a.sabotage
+        if kind == "crash" and when == "updated":
+            self.log("ON PURPOSE: the app is made to crash")
+            self.sh("am crash " + self.pkg)
+            time.sleep(3)
+        elif kind == "data" and when == "installed":
+            self.log("ON PURPOSE: the made-up data is taken away")
+            for name in self.role.get("data", {}):
+                self.sh("rm -f " + self.data_path(name))
+        elif kind == "gone" and when == "resting":
+            self.log("ON PURPOSE: the app is ended")
+            self.sh("am force-stop " + self.pkg)
 
     def partner_start(self):
         if not self.r.get("partner") or self.partner_on:
@@ -366,27 +397,35 @@ class Run:
             self.device()
             self.old()
             if self.update():
-                ran = False
-                try:
-                    self.after_update()
-                    self.partner()
-                    ran = True
-                except StepFailed as e:
-                    self.grey("step", "Test out of date: %s." % e)
+                ran = not self.events.get("lost")
+                self.sabotage("updated")
+                if ran:
+                    try:
+                        self.partner()
+                    except StepFailed as e:
+                        ran = False
+                        self.grey("step", "Test out of date: %s." % e)
+                self.sh("settings put global window_animation_scale 1; settings put global transition_animation_scale 1; settings put global animator_duration_scale 1")
                 away = False
                 for w in self.role["watches"] if ran else []:
                     if not w.get("front") and not away:
                         self.home()
                         away = True
+                    if w is self.role["watches"][-1]:
+                        self.sabotage("resting")
                     self.watch(w)
-                self.collect()
+                if ran:
+                    self.still()
                 self.starts("new")
-            else:
-                self.collect()
+            self.collect()
         except StepFailed as e:
             self.grey("step", "Test out of date: %s." % e)
         except DeviceFailed as e:
             self.grey("device", "Device failed: %s." % e)
+            try:
+                self.collect()  # a crash that was seen before the device failed stays seen
+            except (DeviceFailed, StepFailed):
+                pass
         except Exception as e:  # a mistake in the lab itself never counts against the app
             import traceback
             self.log(traceback.format_exc())
@@ -416,6 +455,7 @@ def main(argv=None):
     p.add_argument("--partner", default="w/partner.jar")
     p.add_argument("--before")
     p.add_argument("--profile", default="default")
+    p.add_argument("--sabotage", default="", choices=["", "crash", "data", "gone"])
     a = p.parse_args(argv)
     with open(a.recipe, encoding="utf-8") as f:
         Run(a, json.load(f)).go()

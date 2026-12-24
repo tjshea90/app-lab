@@ -19,13 +19,16 @@ Only these four apps: **Kestrel** (tjshea90/Browser), **Swoop** (tjshea90/Keyboa
 
 1. In app-lab: `git fetch origin results`, then `python3 -m lab.turn`. It prints what the nightly test found, which apps have a session at work,
    whether a run was cut off, and whose turn it is.
-2. **Stop at once** (no message to the owner) when: it says `RUNNING` with a last word under 4 hours old; the file `improve/STOP` exists; or
-   nobody has a turn.
-3. `RUNNING` and older: that run was cut off. Carry on with it (its branch and last step are printed) instead of starting another.
-4. Otherwise take the **first** app named after `TURN`: `python3 -m lab.note start --app NAME`. A confirmed fault goes first, then the app
-   whose last automatic run is longest ago.
-5. Attach the app's repository and read its `CLAUDE.md` and `HANDOFF.md`. Its own rules (branches, saving, claims, reviews, releases) hold for
-   everything below. Where they and this page differ, the stricter one wins.
+2. **Stop at once** (no message to the owner) when: it says `RUNNING` with a last word under 4 hours old; it says `STOP` (the brake: a file
+   `improve/STOP` on the branch `main`); or nobody has a turn.
+3. `RUNNING` and older: that run was cut off. Take it over with `python3 -m lab.note start --app ITS-APP` (this also keeps a second session out) and carry
+   on from the branch and the last step it prints. After two such rescues it tells you to close the run instead; do that and take the next turn.
+4. Otherwise take the **first** app named after `TURN`: `python3 -m lab.note start --app NAME`. If that refuses, somebody was faster: stop.
+   A new confirmed fault goes first, then the app whose last automatic run is longest ago; each app at most once a week.
+5. Attach the app's repository. **Start from the code of the newest release** (`lab.turn` prints its tag), on a new branch `claude/improve-DATE`. The default
+   branch can be far behind: Kestrel's and Swoop's are, and notes there describe old work. Read `CLAUDE.md` and `HANDOFF.md` **at that tag**, and the
+   newest notes of the branch that release came from. The app's own rules (branches, saving, claims, reviews, releases) hold for everything below.
+   Where they and this page differ, the stricter one wins.
 6. If `HANDOFF.md` shows a session of the last 12 hours in the middle of something, or your lead lies in code that another open branch changes:
    leave that lead, or `done --did nothing` and stop. Never touch another session's branch. In LinkMeter that includes
    `claude/linkmeter-ai-review-p5w8j1` for good.
@@ -38,7 +41,7 @@ In this order. Take the first that survives section 3.
 
 1. **A confirmed fault** of the nightly test in the newest version (`red (confirmed)`). It is the job; nothing else is looked for.
 2. **An automatic update that turned out badly**: the lab is red after it, or the owner said so. The job is to undo it (section 7).
-3. **What the owner already asked for** and nobody finished: open items in the app's `TASKS.md` or `HANDOFF.md` in the owner's own words.
+3. **What the owner already asked for** and nobody finished: open items in the app's `TASKS.md` or `HANDOFF.md` in the owner's own words (at the newest release, not on an old branch).
 4. **A number that got worse**: amber findings that repeat; memory, wake-ups or log lines against older versions (`results/`).
 5. **Reports from the owner's own devices** that they sent for this purpose: Kestrel's live diagnostics (private repository; read with
    `tools/diag_digest.py`), yt-lite's performance reports, LinkMeter's power page, Swoop's diagnostics, where a repository or its notes hold them.
@@ -77,7 +80,8 @@ app's settings, and is told that way: "not proven, switch on to try". It becomes
 Auto-tune and diagnostics, yt-lite's Performance test, LinkMeter's power page, Swoop's diagnostics), in a later run. No such place in the
 app to measure it: list it as an idea.
 
-What the lab does prove by counting: processor time while idle, memory, threads, open files, log lines, network bytes, faults, kept data. A change that
+What the lab does prove by counting: processor time while idle, memory, threads, open files, log lines, faults, kept data. (Not network use: the test
+apps are cut off from the internet.) A change that
 only takes such work away may ship switched on.
 
 ## 5. Before a release, all of this
@@ -86,6 +90,7 @@ only takes such work away may ship switched on.
 2. **The app's own checks**, all of them, as its `CLAUDE.md` says: tests, lint, release build.
 3. **The lab, old against new.** The change is pushed to its branch; then, in app-lab, three machines each:
    `gh api -X POST repos/OWNER/app-lab/actions/workflows/lab.yml/dispatches -f ref=main -f 'inputs[app]=NAME' -f 'inputs[old]=CURRENT' -f 'inputs[new]=try-1' -f 'inputs[branch]=YOUR-BRANCH' -f 'inputs[copies]=3'`
+   (The lab builds the branch itself, about 5 to 10 minutes.)
    and the same once for the current release (`old` = the one before it, `new` = current, no `branch`) unless those three exist already.
    (In LinkMeter save with `WIP=1` until the review is done: its other saves are merged, and the plain one is released.)
    Every run must be green, or amber only for things the change is meant to do. `python3 -m lab.compare RUN_CURRENT RUN_BRANCH`: no line may say `WORSE`.
@@ -111,8 +116,8 @@ A step can't be done, or it fails twice: no release. Keep the branch, note it wi
 ## 7. Undoing one
 
 Android doesn't install an older version over a newer one without losing the app's data. So an undo is a **new release with the old behaviour**:
-revert the noted commits on a new branch, run the app's checks, one lab run, release with a higher version number, then
-`python3 -m lab.note undone --app NAME --version V --says "why"`. When the owner says "undo the last update of X", that is the whole order.
+`python3 -m lab.note start --app NAME`, revert the noted commits on a new branch, run the app's checks, one lab run, release with a higher version
+number, then `python3 -m lab.note undone --app NAME --version V --says "why"` (this also closes the run) and one message to the owner. When the owner says "undo the last update of X", that is the whole order.
 Until the new release is out, a switch in the app's settings is the quickest way back, if the change has one.
 
 ## 8. Usage
@@ -125,5 +130,5 @@ Until the new release is out, a switch in the app's settings is the quickest way
 
 ## 9. What needs the owner, always
 
-Spending, new accounts, accepting terms, publishing anywhere but the app's own GitHub releases, changing who can see a repository, anything on their
-server, anything on their devices. These are asked in a message, never done.
+Spending, new accounts, accepting terms, publishing anywhere but the app's own GitHub releases, changing who can see a repository, anything outside
+GitHub, anything on their devices. These are asked in a message, never done.

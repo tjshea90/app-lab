@@ -82,6 +82,14 @@ class Steps:
     def said(self):
         return self.sh("cat /data/local/tmp/lab/partner.log")
 
+    def do_partner_uses_it(self, secs):
+        """One round of ordinary use by the stand-in partner (partners/, Breaks.orders): it says "USED ok" or what did not work."""
+        before = self.said().count("USED ")
+        self.sh("touch /data/local/tmp/lab/use")
+        said = self.wait(lambda: [x for x in self.said().splitlines() if x.startswith("USED ")][before:], secs, "the stand-in partner did not finish using the app", 1)
+        if said[-1] != "USED ok":
+            raise StepFailed("the stand-in partner could not use the app: " + said[-1][13:200])
+
     # ------------------------------------------------------------------------------------------- a keyboard
 
     def do_keyboard(self, name):

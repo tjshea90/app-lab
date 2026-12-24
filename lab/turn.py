@@ -12,6 +12,7 @@ import tempfile
 
 from . import note, plan
 
+DAYS = 6
 QUIET_HOURS = 12  # a branch with younger, unmerged work belongs to a session that may still be going
 
 
@@ -38,10 +39,14 @@ def branches(repo):
         shutil.rmtree(d, ignore_errors=True)
 
 
-def order(apps):
-    """Apps that may have their turn, the most urgent first. apps: {name: {"red": bool, "last": time of its last automatic run or "", "busy": bool}}"""
-    free = [n for n, x in apps.items() if not x["busy"]]
-    return sorted(free, key=lambda n: (not apps[n]["red"], apps[n]["last"], n))
+def order(apps, now=None):
+    """Apps that may have their turn, the most urgent first. apps: {name: {"red": time of a confirmed fault or "", "last": time of its last automatic run or "", "busy": bool}}
+    One run a week for each app; a fault goes first only while it is news to the app's last run, so that one app with a fault nobody can repair
+    doesn't keep the others waiting."""
+    def news(x):
+        return x["red"] > x["last"]
+    free = [n for n, x in apps.items() if not x["busy"] and (not x["last"] or note.age_hours(x["last"], now) >= DAYS * 24 or news(x))]
+    return sorted(free, key=lambda n: (not news(apps[n]), apps[n]["last"], n))
 
 
 def main():
@@ -68,19 +73,22 @@ def main():
             b, main_branch = branches(r["repo"])
             busy = at_work(b, main_branch)
             last = max([x["at"] for x in book["log"] if x["app"] == r["app"]], default="")
-            red = any(x["status"] == "red" and x.get("confirmed") for x in found)
+            red = max([x.get("at", "") for x in found if x["status"] == "red" and x.get("confirmed")], default="")
             apps[r["app"]] = {"red": red, "last": last, "busy": bool(busy)}
-            print("%s (%s)\n  newest release %s, newest tested %s, last automatic run %s" % (r["app"], r["repo"], newest[0] if newest else "?", tested[-1] if tested else "none", last or "never"))
+            print("%s (%s)\n  newest release %s (its code: tag %s), default branch %s, newest tested %s, last automatic run %s" % (r["app"], r["repo"], newest[0] if newest else "?", r.get("tag", "v{version}").format(version=newest[0]) if newest else "?", main_branch, tested[-1] if tested else "none", last or "never"))
             for x in found:
                 for y in x["reasons"]:
                     print("  %s%s: %s" % (y["level"], " (confirmed)" if y["level"] == "red" and x.get("confirmed") else "", y["text"][:250]))
             for n, h in busy:
                 print("  AT WORK: branch %s, last commit %.0f h ago, not merged" % (n, h))
+        if note.stopped(here):
+            print("\nSTOP: the file improve/STOP is there. No automatic run.")
+            return
         run = book["running"]
         if run:
             print("\nRUNNING: %s since %s, last word %s (%.1f h ago): %s, branch %s" % (run["app"], run["since"], run["last"], note.age_hours(run["last"]), run["step"], run["branch"] or "none"))
         turn = order(apps)
-        print("\nTURN: " + (", then ".join(turn) if turn else "nobody: sessions are at work in all four"))
+        print("\nTURN: " + (", then ".join(turn) if turn else "nobody: every app had its run in the last %d days, or a session is at work in it" % DAYS))
     finally:
         shutil.rmtree(d, ignore_errors=True)
 

@@ -23,6 +23,8 @@ def middle(xs):
 def numbers(res):
     out = {}
     for w in res.get("watches", []):
+        if not w.get("processes"):
+            continue  # the app had ended: its zeros are no achievement
         for name, v in (("processor", w.get("total")), ("memory MB", (w.get("mem") or {}).get("total", 0) / 1024 or None), ("threads", w.get("thread_count")),
                         ("open files", w.get("open_files")), ("log lines", w.get("log_lines")), ("network bytes", w.get("net_bytes"))):
             if v is not None:
@@ -51,6 +53,10 @@ def table(a, b):
     out = []
     for role in sorted({r["role"] for r in a} & {r["role"] for r in b}):
         x, y = ([numbers(r) for r in side if r["role"] == role and r["status"] != "grey"] for side in (a, b))
+        for watch in sorted({k[0] for n in x + y for k in n if k[0]}):
+            a_, b_ = (sum(1 for n in side if any(k[0] == watch for k in n)) for side in (x, y))
+            if (a_, b_) != (len(x), len(y)):
+                out.append((role, watch, "app still running", [a_], [b_], "WORSE" if b_ < len(y) else "can't tell"))
         for key in sorted({k for n in x for k in n} & {k for n in y for k in n}):
             va, vb = sorted(n[key] for n in x if key in n), sorted(n[key] for n in y if key in n)
             out.append((role, key[0], key[1], va, vb, verdict(key[1], va, vb)))

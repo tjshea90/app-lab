@@ -64,22 +64,10 @@ public final class LinkMeterPartner {
         return b.array();
     }
 
-    private static void step(String name, boolean ok, String more) {
-        System.out.println("STEP " + (ok ? "ok " : "failed ") + name + (more.isEmpty() ? "" : ": " + more));
-    }
-
     // ------------------------------------------------------------------------------------------- the app is the phone
 
     private static void tablet(String secret) throws Exception {
         final byte[] key = key(secret);
-        try {
-            String s = http("GET", "/s", secret);
-            step("the phone answers its paired tablet", s.startsWith("HTTP/1.") && s.contains(" 200 "), s.split("\r\n", 2)[0]);
-            int i = s.indexOf("\r\n\r\n");
-            System.out.println("STATUS " + (i < 0 ? "" : s.substring(i + 4).replace('\n', ' ')));
-        } catch (IOException e) {
-            step("the phone answers its paired tablet", false, e.toString());
-        }
         final ServerSocketChannel server = ServerSocketChannel.open();
         server.socket().setReceiveBufferSize(64 * 1024);
         server.bind(new InetSocketAddress(SERVER, 7443), 64);
@@ -126,40 +114,41 @@ public final class LinkMeterPartner {
                 return true;
             }
         };
-        use(m);
+        Breaks.orders(() -> {
+            String s = http("GET", "/s", secret);
+            if (!s.startsWith("HTTP/1.") || !s.contains(" 200 ")) {
+                throw new IOException("the phone does not answer its paired tablet: " + s.split("\r\n", 2)[0]);
+            }
+            carry(m);
+        });
         Breaks.all(m);
     }
 
-    /** Ordinary use first: 2 MB each way, whole and unchanged. */
-    private static void use(Breaks.Maker m) {
-        try {
-            final Breaks.Pair p = m.open();
-            for (final SocketChannel[] way : new SocketChannel[][] {{p.near, p.far}, {p.far, p.near}}) {
-                final byte[] b = new byte[BIG];
-                new java.util.Random(7).nextBytes(b);
-                Thread t = new Thread(() -> {
-                    try {
-                        ByteBuffer bb = ByteBuffer.wrap(b);
-                        while (bb.hasRemaining()) {
-                            way[0].write(bb);
-                        }
-                    } catch (IOException e) {
-                        System.out.println("     " + e);
+    /** 2 MB each way, whole and unchanged. */
+    private static void carry(Breaks.Maker m) throws Exception {
+        final Breaks.Pair p = m.open();
+        for (final SocketChannel[] way : new SocketChannel[][] {{p.near, p.far}, {p.far, p.near}}) {
+            final byte[] b = new byte[BIG];
+            new java.util.Random(7).nextBytes(b);
+            Thread t = new Thread(() -> {
+                try {
+                    ByteBuffer bb = ByteBuffer.wrap(b);
+                    while (bb.hasRemaining()) {
+                        way[0].write(bb);
                     }
-                });
-                t.start();
-                byte[] got = Breaks.read(way[1], BIG, 30_000);
-                t.join();
-                if (!Arrays.equals(b, got)) {
-                    throw new IOException("the bytes that arrived are not the bytes that were sent");
+                } catch (IOException e) {
+                    System.out.println("     " + e);
                 }
+            });
+            t.start();
+            byte[] got = Breaks.read(way[1], BIG, 30_000);
+            t.join();
+            if (!Arrays.equals(b, got)) {
+                throw new IOException("the bytes that arrived are not the bytes that were sent");
             }
-            p.near.close();
-            p.far.close();
-            step("the app carries 2 MB each way", true, "");
-        } catch (Exception e) {
-            step("the app carries 2 MB each way", false, e.toString());
         }
+        p.near.close();
+        p.far.close();
     }
 
     private static String http(String method, String path, String token) throws IOException {
@@ -188,11 +177,6 @@ public final class LinkMeterPartner {
         control();
         names();
         relay(key);
-        // the app looks for its phone by itself; lab/run.py waits for its VPN before it says "go"
-        System.out.println("READY");
-        while (!new java.io.File("/data/local/tmp/lab/go").exists()) {
-            Thread.sleep(200);
-        }
         final int[] port = {10000};
         Breaks.Maker m = new Breaks.Maker() {
             @Override
@@ -232,7 +216,8 @@ public final class LinkMeterPartner {
                 return false;
             }
         };
-        use(m);
+        // the app looks for its phone by itself; the runner waits for its VPN first
+        Breaks.orders(() -> carry(m));
         Breaks.all(m);
     }
 

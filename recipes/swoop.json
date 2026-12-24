@@ -56,11 +56,21 @@
           "space_slide": true,
           "float_enabled": true,
           "learn_typing": true,
-          "number_row": true,
+          "number_row": false,
           "show_globe": false,
           "key_preview": true,
           "haptics": true,
-          "sound": false
+          "sound": false,
+          "glide_next_word": true,
+          "revise_previous_word": true,
+          "shape_model": true,
+          "erase_reach_after_glide": true,
+          "typing_check": false,
+          "email_suggestions": true,
+          "hide_letters": false,
+          "clipboard_history": true,
+          "clipboard_suggest": true,
+          "emoji_suggestions": true
         }
       },
       "watches": [

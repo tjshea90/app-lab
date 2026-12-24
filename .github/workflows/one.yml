@@ -51,7 +51,7 @@ jobs:
         timeout-minutes: 35
         run: |
           get() { jq -r ".$1" <<< "$T"; }
-          python3 -u -m lab.run --recipe "$(get recipe)" --role "$(get role)" --old "$(get old)=w/old.apk" --new "$(get new)=w/new.apk" --profile "$(get profile)" --out out --before w/before.json
+          python3 -u -m lab.run --recipe "$(get recipe)" --role "$(get role)" --old "$(get old)=w/old.apk" --new "$(get new)=w/new.apk" --profile "$(get profile)" --sabotage "$(get sabotage)" --out out --before w/before.json
       - name: The emulator's own words
         if: failure()
         run: tail -30 w/emulator.log w/sdk.log w/avd.log || true

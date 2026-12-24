@@ -7,12 +7,12 @@ happens to make a particular run pass or fail.
 
 | Result | When |
 | --- | --- |
-| **red** | The app's process ended through a crash of its own, the update failed, made-up data was lost, the app did not start or stay open, it no longer does something the version before still did on the same device, or it used too much processor time while idle. |
+| **red** | The app's process ended through a crash of its own, the update failed, made-up data was lost, the app did not start or stay open, it no longer does something the version before still did on the same device, it stopped doing it while it rested, or it used too much processor time while idle. |
 | **amber** | Something to know, not a fault: a freeze, a kill for low memory, an alarm, job, wake lock or permission that the version tested before did not have, clearly more memory, size or log lines, or a red that did not repeat. |
-| **grey** | The test itself did not work: the device failed, a step or a port was not found, the stand-in partner could not connect, or Android's own libraries crashed. Says "test out of date" or "device failed". It never counts against the app. |
+| **grey** | The test itself did not work: the device failed, a step does not even work with the version before, the stand-in partner could not break a connection as planned, or Android's own libraries crashed. Says "test out of date" or "device failed". It never counts against the app. |
 | **green** | None of the above. |
 
-Amber is measured against the version tested before, on the same kind of device: memory 20 % and 10 MB more, app file 20 % and
+Amber is measured against the version tested before, on the same kind of device and Android version: memory 20 % and 10 MB more, app file 20 % and
 500 KB more, twice as many log lines and at least 200 more, or a new alarm, job, wake lock or permission. The first test of an app has
 nothing to compare with, so it has no such amber.
 
@@ -20,7 +20,14 @@ A run can hold several findings. A red that does not depend on the step that fai
 libraries makes the whole run grey.
 
 **Confirmed:** a red counts only when a second run on a fresh machine is red for the same reason. A red that does not repeat
-is stored as amber with the words "seen once".
+is stored as amber with the words "seen once". When the second machine could not say (grey), the finding stays open and the version is tested again.
+
+**Three grey nights** for a version are enough: it is then left alone until its recipe or the lab itself changes. The page keeps saying that it could not be tested.
+
+**"Did not stay open"** means that no process of the app was left 12 seconds after it was opened. "No longer does" and "stopped doing it" are the actions named
+in its recipe under `does` and `still` (its ports, its network, one round of ordinary use by the stand-in).
+
+**Updated from:** the newest older version that was not found broken, so that the repair of a broken version can be tested too.
 
 ## Idle processor use
 
@@ -54,11 +61,16 @@ reports that it has loaded"). The **old version does them first**, on the same d
 - It fails there already: the test is out of date, grey. It never counts against the app.
 - It works there and fails with the new version: red, and like every red only confirmed when a second machine shows the same.
 
+## The lab's own check
+
+By hand the runner can be told to do harm on purpose: make the app crash after the update, take its data away, or end it before its rest. Each has to
+come out red, for that reason. This shows that the lab sees more than busy threads.
+
 ## Settings profiles
 
 An app's on/off switches in a few fixed combinations: its own defaults, all on, all off, and mixes in which every pair of switches meets in
 all four ways. A new version is always tested with the defaults first. On nights with nothing new, one more combination of the newest
-version is tested for each app, until all are done. Same rules, same limits. They look for faults only and never say which setting is better.
+version is tested for each app, until all are done: first a mix in which a fault was found before, then the one that has waited longest. Same rules, same limits. They look for faults only and never say which setting is better.
 
 ## Apps built only for ARM processors
 

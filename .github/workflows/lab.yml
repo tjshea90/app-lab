@@ -10,6 +10,7 @@ on:
       role: { description: 'Part of the app (empty: all)', type: string, default: '' }
       profile: { description: 'Settings profile (empty: the app''s defaults)', type: string, default: '' }
       branch: { description: 'Test this branch of the app instead of a release (new: any name for it)', type: string, default: '' }
+      sabotage: { description: 'The lab''s own check: a fault made on purpose (crash, data or gone)', type: string, default: '' }
       copies: { description: 'Machines for each part', type: string, default: '1' }
 
 permissions:
@@ -27,6 +28,7 @@ jobs:
       count: ${{ steps.p.outputs.count }}
       mode: ${{ steps.p.outputs.mode }}
       build: ${{ steps.p.outputs.build }}
+      trouble: ${{ steps.p.outputs.trouble }}
     env:
       GH_TOKEN: ${{ github.token }}
       APP: ${{ inputs.app }}
@@ -35,6 +37,7 @@ jobs:
       ROLE: ${{ inputs.role }}
       PROFILE: ${{ inputs.profile }}
       BRANCH: ${{ inputs.branch }}
+      SABOTAGE: ${{ inputs.sabotage }}
       COPIES: ${{ inputs.copies }}
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +48,7 @@ jobs:
           python3 -m unittest discover -s tests
           mkdir -p res; if git fetch -q --depth 1 origin results; then git archive FETCH_HEAD | tar x -C res; fi
           echo "mode=$([ -n "$NEW" ] && echo byhand || echo nightly)" >> "$GITHUB_OUTPUT"
-          python3 -m lab.plan --results res --app "$APP" --old "$OLD" --new "$NEW" --role "$ROLE" --profile "$PROFILE" --branch "$BRANCH" --copies "${COPIES:-1}"
+          python3 -m lab.plan --results res --app "$APP" --old "$OLD" --new "$NEW" --role "$ROLE" --profile "$PROFILE" --branch "$BRANCH" --sabotage "$SABOTAGE" --copies "${COPIES:-1}"
 
   # A version that is not released yet, built from a branch of the app's own repository, exactly as its release workflow builds it.
   build:
@@ -66,7 +69,8 @@ jobs:
           get() { jq -r ".$1" <<< "$B"; }
           git clone -q --depth 1 --branch "$(get branch)" "https://github.com/$(get repo)" src
           cd src; git log -1 --format='built from %H'
-          ./gradlew --no-daemon "$(get task)" --console=plain 2>&1 | tail -40
+          # an app that takes its version number from its own workflow's run number must not get the lab's small one: Android would refuse the update
+          GITHUB_RUN_NUMBER=$((100000 + GITHUB_RUN_NUMBER)) ./gradlew --no-daemon "$(get task)" --console=plain 2>&1 | tail -40
           cp $(get apk) ../candidate.apk; ls -l ../candidate.apk; sha256sum ../candidate.apk
       - uses: actions/upload-artifact@v4
         with: { name: candidate, path: candidate.apk, retention-days: 30 }
@@ -121,8 +125,10 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: write  # only to keep the schedule alive, see the last step
     env:
       TODO: ${{ needs.plan.outputs.todo }}
+      TROUBLE: ${{ needs.plan.outputs.trouble }}
       MODE: ${{ needs.plan.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
@@ -137,11 +143,11 @@ jobs:
           set -euo pipefail
           mkdir -p got
           git config --global user.name "app-lab"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for try in 1 2 3; do
+          for try in 1 2 3 4 5 6 7 8; do
             rm -rf res
             if git fetch -q --depth 1 origin results 2>/dev/null; then git worktree prune; git worktree add -q --detach res FETCH_HEAD
             else git worktree prune; git worktree add -q --detach res HEAD; (cd res && git checkout -q --orphan fresh && git rm -rfq . && echo "Results of the app lab, written by its nightly run." > README.md && git add -A && git commit -qm "Results"); fi
-            python3 -m lab.save save --todo "$TODO" --got got --results res --mode "$MODE"
+            python3 -m lab.save save --todo "$TODO" --got got --results res --mode "$MODE" --trouble "$TROUBLE"
             if [ "$MODE" = byhand ]; then
               for d in logs/logs-*; do
                 n=${d#logs/logs-}; o="res/byhand/$GITHUB_RUN_ID"; mkdir -p "$o"
@@ -151,6 +157,12 @@ jobs:
               done
             fi
             (cd res && git add -A && (git diff --cached --quiet || git commit -qm "$MODE run $GITHUB_RUN_ID") && git push -q origin HEAD:refs/heads/results) && exit 0
-            git worktree remove --force res; sleep 5
+            git worktree remove --force res; sleep $((RANDOM % 15 + 2))
           done
           exit 1
+      # GitHub switches a schedule off after 60 days without activity in the repository. Results are saved every night, but on another branch, and it isn't
+      # written down whether that counts; switching the workflow on again is harmless and settles it.
+      - name: Keep the nightly schedule alive
+        if: ${{ !cancelled() && needs.plan.outputs.mode == 'nightly' }}
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/lab.yml/enable" || true

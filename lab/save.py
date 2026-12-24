@@ -46,7 +46,7 @@ def write(path, obj):
         f.write("\n")
 
 
-def save(todo, got, results, mode):
+def save(todo, got, results, mode, trouble=()):
     kept = []
     for t in todo:
         first = result(got, t)
@@ -64,7 +64,7 @@ def save(todo, got, results, mode):
         kept.append(res)
     if mode == "nightly":
         write(os.path.join(results, "last-run.json"), {"v": 1, "at": now(), "run": os.environ.get("GITHUB_RUN_ID", ""), "lab": os.environ.get("GITHUB_SHA", "")[:12],
-              "tested": [{"app": r["app"], "role": r["role"], "new": r["new"], "profile": r.get("profile", "default"), "status": r["status"], "confirmed": r.get("confirmed", False)} for r in kept]})
+              "trouble": list(trouble), "tested": [{"app": r["app"], "role": r["role"], "new": r["new"], "profile": r.get("profile", "default"), "status": r["status"], "confirmed": r.get("confirmed", False)} for r in kept]})
     return kept
 
 
@@ -73,6 +73,7 @@ def main(argv=None):
     p.add_argument("what", choices=["again", "save"])
     p.add_argument("--todo", required=True)
     p.add_argument("--got", required=True)
+    p.add_argument("--trouble", default="[]")
     p.add_argument("--results")
     p.add_argument("--mode", choices=["nightly", "byhand"], default="nightly")
     a = p.parse_args(argv)
@@ -85,7 +86,7 @@ def main(argv=None):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
                 f.write(line)
         return
-    kept = save(todo, a.got, a.results, a.mode)
+    kept = save(todo, a.got, a.results, a.mode, json.loads(a.trouble or "[]"))
     lines = ["| App | Part | Version | Result |", "| --- | --- | --- | --- |"]
     for r in kept:
         lines.append("| %s | %s%s | %s after %s | %s%s |" % (r["app"], r["role"], "" if r.get("profile", "default") == "default" else ", settings " + r["profile"], r["new"], r["old"], r["status"], " (confirmed)" if r.get("confirmed") else ""))

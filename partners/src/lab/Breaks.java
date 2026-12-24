@@ -45,6 +45,30 @@ final class Breaks {
 
     private Breaks() {}
 
+    /** Ordinary use of the app by its partner: an exception says what did not work. */
+    interface Use {
+        void run() throws Exception;
+    }
+
+    /** Waits for the runner's word. The file "use": one round of ordinary use (asked for the old version and for the new one). The file "go": the breaking begins. */
+    static void orders(Use use) throws InterruptedException {
+        java.io.File dir = new java.io.File("/data/local/tmp/lab");
+        java.io.File ask = new java.io.File(dir, "use");
+        java.io.File go = new java.io.File(dir, "go");
+        System.out.println("READY");
+        while (!go.exists()) {
+            if (ask.exists() && ask.delete()) {
+                try {
+                    use.run();
+                    System.out.println("USED ok");
+                } catch (Exception e) {
+                    System.out.println("USED failed: " + e);
+                }
+            }
+            Thread.sleep(200);
+        }
+    }
+
     static void all(Maker m) {
         for (When when : When.values()) {
             for (Who who : Who.values()) {

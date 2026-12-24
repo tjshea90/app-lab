@@ -48,11 +48,20 @@ public final class TikLivePartner {
     private static int made;
     private static int failed;
 
+    private static void must(String name, boolean ok, String answer) throws IOException {
+        if (!ok) {
+            throw new IOException(name + ": " + answer);
+        }
+    }
+
     private static void tablet(String key) throws Exception {
-        String a = ask("/ping", key);
-        step("the helper answers", a.contains("\"app\":\"tiklive\""), first(a));
-        a = ask("/wake?p=0&o=lab1", key);
-        step("the helper wakes", a.contains("\"ok\":true") && !a.contains("asleep"), first(a));
+        Breaks.orders(() -> {
+            String a = ask("/ping", key);
+            must("the helper does not answer", a.contains("\"app\":\"tiklive\""), first(a));
+            a = ask("/wake?p=0&o=lab1", key);
+            must("the helper does not wake", a.contains("\"ok\":true") && !a.contains("asleep"), first(a));
+        });
+        String a = ask("/wake?p=0&o=lab1", key);
         a = ask("/wait?since=0&o=lab1", key);
         int i = a.indexOf("\"seq\":");
         String seq = i < 0 ? "0" : a.substring(i + 6).replaceAll("[^0-9].*", "");
@@ -125,22 +134,33 @@ public final class TikLivePartner {
     // ------------------------------------------------------------------------------------------- the app is the tablet
 
     private static final AtomicInteger STREAMS = new AtomicInteger();
+    private static final AtomicInteger BROKEN = new AtomicInteger();
+    private static volatile boolean breaking;
     private static volatile long steadySince;
+    /** Milliseconds of live that the app has taken so far, over all streams. */
+    private static final java.util.concurrent.atomic.AtomicLong PLAYED = new java.util.concurrent.atomic.AtomicLong();
 
     private static void phone() throws Exception {
         final byte[] clip = Files.readAllBytes(Paths.get("/data/local/tmp/lab/clip.flv"));
         serve(HELPER, TikLivePartner::helper);
         serve(STREAM, c -> stream(c, clip));
-        System.out.println("READY");
-        // The app opens, asks for its list and plays. The first stream closes after 8 seconds, the second is reset, the third falls silent; from the
-        // fourth on they play for as long as the app wants.
+        Breaks.orders(() -> {
+            long from = PLAYED.get();
+            long until = System.nanoTime() + 60_000_000_000L;
+            while (PLAYED.get() - from < 6000) {
+                must("the app does not play a live", System.nanoTime() < until, STREAMS.get() + " streams asked for, " + (PLAYED.get() - from) + " ms played");
+                Thread.sleep(200);
+            }
+        });
+        // The stream that plays now closes, the next one is reset after 8 seconds, the third falls silent; from then on they play for as long as the app wants.
+        breaking = true;
         long end = System.nanoTime() + 200_000_000_000L;
         while (System.nanoTime() < end && (steadySince == 0 || System.nanoTime() - steadySince < 15_000_000_000L)) {
             Thread.sleep(500);
         }
-        boolean ok = steadySince != 0;
-        step("the app plays a live, and plays on after three broken streams", ok, STREAMS.get() + " streams asked for");
-        System.out.println("BREAKS made=" + Math.min(3, STREAMS.get()) + " failed=" + (3 - Math.min(3, STREAMS.get())) + " held=0");
+        step("the app plays on after three broken streams", steadySince != 0, STREAMS.get() + " streams asked for, " + BROKEN.get() + " broken");
+        int n = Math.min(3, BROKEN.get());
+        System.out.println("BREAKS made=" + n + " failed=" + (3 - n) + " held=0");
     }
 
     interface Caller {
@@ -231,17 +251,16 @@ public final class TikLivePartner {
     /** An endless live: the clip's tags again and again, with times that go on, about two seconds ahead of the clock. */
     private static void stream(SocketChannel c, byte[] clip) throws Exception {
         head(c);
-        int n = STREAMS.incrementAndGet();
+        STREAMS.incrementAndGet();
+        int kind = 0; // 1 closes, 2 is reset, 3 falls silent, above: plays on
         OutputStream out = c.socket().getOutputStream();
         out.write("HTTP/1.1 200 OK\r\nContent-Type: video/x-flv\r\nConnection: close\r\n\r\n".getBytes(StandardCharsets.US_ASCII));
         out.write(clip, 0, 13); // the file's head and the first back pointer
         long t0 = System.nanoTime();
         long shift = 0;
         long last = 0;
+        long sent = 0;
         boolean firstRound = true;
-        if (n > 3) {
-            steadySince = steadySince == 0 ? t0 : steadySince;
-        }
         while (true) {
             for (int i = 13; i + 11 <= clip.length; ) {
                 int size = (clip[i + 1] & 255) << 16 | (clip[i + 2] & 255) << 8 | (clip[i + 3] & 255);
@@ -264,12 +283,22 @@ public final class TikLivePartner {
                         Thread.sleep(ahead);
                     }
                     out.write(tag);
+                    if (at > sent) {
+                        PLAYED.addAndGet(at - sent);
+                        sent = at;
+                    }
                 }
                 i += whole;
-                if (n <= 3 && System.nanoTime() - t0 > 8_000_000_000L) {
-                    if (n == 2) {
+                if (breaking && kind == 0) {
+                    kind = BROKEN.get() >= 3 ? 4 : BROKEN.incrementAndGet();
+                    if (kind > 3 && steadySince == 0) {
+                        steadySince = System.nanoTime();
+                    }
+                }
+                if (kind == 1 || (kind == 2 || kind == 3) && System.nanoTime() - t0 > 8_000_000_000L) {
+                    if (kind == 2) {
                         Breaks.reset(c);
-                    } else if (n == 3) {
+                    } else if (kind == 3) {
                         HELD.add(c);
                         Thread.sleep(Long.MAX_VALUE);
                     }

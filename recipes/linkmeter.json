@@ -48,18 +48,9 @@
       "setup": [
         [
           "no-battery-limits"
-        ]
-      ],
-      "after_update": [
-        [
-          "port",
-          8765,
-          60
         ],
         [
-          "port",
-          8767,
-          30
+          "partner"
         ]
       ],
       "partner_args": [
@@ -73,7 +64,51 @@
           "screen": "off",
           "seconds": 300
         }
-      ]
+      ],
+      "does": [
+        [
+          "port",
+          8765,
+          60
+        ],
+        [
+          "port",
+          8767,
+          30
+        ],
+        [
+          "partner-uses-it",
+          90
+        ]
+      ],
+      "still": [
+        [
+          "port",
+          8765,
+          30
+        ],
+        [
+          "port",
+          8767,
+          30
+        ]
+      ],
+      "switches": {
+        "file": "shared_prefs/cfg.xml",
+        "on_off": {
+          "deepSleep": true,
+          "ecoAuto": true,
+          "ecoSystem": false,
+          "screenCtl": true,
+          "btLink": true,
+          "callsBanner": true,
+          "callsHeadsetAsk": true,
+          "callsWatch": false,
+          "callsOn": false,
+          "textsOn": false,
+          "activityLogOn": false
+        }
+      }
     },
     "tablet": {
       "device": "tablet",
@@ -120,13 +155,6 @@
           "partner"
         ]
       ],
-      "after_update": [
-        [
-          "interface",
-          "tun",
-          120
-        ]
-      ],
       "partner_args": [
         "phone",
         "00112233445566778899aabbccddeeff"
@@ -148,7 +176,39 @@
           "screen": "off",
           "seconds": 300
         }
-      ]
+      ],
+      "does": [
+        [
+          "interface",
+          "tun",
+          120
+        ],
+        [
+          "partner-uses-it",
+          90
+        ]
+      ],
+      "still": [
+        [
+          "interface",
+          "tun",
+          90
+        ]
+      ],
+      "switches": {
+        "file": "shared_prefs/cfg.xml",
+        "on_off": {
+          "fastEarly": true,
+          "fastBlockQuic": true,
+          "wifiFollow": true,
+          "floatOn": true,
+          "floatOnDemand": false,
+          "headsetBoth": false,
+          "ecoAuto": true,
+          "btLink": true,
+          "activityLogOn": false
+        }
+      }
     }
   }
 }

@@ -60,10 +60,12 @@ def cpu(samples):
 
     def spent(kind):
         first, last = {}, {}
+        began = good[0]["up"] * 100  # start times are in hundredths of a second since the device started
         for n, s in enumerate(good):
             for k, (name, ticks) in s[kind].items():
                 if k not in first:
-                    first[k] = ticks if n == 0 else 0
+                    # one that is older than the watch but was missed by the first look: what it used before isn't known, so it isn't counted
+                    first[k] = ticks if n == 0 or k[-1] < began else 0
                 last[k] = (name, ticks)
         return {k: (last[k][0], max(0, last[k][1] - first[k])) for k in last}
 

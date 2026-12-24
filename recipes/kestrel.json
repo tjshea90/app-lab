@@ -91,7 +91,8 @@
           "says": "a still page lay open and untouched on the screen",
           "screen": "on",
           "seconds": 120,
-          "front": true
+          "front": true,
+          "judged": false
         },
         {
           "name": "screen-on",
