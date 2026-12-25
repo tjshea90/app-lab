@@ -1,0 +1,278 @@
+{
+ "apk_bytes": 8172107,
+ "app": "yt-lite",
+ "at": "2026-12-25T15:24:20Z",
+ "code": "62399158",
+ "confirmed": false,
+ "data_kb": 144,
+ "device": {
+  "android": "11",
+  "api": "30",
+  "build": "RSR1.240422.006",
+  "cores": "4",
+  "kind": "tablet-arm",
+  "low_ram": true,
+  "size": "600x1024"
+ },
+ "ended_by_android": [
+  "700,stop io.github.tjshea90.ytlite due to installPackageLI",
+  "700,stop io.github.tjshea90.ytlite due to from pid 10488",
+  "700,stop io.github.tjshea90.ytlite due to from pid 10587",
+  "700,stop io.github.tjshea90.ytlite due to from pid 10679",
+  "700,stop io.github.tjshea90.ytlite due to from pid 10772",
+  "700,stop io.github.tjshea90.ytlite due to from pid 10860"
+ ],
+ "events": {
+  "crashes": [],
+  "freezes": [],
+  "grey": [],
+  "kept": {
+   "ambient in settings.json": [
+    "true",
+    "true"
+   ],
+   "autoplay in settings.json": [
+    "true",
+    "true"
+   ],
+   "backgroundPlay in settings.json": [
+    "true",
+    "true"
+   ],
+   "calm in settings.json": [
+    "true",
+    "true"
+   ],
+   "captionSize in settings.json": [
+    "120",
+    "120"
+   ],
+   "captions in settings.json": [
+    "true",
+    "true"
+   ],
+   "dark in settings.json": [
+    "2",
+    "2"
+   ],
+   "doubleTapSeek in settings.json": [
+    "true",
+    "true"
+   ],
+   "glPicture in settings.json": [
+    "true",
+    "true"
+   ],
+   "hideComments in settings.json": [
+    "true",
+    "true"
+   ],
+   "hideShorts in settings.json": [
+    "true",
+    "true"
+   ],
+   "hideThumbs in settings.json": [
+    "true",
+    "true"
+   ],
+   "hist.0.title in library.json": [
+    "Made-up video two",
+    "Made-up video two"
+   ],
+   "homeOff in settings.json": [
+    "true",
+    "true"
+   ],
+   "longBuffer in settings.json": [
+    "true",
+    "true"
+   ],
+   "playlists.p1.title in library.json": [
+    "Made-up playlist",
+    "Made-up playlist"
+   ],
+   "quality in settings.json": [
+    "480",
+    "480"
+   ],
+   "sortViews in settings.json": [
+    "true",
+    "true"
+   ],
+   "subs.UCmadeup0000000000000001.name in library.json": [
+    "Made-up channel",
+    "Made-up channel"
+   ],
+   "swipeGestures in settings.json": [
+    "true",
+    "true"
+   ],
+   "theater in settings.json": [
+    "true",
+    "true"
+   ],
+   "wl.0.title in library.json": [
+    "Made-up video one",
+    "Made-up video one"
+   ]
+  },
+  "kills": [],
+  "opened": true,
+  "stayed": true
+ },
+ "lab": "b3fa17c6d985",
+ "new": "m37-quick-start",
+ "old": "m36-plain-downloads",
+ "permissions": [
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+  "android.permission.INTERNET",
+  "android.permission.MANAGE_EXTERNAL_STORAGE",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.VIBRATE",
+  "android.permission.WAKE_LOCK",
+  "io.github.tjshea90.ytlite.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+ ],
+ "profile": "all-on",
+ "reasons": [],
+ "recipe": "a8de2f6b2581",
+ "role": "app",
+ "run": "51803204238",
+ "runs": 1,
+ "sabotage": "",
+ "seconds": 837,
+ "starts": {
+  "new": {
+   "frames": {
+    "frames": 92,
+    "slow": 92
+   },
+   "ms": [
+    911,
+    925,
+    928,
+    935,
+    953
+   ]
+  },
+  "old": {
+   "frames": {
+    "frames": 3,
+    "slow": 3
+   },
+   "ms": [
+    732,
+    775,
+    788,
+    865,
+    1213
+   ]
+  }
+ },
+ "status": "green",
+ "target": "36",
+ "v": 1,
+ "watches": [
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": 1,
+   "jobs": [],
+   "judged": false,
+   "log_lines": 2,
+   "mem": {
+    "code": 34652,
+    "graphics": 0,
+    "java": 9884,
+    "native": 13188,
+    "other": 3024,
+    "stack": 456,
+    "system": 6000,
+    "total": 67204
+   },
+   "name": "front",
+   "net_bytes": 0,
+   "open_files": 84,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the app lay open and untouched on the screen",
+   "seconds": 120.1,
+   "settled": null,
+   "state": "mWakefulness=Awake ACTIVE",
+   "thread_count": 24,
+   "threads": {
+    "(threads that ended)": 0.01
+   },
+   "total": 0.01,
+   "wakelock_ms": {},
+   "wakelocks": []
+  },
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": 14,
+   "jobs": [],
+   "judged": true,
+   "log_lines": 1,
+   "mem": {
+    "code": 34476,
+    "graphics": 0,
+    "java": 7720,
+    "native": 13148,
+    "other": 2984,
+    "stack": 476,
+    "system": 6145,
+    "total": 64949
+   },
+   "name": "screen-on",
+   "net_bytes": 0,
+   "open_files": 77,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the tablet lay untouched with its screen on and the app in the background",
+   "seconds": 120.1,
+   "settled": true,
+   "state": "mWakefulness=Awake ACTIVE",
+   "thread_count": 25,
+   "threads": {},
+   "total": 0.0,
+   "wakelock_ms": {},
+   "wakelocks": []
+  },
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": 1,
+   "jobs": [],
+   "judged": true,
+   "log_lines": 1,
+   "mem": {
+    "code": 34620,
+    "graphics": 0,
+    "java": 7868,
+    "native": 13152,
+    "other": 2988,
+    "stack": 476,
+    "system": 6518,
+    "total": 65622
+   },
+   "name": "asleep",
+   "net_bytes": 0,
+   "open_files": 77,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the tablet lay still with its screen off",
+   "seconds": 300.1,
+   "settled": true,
+   "state": "mWakefulness=Asleep IDLE",
+   "thread_count": 25,
+   "threads": {},
+   "total": 0.0,
+   "wakelock_ms": {},
+   "wakelocks": []
+  }
+ ]
+}

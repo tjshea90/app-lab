@@ -1,20 +1,20 @@
 {
- "at": "2026-12-24T21:52:39Z",
- "lab": "e5ebc92cd44f",
- "run": "51669558124",
+ "at": "2026-12-25T15:24:49Z",
+ "lab": "b3fa17c6d985",
+ "run": "51803204238",
  "tested": [
   {
    "app": "Kestrel",
    "confirmed": false,
    "new": "0.3.0-alpha171",
-   "profile": "default",
+   "profile": "all-on",
    "role": "browser",
    "status": "green"
   },
   {
    "app": "LinkMeter",
    "confirmed": false,
-   "new": "0.2.353",
+   "new": "0.2.357",
    "profile": "default",
    "role": "phone",
    "status": "green"
@@ -22,7 +22,7 @@
   {
    "app": "LinkMeter",
    "confirmed": false,
-   "new": "0.2.353",
+   "new": "0.2.357",
    "profile": "default",
    "role": "tablet",
    "status": "green"
@@ -30,7 +30,7 @@
   {
    "app": "Swoop",
    "confirmed": false,
-   "new": "0.7.0-alpha40",
+   "new": "0.7.0-alpha41",
    "profile": "default",
    "role": "keyboard",
    "status": "green"
@@ -38,7 +38,7 @@
   {
    "app": "TikLive",
    "confirmed": false,
-   "new": "1.0.52",
+   "new": "1.0.61",
    "profile": "default",
    "role": "phone",
    "status": "green"
@@ -46,7 +46,7 @@
   {
    "app": "TikLive",
    "confirmed": false,
-   "new": "1.0.52",
+   "new": "1.0.61",
    "profile": "default",
    "role": "tablet",
    "status": "green"
@@ -55,7 +55,7 @@
    "app": "yt-lite",
    "confirmed": false,
    "new": "m37-quick-start",
-   "profile": "default",
+   "profile": "all-on",
    "role": "app",
    "status": "green"
   }
