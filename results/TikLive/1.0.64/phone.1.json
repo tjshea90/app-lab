@@ -1,0 +1,146 @@
+{
+ "apk_bytes": 1546805,
+ "app": "TikLive",
+ "at": "2026-12-26T14:31:34Z",
+ "breaks": {
+  "failed": 0,
+  "held": 12,
+  "made": 12
+ },
+ "code": "64",
+ "confirmed": false,
+ "data_kb": 112,
+ "device": {
+  "android": "17",
+  "api": "37",
+  "build": "CE4A.260930.018",
+  "cores": "4",
+  "kind": "phone",
+  "low_ram": false,
+  "size": "540x1170"
+ },
+ "ended_by_android": [
+  "50,stop com.tj.tiklive due to killDueToPackageUpdate,167224",
+  "200,stop com.tj.tiklive due to from pid 8432,167748",
+  "50,stop com.tj.tiklive due to from pid 8586,166716",
+  "50,stop com.tj.tiklive due to from pid 8674,166652",
+  "50,stop com.tj.tiklive due to from pid 8760,166456",
+  "50,stop com.tj.tiklive due to from pid 8863,166600"
+ ],
+ "events": {
+  "crashes": [],
+  "freezes": [],
+  "grey": [],
+  "kept": {
+   "favs in tiklive.xml": [
+    "madeup1,madeup2",
+    "madeup1,madeup2"
+   ],
+   "helper in tiklive.xml": [
+    "true",
+    "true"
+   ],
+   "mode in tiklive.xml": [
+    "phone",
+    "phone"
+   ],
+   "quality in tiklive.xml": [
+    "480",
+    "480"
+   ]
+  },
+  "kills": [],
+  "opened": true,
+  "stayed": true
+ },
+ "lab": "85b2b26e4f39",
+ "new": "1.0.64",
+ "old": "1.0.61",
+ "permissions": [
+  "android.permission.ACCESS_LOCAL_NETWORK",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+  "android.permission.INTERNET",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+  "android.permission.REQUEST_INSTALL_PACKAGES",
+  "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
+  "android.permission.WAKE_LOCK"
+ ],
+ "profile": "default",
+ "reasons": [],
+ "recipe": "6b2ccae76dde",
+ "role": "phone",
+ "run": "51960279153",
+ "runs": 1,
+ "sabotage": "",
+ "seconds": 523,
+ "starts": {
+  "new": {
+   "frames": {
+    "frames": 26,
+    "slow": 6
+   },
+   "ms": [
+    825,
+    887,
+    964,
+    1018,
+    1054
+   ]
+  },
+  "old": {
+   "frames": {
+    "frames": 21,
+    "slow": 4
+   },
+   "ms": [
+    728,
+    745,
+    1303,
+    1639,
+    2209
+   ]
+  }
+ },
+ "status": "green",
+ "target": "34",
+ "v": 1,
+ "watches": [
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": null,
+   "jobs": [],
+   "judged": true,
+   "log_lines": 1,
+   "mem": {
+    "code": 11484,
+    "graphics": 0,
+    "java": 2776,
+    "native": 11512,
+    "other": 2784,
+    "stack": 504,
+    "system": 7431,
+    "total": 36491
+   },
+   "name": "asleep",
+   "net_bytes": 0,
+   "open_files": 116,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the helper slept and the phone lay still with its screen off",
+   "seconds": 300.1,
+   "settled": true,
+   "state": "mWakefulness=Asleep IDLE",
+   "thread_count": 25,
+   "threads": {},
+   "total": 0.0,
+   "wakelock_ms": {},
+   "wakelocks": []
+  }
+ ]
+}

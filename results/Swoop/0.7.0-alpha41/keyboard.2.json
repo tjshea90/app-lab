@@ -1,0 +1,258 @@
+{
+ "apk_bytes": 21829309,
+ "app": "Swoop",
+ "at": "2026-12-26T14:34:09Z",
+ "code": "52",
+ "confirmed": false,
+ "data_kb": 56,
+ "device": {
+  "android": "10",
+  "api": "29",
+  "build": "QSR1.211112.011",
+  "cores": "4",
+  "kind": "tablet",
+  "low_ram": true,
+  "size": "600x1024"
+ },
+ "ended_by_android": [
+  "700,stop app.swoop.keyboard",
+  "200,stop app.swoop.keyboard",
+  "700,stop app.swoop.keyboard",
+  "700,stop app.swoop.keyboard",
+  "700,stop app.swoop.keyboard",
+  "700,stop app.swoop.keyboard"
+ ],
+ "events": {
+  "crashes": [],
+  "freezes": [],
+  "grey": [],
+  "kept": {
+   "auto_caps in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "auto_fix in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "auto_space_punct in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "capitalize_i in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "clipboard_history in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "clipboard_suggest in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "double_space_period in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "email_suggestions in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "emoji_suggestions in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "erase_reach_after_glide in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "float_enabled in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "glide_next_word in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "glide_typing in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "haptics in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "hide_letters in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "key_height in swoop.xml": [
+    "2",
+    "2"
+   ],
+   "key_preview in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "learn_typing in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "number_row in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "revise_previous_word in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "shape_model in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "show_globe in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "sound in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "space_slide in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "suggestions in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "theme in swoop.xml": [
+    "1",
+    "1"
+   ],
+   "trail in swoop.xml": [
+    "true",
+    "true"
+   ],
+   "typing_check in swoop.xml": [
+    "true",
+    "true"
+   ]
+  },
+  "kills": [],
+  "opened": true,
+  "stayed": true
+ },
+ "lab": "85b2b26e4f39",
+ "new": "0.7.0-alpha41",
+ "old": "0.7.0-alpha40",
+ "permissions": [
+  "android.permission.INTERNET"
+ ],
+ "profile": "all-on",
+ "reasons": [],
+ "recipe": "8d7ff6515fc5",
+ "role": "keyboard",
+ "run": "51960279153",
+ "runs": 1,
+ "sabotage": "",
+ "seconds": 709,
+ "starts": {
+  "new": {
+   "frames": {
+    "frames": 20,
+    "slow": 3
+   },
+   "ms": [
+    885,
+    888,
+    889,
+    917,
+    969
+   ]
+  },
+  "old": {
+   "frames": {
+    "frames": 20,
+    "slow": 2
+   },
+   "ms": [
+    561,
+    573,
+    591,
+    593,
+    619
+   ]
+  }
+ },
+ "status": "green",
+ "target": "36",
+ "v": 1,
+ "watches": [
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": 0,
+   "jobs": [],
+   "judged": true,
+   "log_lines": 1,
+   "mem": {
+    "code": 2960,
+    "graphics": 0,
+    "java": 49748,
+    "native": 21868,
+    "other": 1244,
+    "stack": 36,
+    "system": 6378,
+    "total": 82234
+   },
+   "name": "screen-on",
+   "net_bytes": 0,
+   "open_files": 62,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the tablet lay untouched with its screen on and the keyboard closed",
+   "seconds": 120.0,
+   "settled": true,
+   "state": "mWakefulness=Awake ACTIVE",
+   "thread_count": 22,
+   "threads": {},
+   "total": 0.0,
+   "wakelock_ms": {},
+   "wakelocks": []
+  },
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": null,
+   "jobs": [],
+   "judged": true,
+   "log_lines": 1,
+   "mem": {
+    "code": 2964,
+    "graphics": 0,
+    "java": 50860,
+    "native": 21872,
+    "other": 1256,
+    "stack": 36,
+    "system": 6649,
+    "total": 83637
+   },
+   "name": "asleep",
+   "net_bytes": 0,
+   "open_files": 62,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the tablet lay still with its screen off",
+   "seconds": 300.0,
+   "settled": true,
+   "state": "mWakefulness=Asleep IDLE",
+   "thread_count": 22,
+   "threads": {},
+   "total": 0.0,
+   "wakelock_ms": {},
+   "wakelocks": []
+  }
+ ]
+}

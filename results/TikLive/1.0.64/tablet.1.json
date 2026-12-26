@@ -1,0 +1,193 @@
+{
+ "apk_bytes": 1546805,
+ "app": "TikLive",
+ "at": "2026-12-26T14:32:53Z",
+ "breaks": {
+  "failed": 0,
+  "held": 0,
+  "made": 3
+ },
+ "code": "64",
+ "confirmed": false,
+ "data_kb": 64,
+ "device": {
+  "android": "10",
+  "api": "29",
+  "build": "QSR1.211112.011",
+  "cores": "4",
+  "kind": "tablet",
+  "low_ram": true,
+  "size": "600x1024"
+ },
+ "ended_by_android": [
+  "700,stop com.tj.tiklive",
+  "700,stop com.tj.tiklive",
+  "700,stop com.tj.tiklive",
+  "700,stop com.tj.tiklive",
+  "700,stop com.tj.tiklive",
+  "700,stop com.tj.tiklive"
+ ],
+ "events": {
+  "crashes": [],
+  "freezes": [],
+  "grey": [],
+  "kept": {
+   "favs in tiklive.xml": [
+    "madeup1,madeup2",
+    "madeup1,madeup2"
+   ],
+   "mode in tiklive.xml": [
+    "tablet",
+    "tablet"
+   ],
+   "openBrowse in tiklive.xml": [
+    "false",
+    "false"
+   ],
+   "phone in tiklive.xml": [
+    "10.99.0.1",
+    "10.99.0.1"
+   ],
+   "tabletKey in tiklive.xml": [
+    "00112233445566778899aabbccddeeff",
+    "00112233445566778899aabbccddeeff"
+   ]
+  },
+  "kills": [],
+  "opened": true,
+  "stayed": true
+ },
+ "lab": "85b2b26e4f39",
+ "new": "1.0.64",
+ "old": "1.0.61",
+ "permissions": [
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+  "android.permission.INTERNET",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+  "android.permission.REQUEST_INSTALL_PACKAGES",
+  "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
+  "android.permission.WAKE_LOCK"
+ ],
+ "profile": "default",
+ "reasons": [],
+ "recipe": "6b2ccae76dde",
+ "role": "tablet",
+ "run": "51960279153",
+ "runs": 1,
+ "sabotage": "",
+ "seconds": 626,
+ "starts": {
+  "new": {
+   "frames": {
+    "frames": 3,
+    "slow": 3
+   },
+   "ms": [
+    800,
+    806,
+    940,
+    997,
+    1110
+   ]
+  },
+  "old": {
+   "frames": {
+    "frames": 4,
+    "slow": 3
+   },
+   "ms": [
+    447,
+    548,
+    594,
+    633,
+    1050
+   ]
+  }
+ },
+ "status": "green",
+ "target": "34",
+ "v": 1,
+ "watches": [
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": 7,
+   "jobs": [],
+   "judged": false,
+   "log_lines": 1,
+   "mem": {
+    "code": 6980,
+    "graphics": 0,
+    "java": 3724,
+    "native": 15344,
+    "other": 1568,
+    "stack": 28,
+    "system": 6351,
+    "total": 33995
+   },
+   "name": "playing",
+   "net_bytes": 0,
+   "open_files": 101,
+   "processes": 1,
+   "restarts": 0,
+   "says": "a made-up live played",
+   "seconds": 60.0,
+   "settled": null,
+   "state": "mWakefulness=Awake ACTIVE",
+   "thread_count": 31,
+   "threads": {
+    "CodecLooper": 1.33,
+    "ExoPlayer:Frame": 0.12,
+    "ExoPlayer:Loade": 0.85,
+    "ExoPlayer:Playb": 6.58,
+    "HeapTaskDaemon": 0.02,
+    "HwBinder:#_#": 0.55,
+    "MediaCodec_loop": 3.98,
+    "Okio Watchdog": 0.15,
+    "chat": 0.02,
+    "com.tj.tiklive": 0.03,
+    "share-watch": 0.02
+   },
+   "total": 13.62,
+   "wakelock_ms": {},
+   "wakelocks": []
+  },
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": null,
+   "jobs": [],
+   "judged": true,
+   "log_lines": 1,
+   "mem": {
+    "code": 6812,
+    "graphics": 0,
+    "java": 4008,
+    "native": 16012,
+    "other": 1272,
+    "stack": 28,
+    "system": 6642,
+    "total": 34774
+   },
+   "name": "asleep",
+   "net_bytes": 0,
+   "open_files": 63,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the app was in the background and the tablet lay still with its screen off",
+   "seconds": 300.0,
+   "settled": true,
+   "state": "mWakefulness=Asleep IDLE",
+   "thread_count": 22,
+   "threads": {},
+   "total": 0.0,
+   "wakelock_ms": {},
+   "wakelocks": []
+  }
+ ]
+}
