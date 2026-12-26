@@ -24,8 +24,9 @@ once a week follows `IMPROVE.md`. What the owner asked for and decided, in the o
   Kestrel alpha171 and yt-lite m37 with all switches on). **GitHub started it 7.5 hours late** (planned 07:23Z, started 14:56Z).
 - **The weekly start of the improvement runs** is set up outside GitHub, in the owner's assistant (Mondays, 1:19 PM Eastern, first on 2026-12-28). If it is ever lost, make it again with
   the prompt in `IMPROVE.md`, section 10.
-- **Exact next step:** nothing has to be done for the lab to go on. When there is time: look at the start times of a week of nights
-  (`gh api 'repos/OWNER/app-lab/actions/runs?event=schedule'`); if GitHub keeps starting hours late, move the start in `lab.yml` to an earlier time. That is all that is known to be open.
+- **Late starts are no single case:** on 2026-12-26 the start planned for 07:23Z had not come by 10:41Z either. Start times: `gh api 'repos/OWNER/app-lab/actions/runs?event=schedule'`.
+- **Exact next step:** nothing has to be done for the lab to go on. The owner was asked whether the start should move to about 01:00Z (8 PM Eastern, the `cron` line in `lab.yml`), so that even
+  a start 8 hours late is done before the owner's morning page. Do it only after their yes. That is all that is known to be open.
 - **The plan's test of this step:** over 14 nights, from 2026-12-25, at least 10 complete rounds and at most one false red.
 - **Steps 2 and 3 of the plan** (a 60 minute watch, comparisons of experiments) are not started and need the owner's word.
 - **Files touched:** everything here is new. `lab/run.py` runs one test, `lab/parse.py` reads Android's output, `lab/judge.py` decides,
