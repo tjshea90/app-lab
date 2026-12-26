@@ -1,0 +1,14 @@
+   3.4  device: {'kind': 'tablet', 'android': '10', 'api': '29', 'build': 'QSR1.211112.011', 'low_ram': True, 'size': '600x1024', 'cores': '4'}
+  27.5  0.7.0-alpha40: keyboard app.swoop.keyboard/.KeysService
+  40.1  typed on the keyboard: 6 letters arrived
+  40.1  0.7.0-alpha40: types Tap here to type 6
+  75.1  starts of the old version: [917, 978, 1209, 1298, 1441] ms
+  80.3  update from 0.7.0-alpha40 to 0.7.0-alpha41
+ 100.1  data after the update: all kept
+ 104.3  0.7.0-alpha41: keyboard app.swoop.keyboard/.KeysService
+ 115.5  typed on the keyboard: 6 letters arrived
+ 115.5  0.7.0-alpha41: types Tap here to type 6
+ 313.5  screen-on: 0.00 % of a core in all over 120 s; most: []
+ 692.9  asleep: 0.00 % of a core in all over 300 s; most: []
+ 730.1  starts of the new version: [1273, 1285, 1307, 1324, 1354] ms
+ 730.3  RESULT GREEN
