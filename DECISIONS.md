@@ -81,3 +81,8 @@ Asked "Should I start the nightly app test at 8 PM Eastern?", the owner answered
   Nothing in `lab/` had to change, so the proof (RULES.md) was not needed again.
 - **Tried:** GitHub ran the changed file from the branch (51983423458, Swoop alpha41 after alpha40, green). A fresh reviewer tried to break the change and could not; two sentences of the handoff
   were repaired. A real start at the new time had not been seen when this was written.
+
+## 2026-12-26, 21:52Z: three more standing rules
+
+The owner's words are in `CLAUDE.md`, "Standing rules for all work", beside the older ones. The third one, no harm before any release, is now also named where an automatic run releases:
+`IMPROVE.md`, sections 1 and 5. The steps there stay as they were. No code, no limit in `RULES.md` and no schedule changed.

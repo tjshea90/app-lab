@@ -32,6 +32,7 @@ Only these four apps: **Kestrel** (tjshea90/Browser), **Swoop** (tjshea90/Keyboa
    LinkMeter's pipeline only takes branches that contain `main`, so start from `main` there.) Read `CLAUDE.md` and `HANDOFF.md` **at that tag**, and the
    newest notes of the branch that release came from. The app's own rules (branches, saving, claims, reviews, releases) hold for everything below.
    Where they and this page differ, the stricter one wins.
+   Read the owner's standing rules first, in `CLAUDE.md` here in app-lab: the app's code at that tag can be older than the newest of them, and they hold for the app too.
 6. If `HANDOFF.md` shows a session of the last 12 hours in the middle of something, or your lead lies in code that another open branch changes:
    leave that lead, or `done --did nothing` and stop. Never touch another session's branch. In LinkMeter that includes
    `claude/linkmeter-ai-review-p5w8j1` for good.
@@ -97,6 +98,10 @@ break. Show the repair on a simulated device of your own: a small workflow on a 
 release first, where the fault must show, then the branch. LinkMeter's `claude/improve-2026-12-24-check` is an example.
 
 ## 5. Before a release, all of this
+
+**The owner's release check** (2026-12-26, rule 3 of "Standing rules for all work" in `CLAUDE.md`): "Updates to my apps should be positive only and never negatively affect the app." The steps below are how a
+run meets it, and together they have to answer: is anything broken, slower or gone, and does the app use more battery, processor or memory than needed (look for battery leaks and
+races)? The reviewer of step 4 gets rule 3 as well.
 
 1. **A test that fails without the change and passes with it** (for a fault: seen failing first).
 2. **The app's own checks**, all of them, as its `CLAUDE.md` says: tests, lint, release build.
