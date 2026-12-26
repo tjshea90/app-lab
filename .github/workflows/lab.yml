@@ -4,7 +4,10 @@ name: lab
 # By hand: one app, an old and a new version, as many copies as wanted, each on its own machine.
 on:
   schedule:
-    - cron: '23 7 * * *'  # 2:23 AM in New York (3:23 in summer), at a minute when GitHub is less busy; it can start up to an hour or so late
+    # 8:07 PM in New York, winter and summer: the time zone is part of the schedule. A few minutes past, because GitHub is busiest at the full hour.
+    # So early because GitHub starts it late, about 7 hours on the first two nights: a start up to 9.5 hours late is still done before the owner's morning page.
+    - cron: '7 20 * * *'
+      timezone: "America/New_York"
   workflow_dispatch:
     inputs:
       app: { description: 'App (empty: the nightly run now)', type: string, default: '' }

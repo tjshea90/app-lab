@@ -160,4 +160,4 @@ reviewer. Its whole prompt can be:
 > released an update, end with one message to the owner as section 6 says; otherwise send no message.
 
 **How often:** at most four runs a week can find an app whose week is over, so every other day at most; a start on a day when nobody has a turn ends after one
-command. Not at the time of the nightly test (07:23 UTC and the two hours after it). **To stop them:** switch the schedule off, or a file `improve/STOP` on `main`.
+command. Not at the time of the nightly test: it is planned for 8:07 PM in New York, but GitHub can start it many hours late. A start in the early afternoon there keeps clear of both. **To stop them:** switch the schedule off, or a file `improve/STOP` on `main`.

@@ -1,6 +1,6 @@
 # Handoff (read this first)
 
-Written 2026-12-26 06:45Z for a session that has only GitHub and none of the conversations.
+Written 2026-12-26 06:45Z, last changed 2026-12-26 17:50Z, for a session that has only GitHub and none of the conversations.
 
 **In one paragraph:** the lab is finished as far as it was ordered, and it runs by itself. Every night GitHub tests the newest releases of LinkMeter, TikLive, Kestrel, Swoop and yt-lite
 on simulated devices (`.github/workflows/lab.yml`), without any AI, and puts the results on the branch `results`. The owner reads them on a private page that is made elsewhere; how that part
@@ -9,7 +9,7 @@ once a week follows `IMPROVE.md`. What the owner asked for and decided, in the o
 
 - **Step:** 1 of 3 (LinkMeter and TikLive, nightly), then the owner's wider ask of 2026-12-24 19:56Z (DECISIONS.md): Kestrel, Swoop and
   yt-lite in the nightly check, and a rulebook for automatic improvements to four apps. In that order; the proof comes first.
-- **`main` runs the nightly schedule** (07:23 UTC). Work on a branch `claude/...`; merge only what has been tested (CLAUDE.md: the proof again).
+- **`main` runs the nightly schedule: 8:07 PM in New York, winter and summer** (`cron` and `timezone` in `lab.yml`; that is 01:07 UTC in winter, 00:07 UTC in summer). Until 2026-12-26 it was 07:23 UTC. Work on a branch `claude/...`; merge only what has been tested (CLAUDE.md: the proof again).
 - **Done:** rules and decisions (before any code); runner, planner, workflows; five recipes (LinkMeter, TikLive, Swoop, yt-lite, Kestrel) and three
   stand-ins; offline tests; the rulebook for automatic improvement runs (`IMPROVE.md`).
 - **The proof passed twice** (DECISIONS.md, 20:23Z and, after the repairs, 21:20Z): v0.2.343 red 3 of 3 (99 % of a core), v0.2.345 green 3 of 3 (0.00 %).
@@ -24,10 +24,16 @@ once a week follows `IMPROVE.md`. What the owner asked for and decided, in the o
   Kestrel alpha171 and yt-lite m37 with all switches on). **GitHub started it 7.5 hours late** (planned 07:23Z, started 14:56Z).
 - **The weekly start of the improvement runs** is set up outside GitHub, in the owner's assistant (Mondays, 1:19 PM Eastern, first on 2026-12-28). If it is ever lost, make it again with
   the prompt in `IMPROVE.md`, section 10.
-- **Late starts are no single case:** on 2026-12-26 the start planned for 07:23Z had not come by 10:41Z either. Start times: `gh api 'repos/OWNER/app-lab/actions/runs?event=schedule'`.
-- **Exact next step:** nothing has to be done for the lab to go on. The owner was asked whether the start should move to about 01:00Z (8 PM Eastern, the `cron` line in `lab.yml`), so that even
-  a start 8 hours late is done before the owner's morning page. Do it only after their yes. That is all that is known to be open.
-- **The plan's test of this step:** over 14 nights, from 2026-12-25, at least 10 complete rounds and at most one false red.
+- **Second night:** run 51960279153, 2026-12-26: six tests, six green (Kestrel alpha173, TikLive 1.0.64 on phone and tablet; LinkMeter 0.2.357, Swoop alpha41 and yt-lite m37 with other settings).
+  Started 7 hours late (planned 07:23Z, started 14:20Z).
+- **The start was moved on 2026-12-26, on the owner's word** (DECISIONS.md, 17:31Z), from 07:23 UTC to 8:07 PM in New York, so that a late start is still done before the owner's morning page.
+  Room: about 9.5 hours in winter, 10.5 in summer. What was checked: DECISIONS.md, same entry.
+- **NOT SEEN YET: a start at the new time.** The first one is the evening of 2026-12-26 (planned 2026-12-27 01:07Z).
+- **Exact next step:** look whether and when it started: `gh api 'repos/OWNER/app-lab/actions/runs?event=schedule' --jq '.workflow_runs[]|[.id,.created_at,.conclusion]|@tsv'`.
+  A run created before 2026-12-27 01:07Z would mean that GitHub ignores the time zone (then: `cron: '7 1 * * *'` without `timezone`, one hour later in summer). None by 2026-12-27 12:00Z: a dropped
+  night, which GitHub allows itself; look again a day later. Starts that stay more than 9.5 hours late: tell the owner, nothing earlier than this was agreed. Otherwise the lab needs nothing to go on.
+- **The plan's test of this step:** over 14 nights, from 2026-12-25, at least 10 complete rounds and at most one false red. Count the rounds in the list of runs above, not by the dates of the
+  results: a round that starts late on one evening and the next one on time can end on the same date.
 - **Steps 2 and 3 of the plan** (a 60 minute watch, comparisons of experiments) are not started and need the owner's word.
 - **Files touched:** everything here is new. `lab/run.py` runs one test, `lab/parse.py` reads Android's output, `lab/judge.py` decides,
   `lab/plan.py` picks what to test, `lab/save.py` stores it.

@@ -67,3 +67,15 @@ green three times (0.00 %). Nothing was repeated.
 
 **The lab's own check**, faults made on purpose in v0.2.353, one machine each: a crash after the update (51666967145), its data taken away (51666970023) and the app
 ended before its rest (51666972966) all came out red, each for its own reason. The real crash text is now a test (tests/data/crash-real.txt).
+
+## 2026-12-26, 17:31Z: the nightly test starts at 8 PM
+
+Asked "Should I start the nightly app test at 8 PM Eastern?", the owner answered: "Start it at 8 PM".
+
+- **Why:** GitHub started the first night 7.5 hours late (planned 07:23Z, started 14:56Z) and the second one 7 hours late (14:20Z), so the owner's morning page showed the night before.
+- **How:** `cron: '7 20 * * *'` with `timezone: "America/New_York"`, GitHub's own setting for time zones, so it stays 8 PM when the clocks change. Seven minutes past, because
+  GitHub names the full hour as its busiest time. 8 PM is never skipped or doubled by a clock change.
+- **What it costs:** a release published after the evening's start is tested the next evening.
+- **What reads a date, checked one by one:** the results' file names count (`PART.N.json`), they hold no date; which test is due goes by the results stored for a version; the turn of
+  the improvement runs and "at work" go by hours in UTC. Two rounds never run at once (the group `lab-nightly` in `lab.yml`), so a round that starts a day late and the next one can't mix.
+  Nothing in `lab/` had to change, so the proof (RULES.md) was not needed again.
