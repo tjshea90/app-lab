@@ -31,7 +31,7 @@ once a week follows `IMPROVE.md`. What the owner asked for and decided, in the o
 - **NOT SEEN YET: a start at the new time.** The first one is the evening of 2026-12-26 (planned 2026-12-27 01:07Z).
 - **Exact next step:** look whether and when it started: `gh api 'repos/OWNER/app-lab/actions/runs?event=schedule' --jq '.workflow_runs[]|[.id,.created_at,.conclusion]|@tsv'`.
   (The two starts before that, Dec 25 14:56Z and Dec 26 14:20Z, belong to the old time.) None by 2026-12-27 16:00Z: a dropped night, which GitHub allows itself; look again a day later.
-  A scheduled run created between 20:07Z and 01:07Z on any day means that GitHub ignores the time zone and plans it for 20:07 UTC; then use `cron: '7 1 * * *'` without `timezone` (one hour
+  A scheduled run created between 20:07Z and 01:07Z (in summer 00:07Z) means that GitHub ignores the time zone and plans it for 20:07 UTC; then use `cron: '7 1 * * *'` without `timezone` (one hour
   later in summer). A first start after 01:07Z proves nothing about that, because the usual delay would hide it: look at the earliest start of a week or two.
   Starts that stay more than 9.5 hours late: tell the owner, no other time was agreed. Otherwise the lab needs nothing to go on.
 - **The plan's test of this step:** over 14 nights, from 2026-12-25, at least 10 complete rounds and at most one false red. Count the rounds in the list of runs above, not by the dates of the
