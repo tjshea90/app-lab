@@ -79,3 +79,5 @@ Asked "Should I start the nightly app test at 8 PM Eastern?", the owner answered
 - **What reads a date, checked one by one:** the results' file names count (`PART.N.json`), they hold no date; which test is due goes by the results stored for a version; the turn of
   the improvement runs and "at work" go by hours in UTC. Two rounds never run at once (the group `lab-nightly` in `lab.yml`), so a round that starts a day late and the next one can't mix.
   Nothing in `lab/` had to change, so the proof (RULES.md) was not needed again.
+- **Tried:** GitHub ran the changed file from the branch (51983423458, Swoop alpha41 after alpha40, green). A fresh reviewer tried to break the change and could not; two sentences of the handoff
+  were repaired. A real start at the new time had not been seen when this was written.

@@ -1,6 +1,6 @@
 # Handoff (read this first)
 
-Written 2026-12-26 06:45Z, last changed 2026-12-26 17:50Z, for a session that has only GitHub and none of the conversations.
+Written 2026-12-26 06:45Z, last changed 2026-12-26 18:10Z, for a session that has only GitHub and none of the conversations.
 
 **In one paragraph:** the lab is finished as far as it was ordered, and it runs by itself. Every night GitHub tests the newest releases of LinkMeter, TikLive, Kestrel, Swoop and yt-lite
 on simulated devices (`.github/workflows/lab.yml`), without any AI, and puts the results on the branch `results`. The owner reads them on a private page that is made elsewhere; how that part
@@ -30,8 +30,10 @@ once a week follows `IMPROVE.md`. What the owner asked for and decided, in the o
   Room: about 9.5 hours in winter, 10.5 in summer. What was checked: DECISIONS.md, same entry.
 - **NOT SEEN YET: a start at the new time.** The first one is the evening of 2026-12-26 (planned 2026-12-27 01:07Z).
 - **Exact next step:** look whether and when it started: `gh api 'repos/OWNER/app-lab/actions/runs?event=schedule' --jq '.workflow_runs[]|[.id,.created_at,.conclusion]|@tsv'`.
-  A run created before 2026-12-27 01:07Z would mean that GitHub ignores the time zone (then: `cron: '7 1 * * *'` without `timezone`, one hour later in summer). None by 2026-12-27 12:00Z: a dropped
-  night, which GitHub allows itself; look again a day later. Starts that stay more than 9.5 hours late: tell the owner, nothing earlier than this was agreed. Otherwise the lab needs nothing to go on.
+  (The two starts before that, Dec 25 14:56Z and Dec 26 14:20Z, belong to the old time.) None by 2026-12-27 16:00Z: a dropped night, which GitHub allows itself; look again a day later.
+  A scheduled run created between 20:07Z and 01:07Z on any day means that GitHub ignores the time zone and plans it for 20:07 UTC; then use `cron: '7 1 * * *'` without `timezone` (one hour
+  later in summer). A first start after 01:07Z proves nothing about that, because the usual delay would hide it: look at the earliest start of a week or two.
+  Starts that stay more than 9.5 hours late: tell the owner, no other time was agreed. Otherwise the lab needs nothing to go on.
 - **The plan's test of this step:** over 14 nights, from 2026-12-25, at least 10 complete rounds and at most one false red. Count the rounds in the list of runs above, not by the dates of the
   results: a round that starts late on one evening and the next one on time can end on the same date.
 - **Steps 2 and 3 of the plan** (a 60 minute watch, comparisons of experiments) are not started and need the owner's word.
