@@ -1,12 +1,12 @@
 {
- "at": "2026-12-26T14:38:30Z",
- "lab": "85b2b26e4f39",
- "run": "51960279153",
+ "at": "2026-12-27T07:23:58Z",
+ "lab": "a2959783d7b3",
+ "run": "52072670933",
  "tested": [
   {
    "app": "Kestrel",
    "confirmed": false,
-   "new": "0.3.0-alpha173",
+   "new": "0.3.0-alpha175",
    "profile": "default",
    "role": "browser",
    "status": "green"
@@ -16,38 +16,22 @@
    "confirmed": false,
    "new": "0.2.357",
    "profile": "all-on",
-   "role": "phone",
+   "role": "tablet",
    "status": "green"
   },
   {
    "app": "Swoop",
    "confirmed": false,
    "new": "0.7.0-alpha41",
-   "profile": "all-on",
+   "profile": "all-off",
    "role": "keyboard",
-   "status": "green"
-  },
-  {
-   "app": "TikLive",
-   "confirmed": false,
-   "new": "1.0.64",
-   "profile": "default",
-   "role": "phone",
-   "status": "green"
-  },
-  {
-   "app": "TikLive",
-   "confirmed": false,
-   "new": "1.0.64",
-   "profile": "default",
-   "role": "tablet",
    "status": "green"
   },
   {
    "app": "yt-lite",
    "confirmed": false,
    "new": "m37-quick-start",
-   "profile": "all-off",
+   "profile": "mix-1",
    "role": "app",
    "status": "green"
   }
