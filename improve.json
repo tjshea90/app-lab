@@ -1,12 +1,6 @@
 {
  "v": 1,
- "running": {
-  "app": "Kestrel",
-  "since": "2026-12-28T18:23:37Z",
-  "last": "2026-12-28T18:49:25Z",
-  "branch": "",
-  "step": "Lead 4 dropped: with 3 machines each a still page uses 6.0 % (alpha175) against 5.9 % (alpha171) of a core: lab.compare says no difference that matters (runs 52357860453, 52357878003). Next: one code area, disk and network on the main thread in the newest features."
- },
+ "running": null,
  "log": [
   {
    "at": "2026-12-24T22:02:25Z",
@@ -29,6 +23,18 @@
    "undo": "A new release without the change; say: undo the last LinkMeter update.",
    "branch": "claude/improve-2026-12-24",
    "area": "errors, full storage, lost network, rotation"
+  },
+  {
+   "at": "2026-12-28T18:50:27Z",
+   "app": "Kestrel",
+   "did": "nothing",
+   "version": "",
+   "says": "alpha175: a still page's processor use looked higher in the nightly test (9.1 % against 4.2 % in alpha171, one machine each); with 3 machines each it is 6.0 % against 5.9 %, no difference (runs 52357860453, 52357878003). Open TASKS items wait on the tablet or the owner. Account clean-up is async, not on the main thread. Nothing worth building.",
+   "shown": "",
+   "look": "",
+   "undo": "",
+   "branch": "",
+   "area": "main-thread disk; still-page processor use"
   }
  ],
  "ideas": []
