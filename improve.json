@@ -3,9 +3,9 @@
  "running": {
   "app": "Kestrel",
   "since": "2026-12-28T18:23:37Z",
-  "last": "2026-12-28T18:23:37Z",
+  "last": "2026-12-28T18:26:53Z",
   "branch": "",
-  "step": "started"
+  "step": "Lead 4 (a number that got worse): a still page in front used 4.2 % of a core in alpha171, 6.9 % in alpha173, 9.1 % in alpha175 (one machine each, nightly, default settings). Measuring with 3 machines each: runs 52357860453 (alpha171) and 52357878003 (alpha175)."
  },
  "log": [
   {
