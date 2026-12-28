@@ -22,8 +22,11 @@ once a week follows `IMPROVE.md`. What the owner asked for and decided, in the o
   fault, measured it here (51671177882 against 51671197306), one fresh reviewer, release. What it showed to be missing in the rulebook and the tools is repaired.
 - **First night that started by itself:** run 51803204238, 2026-12-25: seven tests, seven green (LinkMeter 0.2.357 and TikLive 1.0.61 on phone and tablet, Swoop 0.7.0-alpha41, and
   Kestrel alpha171 and yt-lite m37 with all switches on). **GitHub started it 7.5 hours late** (planned 07:23Z, started 14:56Z).
-- **The weekly start of the improvement runs** is set up outside GitHub, in the owner's assistant (Mondays, 1:19 PM Eastern, first on 2026-12-28). If it is ever lost, make it again with
+- **The weekly start of the improvement runs** is set up outside GitHub, in the owner's assistant (Mondays, 1:19 PM Eastern, first on 2026-12-28). The schedule itself can't start a
+  session: it only posts a reminder, and the assistant's main chat then starts the run's session (corrected 2026-12-28). If it is ever lost, make it again with
   the prompt in `IMPROVE.md`, section 10.
+- **A run's session reaches only the repositories attached to it.** GitHub's release list of an app that isn't attached answers 403, so `lab.turn` then prints `?` for its newest release
+  and says to attach it (repaired 2026-12-28; it used to stop with an error). Attach the app that has its turn and run `lab.turn` again.
 - **Second night:** run 51960279153, 2026-12-26: six tests, six green (Kestrel alpha173, TikLive 1.0.64 on phone and tablet; LinkMeter 0.2.357, Swoop alpha41 and yt-lite m37 with other settings).
   Started 7 hours late (planned 07:23Z, started 14:20Z).
 - **The start was moved on 2026-12-26, on the owner's word** (DECISIONS.md, 17:31Z), from 07:23 UTC to 8:07 PM in New York, so that a late start is still done before the owner's morning page.

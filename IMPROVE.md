@@ -1,6 +1,6 @@
 # The automatic improvement run
 
-One run = one app, one lead, at most one update. A fresh Claude session starts it on a schedule and follows this page from top to bottom.
+One run = one app, one lead, at most one update. A fresh Claude session follows this page from top to bottom. A schedule reminds the owner's assistant once a week, and the assistant starts that session (a schedule can't start one itself).
 Any session, on any account, can pick a run up where another was cut off: everything it needs is on GitHub.
 
 **The order, in the owner's words** (2026-12-24): "I want the app lab to emulate and test kestrel, swoop, yt lite, and linkmeter automatically
@@ -157,7 +157,7 @@ GitHub, anything on their devices. These are asked in a message, never done.
 
 ## 10. What the schedule has to say
 
-The session that is started on a schedule needs: GitHub access to `app-lab` and to the four app repositories (reading and pushing), and the right to start one
+The session that is started for a run (by the owner's assistant, when its weekly reminder comes) needs: GitHub access to `app-lab` and to the four app repositories (reading and pushing), and the right to start one
 reviewer. Its whole prompt can be:
 
 > Do one automatic improvement run. Attach the GitHub repository app-lab (branch main), read IMPROVE.md there first and follow it from top to bottom.
