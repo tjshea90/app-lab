@@ -1,6 +1,12 @@
 {
  "v": 1,
- "running": null,
+ "running": {
+  "app": "Kestrel",
+  "since": "2026-12-28T18:23:37Z",
+  "last": "2026-12-28T18:23:37Z",
+  "branch": "",
+  "step": "started"
+ },
  "log": [
   {
    "at": "2026-12-24T22:02:25Z",
