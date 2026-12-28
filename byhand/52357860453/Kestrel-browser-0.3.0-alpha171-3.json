@@ -1,0 +1,244 @@
+{
+ "apk_bytes": 98941835,
+ "app": "Kestrel",
+ "at": "2026-12-28T18:43:58Z",
+ "code": "272",
+ "data_kb": 7036,
+ "device": {
+  "android": "11",
+  "api": "30",
+  "build": "RSR1.240422.006",
+  "cores": "4",
+  "kind": "tablet-arm",
+  "low_ram": true,
+  "size": "600x1024"
+ },
+ "ended_by_android": [
+  "100,stop app.kestrel.browser.gecko due to installPackageLI",
+  "50,stop app.kestrel.browser.gecko due to installPackageLI",
+  "0,stop app.kestrel.browser.gecko due to installPackageLI",
+  "0,stop app.kestrel.browser.gecko due to installPackageLI",
+  "910,stop app.kestrel.browser.gecko due to from pid 11474",
+  "100,stop app.kestrel.browser.gecko due to from pid 11474",
+  "100,stop app.kestrel.browser.gecko due to from pid 11474",
+  "0,stop app.kestrel.browser.gecko due to from pid 11474",
+  "0,stop app.kestrel.browser.gecko due to from pid 11474",
+  "250,stop app.kestrel.browser.gecko due to from pid 11645"
+ ],
+ "events": {
+  "crashes": [],
+  "freezes": [],
+  "grey": [],
+  "kept": {
+   "pull_refresh in kestrel.xml": [
+    "false",
+    "false"
+   ],
+   "select count(*) from history where url like 'http://10.99.0.1:8080/%' in browser.db": [
+    "2",
+    "2"
+   ],
+   "text_zoom in kestrel.xml": [
+    "110",
+    "110"
+   ]
+  },
+  "kills": [],
+  "opened": true,
+  "stayed": true
+ },
+ "lab": "c1ae3615b1ca",
+ "new": "0.3.0-alpha171",
+ "old": "0.3.0-alpha170",
+ "permissions": [
+  "android.permission.ACCESS_COARSE_LOCATION",
+  "android.permission.ACCESS_FINE_LOCATION",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.CAMERA",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+  "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+  "android.permission.INTERNET",
+  "android.permission.MODIFY_AUDIO_SETTINGS",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.RECORD_AUDIO",
+  "android.permission.REQUEST_DELETE_PACKAGES",
+  "android.permission.REQUEST_INSTALL_PACKAGES",
+  "android.permission.WAKE_LOCK",
+  "app.kestrel.browser.gecko.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+ ],
+ "profile": "default",
+ "reasons": [],
+ "recipe": "65db1749dbcc",
+ "role": "browser",
+ "run": "52357860453",
+ "sabotage": "",
+ "seconds": 937,
+ "starts": {
+  "new": {
+   "frames": {
+    "frames": 22,
+    "slow": 5
+   },
+   "ms": [
+    1461,
+    1496,
+    1501,
+    1502,
+    1608
+   ]
+  },
+  "old": {
+   "frames": {
+    "frames": 21,
+    "slow": 4
+   },
+   "ms": [
+    1580,
+    1650,
+    1664,
+    1680,
+    2017
+   ]
+  }
+ },
+ "status": "green",
+ "target": "36",
+ "v": 1,
+ "watches": [
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": 7202,
+   "jobs": [
+    "app.kestrel.browser.gecko/app.kestrel.browser.shield.UpdateJob",
+    "app.kestrel.browser.gecko/app.kestrel.browser.update.ReleaseCheckJob"
+   ],
+   "judged": false,
+   "log_lines": 20,
+   "mem": {
+    "code": 65508,
+    "graphics": 0,
+    "java": 27736,
+    "native": 28984,
+    "other": 520060,
+    "stack": 3112,
+    "system": 94649,
+    "total": 740049
+   },
+   "name": "front",
+   "net_bytes": 0,
+   "open_files": 462,
+   "processes": 5,
+   "restarts": 0,
+   "says": "a still page lay open and untouched on the screen",
+   "seconds": 120.1,
+   "settled": null,
+   "state": "mWakefulness=Awake ACTIVE",
+   "thread_count": 185,
+   "threads": {
+    "(threads that ended)": 0.06,
+    "AndroidUI": 0.4,
+    "BgIOThreadPool ": 0.12,
+    "DNS Resolver ##": 0.01,
+    "Gecko": 0.22,
+    "IPDL Background": 0.01,
+    "RenderThread": 4.05,
+    "Renderer": 0.02,
+    "Socket Thread": 0.03,
+    "TaskController ": 0.27,
+    "Timer": 0.02,
+    "Web Content": 0.46,
+    "kestrel-frames": 0.17,
+    "kestrel-io": 0.04,
+    "kestrel-update": 0.05,
+    "kestrel-watchdo": 0.02
+   },
+   "total": 5.94,
+   "wakelock_ms": {},
+   "wakelocks": []
+  },
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": 1439,
+   "jobs": [
+    "app.kestrel.browser.gecko/app.kestrel.browser.shield.UpdateJob",
+    "app.kestrel.browser.gecko/app.kestrel.browser.update.ReleaseCheckJob"
+   ],
+   "judged": true,
+   "log_lines": 5,
+   "mem": {
+    "code": 62976,
+    "graphics": 0,
+    "java": 30752,
+    "native": 29444,
+    "other": 516728,
+    "stack": 3092,
+    "system": 89693,
+    "total": 732685
+   },
+   "name": "screen-on",
+   "net_bytes": 0,
+   "open_files": 446,
+   "processes": 5,
+   "restarts": 0,
+   "says": "the tablet lay untouched with its screen on and the browser in the background",
+   "seconds": 120.1,
+   "settled": true,
+   "state": "mWakefulness=Awake ACTIVE",
+   "thread_count": 180,
+   "threads": {
+    "(threads that ended)": 0.03,
+    "Gecko": 0.11,
+    "IPC I/O Parent": 0.01,
+    "IPDL Background": 0.01,
+    "Socket Thread": 0.01,
+    "TaskController ": 0.14,
+    "Web Content": 0.15,
+    "kestrel-update": 0.02
+   },
+   "total": 0.47,
+   "wakelock_ms": {},
+   "wakelocks": []
+  },
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": 36,
+   "jobs": [
+    "app.kestrel.browser.gecko/app.kestrel.browser.shield.UpdateJob",
+    "app.kestrel.browser.gecko/app.kestrel.browser.update.ReleaseCheckJob"
+   ],
+   "judged": true,
+   "log_lines": 5,
+   "mem": {
+    "code": 62668,
+    "graphics": 0,
+    "java": 29312,
+    "native": 29432,
+    "other": 514296,
+    "stack": 3032,
+    "system": 90121,
+    "total": 728861
+   },
+   "name": "asleep",
+   "net_bytes": 0,
+   "open_files": 448,
+   "processes": 5,
+   "restarts": 0,
+   "says": "the tablet lay still with its screen off",
+   "seconds": 300.1,
+   "settled": true,
+   "state": "mWakefulness=Asleep IDLE",
+   "thread_count": 177,
+   "threads": {
+    "(threads that ended)": 0.0,
+    "Socket Thread": 0.01
+   },
+   "total": 0.02,
+   "wakelock_ms": {},
+   "wakelocks": []
+  }
+ ]
+}
