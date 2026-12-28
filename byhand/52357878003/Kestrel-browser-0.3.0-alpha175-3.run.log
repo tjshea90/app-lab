@@ -1,0 +1,13 @@
+   3.2  device: {'kind': 'tablet-arm', 'android': '11', 'api': '30', 'build': 'RSR1.240422.006', 'low_ram': True, 'size': '600x1024', 'cores': '4'}
+  53.2  0.3.0-alpha174: page http://10.99.0.1:8080/ LOADED /loaded? 180
+  71.9  0.3.0-alpha174: page http://10.99.0.1:8080/still LOADED /loaded/still? 120
+ 111.0  starts of the old version: [1552, 1553, 1585, 1588, 1642] ms
+ 116.6  update from 0.3.0-alpha174 to 0.3.0-alpha175
+ 139.3  data after the update: all kept
+ 176.1  0.3.0-alpha175: page http://10.99.0.1:8080/ LOADED /loaded? 180
+ 182.3  0.3.0-alpha175: page http://10.99.0.1:8080/still LOADED /loaded/still? 120
+ 304.6  front: 6.02 % of a core in all over 120 s; most: [('RenderThread', 3.88), ('Web Content', 0.62), ('AndroidUI', 0.37), ('TaskController ', 0.3)]
+ 505.9  screen-on: 0.76 % of a core in all over 120 s; most: [('Web Content', 0.3), ('TaskController ', 0.27), ('Gecko', 0.09), ('kestrel-update', 0.05)]
+ 887.1  asleep: 0.02 % of a core in all over 300 s; most: [('Socket Thread', 0.01), ('Web Content', 0.01), ('Gecko', 0.0), ('(threads that ended)', 0.0)]
+ 926.5  starts of the new version: [1375, 1397, 1413, 1417, 1529] ms
+ 926.6  RESULT GREEN
