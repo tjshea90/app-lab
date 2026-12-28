@@ -68,7 +68,11 @@ def main():
             if r["app"] not in note.APPS:
                 continue
             tested = sorted((os.path.basename(x) for x in glob.glob(os.path.join(d, "results", r["app"], "*"))), key=plan.version_key)
-            newest = plan.versions(r, plan.releases(r["repo"]))[:1]
+            try:
+                newest = plan.versions(r, plan.releases(r["repo"]))[:1]
+            except OSError as e:  # urllib's HTTPError too: a session may reach a repository's releases only once it is attached
+                newest = []
+                print("%s: its releases could not be read here (%s); attach %s and run this again" % (r["app"], e, r["repo"]))
             found = [x for role in r["roles"] for x in plan.stored(d, r["app"], role, tested[-1])] if tested else []
             b, main_branch = branches(r["repo"])
             busy = at_work(b, main_branch)
