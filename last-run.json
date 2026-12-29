@@ -1,20 +1,20 @@
 {
- "at": "2026-12-28T08:17:06Z",
- "lab": "a2959783d7b3",
- "run": "52252377626",
+ "at": "2026-12-29T08:30:59Z",
+ "lab": "c1ae3615b1ca",
+ "run": "52479512436",
  "tested": [
   {
    "app": "Kestrel",
    "confirmed": false,
    "new": "0.3.0-alpha175",
-   "profile": "all-off",
+   "profile": "mix-1",
    "role": "browser",
    "status": "green"
   },
   {
    "app": "LinkMeter",
    "confirmed": false,
-   "new": "0.2.365",
+   "new": "0.2.367",
    "profile": "default",
    "role": "phone",
    "status": "green"
@@ -22,7 +22,7 @@
   {
    "app": "LinkMeter",
    "confirmed": false,
-   "new": "0.2.365",
+   "new": "0.2.367",
    "profile": "default",
    "role": "tablet",
    "status": "green"
@@ -31,7 +31,7 @@
    "app": "Swoop",
    "confirmed": false,
    "new": "0.7.0-alpha41",
-   "profile": "mix-1",
+   "profile": "mix-2",
    "role": "keyboard",
    "status": "green"
   },
@@ -39,7 +39,7 @@
    "app": "yt-lite",
    "confirmed": false,
    "new": "m37-quick-start",
-   "profile": "mix-2",
+   "profile": "mix-3",
    "role": "app",
    "status": "green"
   }
