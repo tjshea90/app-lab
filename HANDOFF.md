@@ -1,5 +1,7 @@
 # Handoff (read this first)
 
+**Before any audit, code change or build: read [`TABLET_SPEC.md`](TABLET_SPEC.md), the measured hardware and Android limits of the tablet.** Use it to set up the simulated tablet (section 14) and to judge whether a finding could happen on the real one. It changes no limit and no fault step in `RULES.md`.
+
 Written 2026-12-26 06:45Z, last changed 2026-12-26 18:10Z, for a session that has only GitHub and none of the conversations.
 
 **In one paragraph:** the lab is finished as far as it was ordered, and it runs by itself. Every night GitHub tests the newest releases of LinkMeter, TikLive, Kestrel, Swoop and yt-lite
