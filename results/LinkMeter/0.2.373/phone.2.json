@@ -1,0 +1,208 @@
+{
+ "apk_bytes": 1446841,
+ "app": "LinkMeter",
+ "at": "2027-01-01T08:18:29Z",
+ "breaks": {
+  "failed": 0,
+  "held": 28,
+  "made": 29
+ },
+ "code": "373",
+ "confirmed": false,
+ "data_kb": 48,
+ "device": {
+  "android": "17",
+  "api": "37",
+  "build": "CE4A.260930.018",
+  "cores": "4",
+  "kind": "phone",
+  "low_ram": false,
+  "size": "540x1170"
+ },
+ "ended_by_android": [
+  "50,stop com.tj.linkmeter due to killDueToPackageUpdate,152728",
+  "200,stop com.tj.linkmeter due to from pid 8668,156224",
+  "50,stop com.tj.linkmeter due to from pid 8800,152208",
+  "50,stop com.tj.linkmeter due to from pid 8888,152088",
+  "50,stop com.tj.linkmeter due to from pid 8973,152220",
+  "50,stop com.tj.linkmeter due to from pid 9065,152316"
+ ],
+ "events": {
+  "crashes": [],
+  "freezes": [],
+  "grey": [],
+  "kept": {
+   "activityLogOn in cfg.xml": [
+    "false",
+    "false"
+   ],
+   "btLink in cfg.xml": [
+    "false",
+    "false"
+   ],
+   "callsBanner in cfg.xml": [
+    "false",
+    "false"
+   ],
+   "callsHeadsetAsk in cfg.xml": [
+    "false",
+    "false"
+   ],
+   "callsOn in cfg.xml": [
+    "false",
+    "false"
+   ],
+   "callsSeenAt in cfg.xml": [
+    "1700000000000",
+    "1700000000000"
+   ],
+   "callsWatch in cfg.xml": [
+    "false",
+    "false"
+   ],
+   "deepSleep in cfg.xml": [
+    "false",
+    "false"
+   ],
+   "ecoAuto in cfg.xml": [
+    "false",
+    "false"
+   ],
+   "ecoSystem in cfg.xml": [
+    "false",
+    "false"
+   ],
+   "headsetName in cfg.xml": [
+    "Made-up headset",
+    "Made-up headset"
+   ],
+   "mode in cfg.xml": [
+    "phone",
+    "phone"
+   ],
+   "screenCtl in cfg.xml": [
+    "false",
+    "false"
+   ],
+   "textsOn in cfg.xml": [
+    "false",
+    "false"
+   ],
+   "trusted in cfg.xml": [
+    "00112233445566778899aabbccddeeff",
+    "00112233445566778899aabbccddeeff"
+   ]
+  },
+  "kills": [],
+  "opened": true,
+  "stayed": true
+ },
+ "lab": "17942885c62d",
+ "new": "0.2.373",
+ "old": "0.2.369",
+ "permissions": [
+  "android.permission.ACCESS_COARSE_LOCATION",
+  "android.permission.ACCESS_FINE_LOCATION",
+  "android.permission.ACCESS_LOCAL_NETWORK",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.ANSWER_PHONE_CALLS",
+  "android.permission.BLUETOOTH_CONNECT",
+  "android.permission.BLUETOOTH_SCAN",
+  "android.permission.CALL_PHONE",
+  "android.permission.CHANGE_WIFI_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+  "android.permission.INTERNET",
+  "android.permission.MANAGE_EXTERNAL_STORAGE",
+  "android.permission.MODIFY_AUDIO_SETTINGS",
+  "android.permission.NEARBY_WIFI_DEVICES",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.QUERY_ALL_PACKAGES",
+  "android.permission.READ_CALL_LOG",
+  "android.permission.READ_CONTACTS",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.READ_PHONE_STATE",
+  "android.permission.READ_SMS",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.SEND_SMS",
+  "android.permission.SYSTEM_ALERT_WINDOW",
+  "android.permission.WAKE_LOCK",
+  "android.permission.WRITE_CONTACTS",
+  "android.permission.WRITE_SECURE_SETTINGS",
+  "moe.shizuku.manager.permission.API_V23"
+ ],
+ "profile": "all-off",
+ "reasons": [],
+ "recipe": "c0220b5b092d",
+ "role": "phone",
+ "run": "53110866519",
+ "runs": 1,
+ "sabotage": "",
+ "seconds": 556,
+ "starts": {
+  "new": {
+   "frames": {
+    "frames": 30,
+    "slow": 6
+   },
+   "ms": [
+    1024,
+    1055,
+    1066,
+    1083,
+    1322
+   ]
+  },
+  "old": {
+   "frames": {
+    "frames": 24,
+    "slow": 5
+   },
+   "ms": [
+    875,
+    895,
+    1962,
+    2002,
+    2234
+   ]
+  }
+ },
+ "status": "green",
+ "target": "34",
+ "v": 1,
+ "watches": [
+  {
+   "alarm_wakeups": {},
+   "alarms": [],
+   "android_cpu_ms": null,
+   "jobs": [],
+   "judged": true,
+   "log_lines": 1,
+   "mem": {
+    "code": 6096,
+    "graphics": 0,
+    "java": 3464,
+    "native": 11016,
+    "other": 1332,
+    "stack": 492,
+    "system": 3861,
+    "total": 26261
+   },
+   "name": "asleep",
+   "net_bytes": 0,
+   "open_files": 145,
+   "processes": 1,
+   "restarts": 0,
+   "says": "the phone lay still with its screen off",
+   "seconds": 300.1,
+   "settled": true,
+   "state": "mWakefulness=Asleep IDLE",
+   "thread_count": 23,
+   "threads": {},
+   "total": 0.0,
+   "wakelock_ms": {},
+   "wakelocks": []
+  }
+ ]
+}
